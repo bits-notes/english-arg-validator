@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"golang.org/x/text/unicode/norm"
 	"regexp"
 	"strconv"
 	"strings"
@@ -32,17 +33,19 @@ var (
 )
 
 type NumberedArgument struct {
-	Steps []NumberedArgumentStep `json:"steps"`
+	Declarations *DeclarationReport     `json:"declarations,omitempty"`
+	Steps        []NumberedArgumentStep `json:"steps"`
 }
 
 type NumberedArgumentStep struct {
-	Number    int      `json:"number"`
-	Kind      string   `json:"kind"`
-	Statement string   `json:"statement"`
-	Citations []int    `json:"citations,omitempty"`
-	Line      string   `json:"line"`
-	Depth     int      `json:"depth,omitempty"`
-	Ranges    [][2]int `json:"ranges,omitempty"`
+	vocabulary *Vocabulary
+	Number     int      `json:"number"`
+	Kind       string   `json:"kind"`
+	Statement  string   `json:"statement"`
+	Citations  []int    `json:"citations,omitempty"`
+	Line       string   `json:"line"`
+	Depth      int      `json:"depth,omitempty"`
+	Ranges     [][2]int `json:"ranges,omitempty"`
 	// relaxIndefinite is set only on copies used to diagnose a refusal: it
 	// lets schematic unification bind an indefinite in an object slot.
 	relaxIndefinite bool
@@ -52,9 +55,11 @@ type NumberedArgumentStep struct {
 }
 
 type numberedArgumentOptions struct {
-	AllowSingleFencedBlock bool `json:"allow_single_fenced_block"`
-	AllowBlankLines        bool `json:"allow_blank_lines"`
-	AllowDisconnectedSteps bool `json:"allow_disconnected_steps"`
+	Mode                   string     `json:"mode"`
+	Declarations           Vocabulary `json:"declarations,omitempty"`
+	AllowSingleFencedBlock bool       `json:"allow_single_fenced_block"`
+	AllowBlankLines        bool       `json:"allow_blank_lines"`
+	AllowDisconnectedSteps bool       `json:"allow_disconnected_steps"`
 	allowNoConclusions     bool
 }
 
@@ -73,7 +78,7 @@ func parseNumberedArgumentOptions(raw json.RawMessage) (numberedArgumentOptions,
 	return options, nil
 }
 
-func (v numberedArgumentSyntaxValidator) Validate(ctx context.Context, output string) Result {
+func (v numberedArgumentSyntaxValidator) Validate(ctx context.Context, output string) (out Result) {
 	ctx, cancel := withValidationContext(ctx)
 	defer cancel()
 	if limit := checkOutputLimit(output); !limit.Passed {
@@ -86,6 +91,30 @@ func (v numberedArgumentSyntaxValidator) Validate(ctx context.Context, output st
 	}
 
 	argument, result := ParseNumberedArgument(output, v.options)
+	if v.options.Mode == "strict" {
+		argument, _, result = strictNumberedArgument(output, EntailmentGateOptions{Declarations: v.options.Declarations, AllowSingleFencedBlock: v.options.AllowSingleFencedBlock, AllowBlankLines: v.options.AllowBlankLines})
+	}
+	if v.options.Mode == "loose" {
+		var warnings []GateWarning
+		// v48.5: [seals] are opaque predicate atoms in loose too (see v485_loose_seals.go).
+		masked, seals, refusal := looseMaskSeals(output)
+		if refusal != nil {
+			return *refusal
+		}
+		argument, result, _, warnings = looseSyntax(masked, v.options)
+		result.Message = seals.unmask(result.Message)
+		for i := range warnings {
+			seals.unmaskValue(&warnings[i])
+		}
+		defer func() {
+			if out.Details == nil {
+				out.Details = map[string]any{}
+			}
+			out.Details["warnings"] = warnings
+		}()
+	}
+	d, _ := result.Details["declarations"].(*DeclarationReport)
+	defer func() { out = withDeclarations(out, d) }()
 	if !result.Passed {
 		return result
 	}
@@ -113,6 +142,33 @@ func ParseNumberedArgument(output string, options numberedArgumentOptions) (Numb
 }
 
 func (policy strictRules) ParseNumberedArgument(output string, options numberedArgumentOptions) (NumberedArgument, Result) {
+	// The CLI runs syntax validation before entailment: guard this entry too,
+	// before declaration or statement tokenisation. Preserve source spelling
+	// here; CheckEntailmentGate owns NFC matching and its no-new-proof check.
+	if _, failure, refused := v478InputRefusal(norm.NFC.String(output)); refused {
+		return NumberedArgument{}, failure
+	}
+	normalized, unwrap := unwrapOptionalFence(strings.TrimSpace(strings.ReplaceAll(strings.ReplaceAll(output, "\r\n", "\n"), "\r", "\n")), options)
+	if !unwrap.Passed {
+		return NumberedArgument{}, unwrap
+	}
+	body, v, d, r := ParseDeclarations(normalized, options.Declarations)
+	if !r.Passed {
+		return NumberedArgument{}, r
+	}
+	// Preserve the original parser path byte-for-byte when no declarations exist.
+	if d == nil {
+		return policy.parseNumberedArgumentBody(output, options)
+	}
+	arg, r := policy.parseNumberedArgumentBody(body, options)
+	for i := range arg.Steps {
+		arg.Steps[i].vocabulary = &v
+	}
+	arg.Declarations = d
+	return arg, withDeclarations(r, d)
+}
+
+func (policy strictRules) parseNumberedArgumentBody(output string, options numberedArgumentOptions) (NumberedArgument, Result) {
 	normalized := strings.ReplaceAll(output, "\r\n", "\n")
 	normalized = strings.ReplaceAll(normalized, "\r", "\n")
 	normalized = strings.TrimSpace(normalized)
@@ -302,7 +358,10 @@ func (policy strictRules) parseNumberedArgumentLine(line string, lineNumber int)
 		}
 		grouping.Details["refusal"] = refusal
 		grouping.Details["steps"] = []EntailmentGateStepReport{{Step: step.Number, NearestForm: "syntax", Mismatch: grouping.Message, Refusal: refusal}}
-		return NumberedArgumentStep{}, grouping
+		formatError := strings.Contains(grouping.Message, "unbalanced parentheses:") || strings.Contains(grouping.Message, "parentheses must contain a clause")
+		if !policy.looseSyntax || !looseWarningFamilies[rule] || rule == "syntax" || formatError {
+			return NumberedArgumentStep{}, grouping
+		}
 	}
 	step.Depth, step.Line = depth, original
 	if step.Kind == numberedArgumentStepPremise {

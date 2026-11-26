@@ -252,6 +252,13 @@ func gateConclusionStep(c NumberedArgumentStep, steps map[int]NumberedArgumentSt
 }
 
 func (policy strictRules) gateConclusionStep(c NumberedArgumentStep, steps map[int]NumberedArgumentStep) EntailmentGateStepReport {
+	if refusal := policy.verbNumberRefusal(c, steps); refusal != nil {
+		return *refusal
+	}
+	if refusal := instanceCaptureRefusal(c, steps); refusal != nil {
+		return *refusal
+	}
+	policy.vocabulary = vocabularyOf(steps)
 	policy.slotNames = schematicNameEvidence(steps)
 	policy.termSlots = ruleTermSlots(c, steps)
 	policy.pluralWitnessBlocked = rulePluralWitnessBlocks(c, steps)
@@ -311,6 +318,22 @@ func (policy strictRules) gateConclusionStep(c NumberedArgumentStep, steps map[i
 		}
 		return report
 	}
+	if policy.slot_value_singular {
+		relaxed := policy.without("slot.value_singular")
+		if retry := relaxed.gateConclusionStepStrict(c, steps); retry.Passed {
+			// An older identity/witness refusal retains its established id
+			// even when the new instance gate now catches the term earlier.
+			if reason := relaxed.round2TermFailure(c, steps, retry); reason != "" {
+				report.NearestForm, report.Mismatch = retry.Form, reason
+				return report
+			}
+			if relaxed.sentenceFrameFailure(c, steps, retry.Form) == "" {
+				report.NearestForm = retry.Form
+				report.Mismatch = instanceTermMessage()
+				return report
+			}
+		}
+	}
 	// task_eb737ad9: a term refused because a word in it can be read as a verb
 	// stays refused, but the message names the binding.
 	clauseRelaxed := make(map[int]NumberedArgumentStep, len(steps))
@@ -352,6 +375,12 @@ func (policy strictRules) gateConclusionStep(c NumberedArgumentStep, steps map[i
 // new restriction. Re-evaluate successful proofs with term checks enabled so
 // an alternative propositional proof may still certify the same step.
 func (policy strictRules) gateConclusionStepStrict(c NumberedArgumentStep, steps map[int]NumberedArgumentStep) EntailmentGateStepReport {
+	if refusal := policy.verbNumberRefusal(c, steps); refusal != nil {
+		return *refusal
+	}
+	if refusal := instanceCaptureRefusal(c, steps); refusal != nil {
+		return *refusal
+	}
 	if !policy.term_indefinite_singular {
 		return policy.gateConclusionStepWithTerms(c, steps)
 	}

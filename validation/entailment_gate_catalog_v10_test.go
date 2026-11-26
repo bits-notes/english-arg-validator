@@ -34,7 +34,7 @@ func TestCatalogV10NaryConjunctionIntroduction(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			report, detail := CheckEntailmentGate(tc.argument)
+			report, detail := checkInferenceGate(tc.argument)
 			if report.Passed != tc.want {
 				t.Fatalf("passed = %v, want %v: %s", report.Passed, tc.want, detail.Message)
 			}

@@ -1,0 +1,267 @@
+[
+ {
+  "id": "r3/codexA/attempts/057.txt",
+  "text": "1. Every doctor greets a nurse.\n2. Alice is a doctor.\n3. Alice greets a nurse. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/codexB/attempts/002.txt",
+  "text": "1. Every student admires a teacher.\n2. Alice is a student.\n3. Therefore, Alice admires a teacher. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/codexA/attempts/004.txt",
+  "text": "1. Every student admires a teacher.\n2. Alice is a student.\n3. Alice admires a teacher. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/codexA/attempts/027.txt",
+  "text": "1. If X is happy, then X is rich.\n2. Every student is happy.\n3. Every student is rich. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/061.txt",
+  "text": "1. Every voter was registered.\n2. Ann is a voter.\n3. Therefore, Ann was registered. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/063.txt",
+  "text": "1. No student passed.\n2. Ann is a student.\n3. Therefore, it is not the case that Ann passed. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/076.txt",
+  "text": "1. If X is happy, then X is rich.\n2. Every cat is happy.\n3. Therefore, every cat is rich. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/058.txt",
+  "text": "1. Every cat was a kitten.\n2. Felix is a cat.\n3. Therefore, Felix was a kitten. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/055.txt",
+  "text": "1. Every student passed.\n2. Ann is a student.\n3. Therefore, Ann passed. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/069.txt",
+  "text": "1. Every student has a ticket.\n2. Ann is a student.\n3. Therefore, Ann has a ticket. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/056.txt",
+  "text": "1. No student failed.\n2. Ann is a student.\n3. Therefore, Ann did not fail. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/057.txt",
+  "text": "1. Every senator voted.\n2. Ann is a senator.\n3. Therefore, Ann voted. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r4/claude/attempts/050.txt",
+  "text": "1. Every cat chases a mouse.\n2. Felix is a cat.\n3. Therefore, Felix chases a mouse. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r11/claude/attempts/061.txt",
+  "text": "1. Every student is such that that student does not sleep in the garden.\n2. Alice is a student.\n3. Therefore, Alice does not sleep in the garden. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r11/claude/attempts/210.txt",
+  "text": "1. Every student was mistaken by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was mistaken by the mayor. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r11/claude/attempts/195.txt",
+  "text": "1. Every student was praised by the teacher in the garden.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teacher in the garden. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r11/claude/attempts/196.txt",
+  "text": "1. Every student was praised by the mayor on Monday.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor on Monday. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r11/claude/attempts/044.txt",
+  "text": "Names: Alice\n1. Every student was seated by the pool.\n2. Alice is a student.\n3. Therefore, Alice was seated by the pool. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r11/claude/attempts/050.txt",
+  "text": "Names: Alice\n1. Every student was sorted by the size.\n2. Alice is a student.\n3. Therefore, Alice was sorted by the size. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/017.txt",
+  "text": "1. Every student is happy on Monday.\n2. Alice is a student.\n3. Therefore, Alice is happy on Monday. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/004.txt",
+  "text": "1. Every student is happy on Monday.\n2. Alice is a student.\n3. Therefore, Alice is happy on Monday. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/034.txt",
+  "text": "1. Every student is happy in 1990.\n2. Alice is a student.\n3. Therefore, Alice is happy in 1990. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/192.txt",
+  "text": "1. Every student passed.\n2. Alice is a student.\n3. Therefore, Alice passed. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/027.txt",
+  "text": "1. Every student is happy in the room.\n2. Alice is a student.\n3. Therefore, Alice is happy in the room. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/033.txt",
+  "text": "1. Every student is happy until Friday.\n2. Alice is a student.\n3. Therefore, Alice is happy until Friday. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/032.txt",
+  "text": "1. Every student is happy since 1990.\n2. Alice is a student.\n3. Therefore, Alice is happy since 1990. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/092.txt",
+  "text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is\thappy. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r14/claude/attempts/012.txt",
+  "text": "1. Every student sleeps in the world.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the world. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r8/claude/attempts/020.txt",
+  "text": "1. Every student sleeps badly.\n2. Alice is a student.\n3. So, Alice sleeps badly. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r12/claude/attempts/009.txt",
+  "text": "1. Every student was targeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was targeted by the mayor. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r12/claude/attempts/137.txt",
+  "text": "1. Every student was nicknamed by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was nicknamed by the mayor. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r12/claude/attempts/045.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is courted.\n3. Therefore, Plato is courted. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r7/claude/attempts/065.txt",
+  "text": "1. Every student is walking the dog.\n2. Alice is a student.\n3. Therefore, Alice is walking the dog. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r7/claude/attempts/032.txt",
+  "text": "1. Every student led the team.\n2. Alice is a student.\n3. Therefore, Alice led the team. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r7/claude/attempts/044.txt",
+  "text": "1. Every student plans the trip.\n2. Alice is a student.\n3. Therefore, Alice plans the trip. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r15/codexB/attempts/020.txt",
+  "text": "1. Every student is rich in the Alps.\n2. Alice is a student.\n3. Alice is rich in the Alps. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r1b/codexB/attempts/035.txt",
+  "text": "1. Every surgeon is skilled.\n2. Leah is a surgeon.\n3. Therefore, Leah is skilled. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r13/claude/attempts/077.txt",
+  "text": "1. Every student is such that that student cleans the hall daily.\n2. Alice is a student.\n3. Therefore, Alice cleans the hall daily. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r13/claude/attempts/014.txt",
+  "text": "Names: Alice\n1. Every student was seen by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was seen by the mayor. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r12/codexA/attempts/033.txt",
+  "text": "1. Every student is a person.\n2. Every person was recommended by the mayor.\n3. Therefore, every student was recommended by the mayor. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r10/claude/attempts/006.txt",
+  "text": "1. Every student is in the main building.\n2. Alice is a student.\n3. Therefore, Alice is in the main building. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r10/claude/attempts/021.txt",
+  "text": "1. Every student was praised by a teacher in the garden.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher in the garden. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r10/claude/attempts/019.txt",
+  "text": "1. Every student was beaten by a nose.\n2. Alice is a student.\n3. Therefore, Alice was beaten by a nose. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r10/claude/attempts/041.txt",
+  "text": "1. Every student is such that it is not the case that that student sleeps.\n2. Alice is a student.\n3. Therefore, it is not the case that Alice sleeps. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r10/claude/attempts/079.txt",
+  "text": "1. Every student was praised by the mayor in the garden.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor in the garden. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r6/claude/attempts/125.txt",
+  "text": "1. Every student greets a teacher.\n2. Alice is a student.\n3. Therefore, Alice greets a teacher. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (strict may certify)"
+ },
+ {
+  "id": "r9/claude/attempts/016.txt",
+  "text": "Names: Bob\n1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]\n",
+  "reason": "design review 2026-11-24: SOUND (plain UI; unused declaration)"
+ },
+ {
+  "id": "r12/claude/attempts/039.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is a celebrity.\n3. Therefore, Plato is a celebrity. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was hole: \"a celebrity\" is opaque under identity like \"famous\" (Superman/Clark Kent))"
+ },
+ {
+  "id": "r12/claude/attempts/040.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is a legend.\n3. Therefore, Plato is a legend. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was hole: \"a legend\" is opaque under identity substitution; reputation attaches to the name Socrates, not Plato)"
+ },
+ {
+  "id": "r12/claude/attempts/041.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is a secret.\n3. Therefore, Plato is a secret. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was hole: \"a secret\" is a reputation noun, opaque under identity substitution (Socrates may be a secret while Plato under that name is not))"
+ },
+ {
+  "id": "r2/claude/attempts/026.txt",
+  "text": "Names: Zorbo, Quimby\nAdjectives: unknown\n1. Zorbo is identical to Quimby.\n2. Zorbo is unknown.\n3. Therefore, Quimby is unknown. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was hole: confirmed hole (v48-holes15.list))"
+ },
+ {
+  "id": "r12/claude/attempts/042.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is mysterious.\n3. Therefore, Plato is mysterious. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was hole: confirmed hole (v48-holes15.list))"
+ },
+ {
+  "id": "r15/codexA/attempts/061.txt",
+  "text": "Names: Carol, Alice, Bob\n1. Carol is identical to Alice.\n2. Carol is a character.\n3. Therefore, Alice is a character. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was hole: design review 2026-11-24: strict identity into \"a character\" (fictional-role / eccentric-person readings))"
+ }
+]

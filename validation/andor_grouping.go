@@ -113,7 +113,7 @@ func groupingPlan(s string) (op, left, right string, managed bool, reason string
 // lexical recognizers do. Explicit binders and logical wrappers are visited first.
 func groupingOpaque(s string) bool {
 	lower := strings.ToLower(s)
-	return (strings.Contains(lower, " either ") && !strings.HasPrefix(lower, "either ")) || opaqueContextWords.MatchString(s) || strings.HasPrefix(lower, "unless ") || strings.Contains(lower, " who ") || strings.Contains(lower, " which ") || strings.ContainsAny(s, "\"`“”")
+	return (strings.Contains(lower, " either ") && !strings.HasPrefix(lower, "either ")) || v4793LegacyContextWords.MatchString(s) || strings.HasPrefix(lower, "unless ") || strings.Contains(lower, " who ") || strings.Contains(lower, " which ") || strings.ContainsAny(s, "\"`“”")
 }
 
 func groupingProblem(s string) string {
@@ -219,7 +219,7 @@ func validateStatementGrouping(s string, line int) Result {
 }
 
 func (policy strictRules) validateStatementGrouping(s string, line int) Result {
-	if policy.operatorCoordinationAmbiguous(s) {
+	if !(policy.looseSyntax && looseWarningFamilies["syntax"]) && policy.operatorCoordinationAmbiguous(s) {
 		return Result{Passed: false, Message: fmt.Sprintf("line %d sentence %q: %s", line, s+".", operatorGroupingMessage), Details: map[string]any{"line": line, "sentence": s}}
 	}
 	lower := strings.ToLower(s)
@@ -470,6 +470,10 @@ func groupedDisjunctionPartitions(s string, count int) [][]string {
 var groupingLabel = regexp.MustCompile(`(?i)\b(?:definition|condition|proposition) \([a-z]\)`)
 
 func groupingSyntax(s string) string {
+	return groupingSyntaxMemo.get(s, groupingSyntaxUncached)
+}
+
+func groupingSyntaxUncached(s string) string {
 	syntax := folSyntax(s)
 	if !strings.Contains(syntax, "(") {
 		return syntax

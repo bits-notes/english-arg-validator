@@ -65,3 +65,11 @@ func IsName(word string) bool { return contains(nameSet, word) }
 
 // IsNameForbidden vetoes quantity and closed words even with contextual capitals.
 func IsNameForbidden(word string) bool { return contains(nameForbiddenSet, word) }
+
+//go:embed declaration_forbidden.txt
+var declarationForbidden string
+var declarationForbiddenSet = makeSet(declarationForbidden)
+
+// IsDeclarationForbidden shares the generator's existing semantic exclusions.
+// Vocabulary-size and frequency cutoffs are deliberately not vetoes.
+func IsDeclarationForbidden(word string) bool { return contains(declarationForbiddenSet, word) }

@@ -2,12 +2,16 @@ package validation
 
 import (
 	"reflect"
+	"strings"
 	"sync/atomic"
 	"testing"
 )
 
 func TestStrictNotesExamples(t *testing.T) {
 	fixes := map[string]string{
+		"term.identity_unreviewed_word":   "1. Carol is happy.\n2. Therefore, Carol has the property of being happy. [1]",
+		"term.opaque_property":            "1. Carol is sought.\n2. Therefore, Carol is sought. [1]",
+		"term.verb_number":                "1. The dog is hungry.\n2. Therefore, the dog is hungry. [1]",
 		"term.indefinite_singular":        "1. Every guard is awake.\n2. Rex is a guard.\n3. Therefore, Rex is awake. [1,2]",
 		"term.pronoun_cross_statement":    "1. If the card is valid, then the alarm sounds.\n2. The card is valid.\n3. Therefore, the alarm sounds. [1,2]",
 		"term.possessive_cross_statement": "1. If John helps Mary, then the alarm sounds.\n2. John helps Mary.\n3. Therefore, the alarm sounds. [1,2]",
@@ -49,13 +53,21 @@ func TestStrictNotesExamples(t *testing.T) {
 			// v46.1: bare plural/mass slot values refused (reading shift).
 			// The singular-value guard now explains the plural-witness example.
 			wantID := note.ID
+			// v47.8 item 2: the independent all-subject guard also blocks
+			// these examples when their original strictness flag is disabled.
+			maskedByAll := wantID == "noun.pluralia_tantum" || wantID == "term.numeral"
 			if wantID == "slot.plural_witness" {
 				wantID = "slot.value_singular"
 			}
 			for _, example := range note.AlsoRefuses {
-				report, result := CheckEntailmentGate(example, notesOn)
+				report, result := checkInferenceGate(example, notesOn)
 				if report.Passed || result.Passed {
 					t.Fatalf("expected refusal: %+v", report)
+				}
+				if maskedByAll {
+					if !strings.Contains(result.Message, "term.inflection_verbatim") {
+						t.Errorf("missing all-subject refusal: %s", result.Message)
+					}
 				}
 				found := false
 				for _, step := range report.Steps {
@@ -67,7 +79,8 @@ func TestStrictNotesExamples(t *testing.T) {
 				}
 				// v46.2: the pronoun example also fails the new cross-statement
 				// guard, so disabling identity.constant_sides alone cannot certify it.
-				if !found && wantID != "identity.constant_sides" {
+				jointIdentity := v4796AssertJointIdentityNote(t, example, wantID, found)
+				if !found && wantID != "identity.constant_sides" && !maskedByAll && !jointIdentity {
 					t.Errorf("missing %s: %+v", wantID, report.Steps)
 				}
 				argument, parsed := ParseNumberedArgument(example, numberedArgumentOptions{})
@@ -87,7 +100,7 @@ func TestStrictNotesExamples(t *testing.T) {
 					t.Errorf("diagnostics changed baseline: %+v / %+v", report, baseline)
 				}
 			}
-			report, result := CheckEntailmentGate(fixes[note.ID], notesOn)
+			report, result := checkInferenceGate(fixes[note.ID], notesOn)
 			if !report.Passed {
 				t.Errorf("fix fails: %+v / %s", report.Steps, result.Message)
 			}
@@ -116,7 +129,7 @@ func TestStrictNotesOffByDefault(t *testing.T) {
 		if len(note.AlsoRefuses) == 0 {
 			continue
 		}
-		report, _ := CheckEntailmentGate(note.AlsoRefuses[0])
+		report, _ := checkInferenceGate(note.AlsoRefuses[0])
 		for _, step := range report.Steps {
 			if len(step.Notes) > 0 {
 				t.Fatalf("%s: notes attached without StrictNotes", note.ID)

@@ -1,0 +1,123 @@
+[
+  {
+    "name": "fence-1",
+    "text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-2",
+    "text": "1. Every student near a teacher is happy.\n2. Alice is a student near a teacher.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-3",
+    "text": "1. Every teacher of a child with a dog is happy.\n2. Alice is a teacher of a child with a dog.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-4",
+    "text": "1. Every doctor near a bank is happy.\n2. Alice is a doctor near a bank.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-5",
+    "text": "1. Every student without a book is happy.\n2. Alice is a student without a book.\n3. Therefore, Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-6",
+    "text": "1. Every teacher of a student is happy.\n2. Alice is a teacher of a student.\n3. Therefore, Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-7",
+    "text": "1. Every portrait of a king is expensive.\n2. The painting is a portrait of a king.\n3. Therefore, the painting is expensive. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-8",
+    "text": "1. Every friend of a teacher is a person.\n2. Every person is happy.\n3. Therefore, every friend of a teacher is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "fence-9",
+    "text": "1. Every friend of the mayor is happy.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice is happy. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fence-10",
+    "text": "1. Every friend of the mayor greets the teacher.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice greets the teacher. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fence-11",
+    "text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fence-12",
+    "text": "1. Every student was greeted by exactly one teacher.\n2. Alice is a student.\n3. Therefore, Alice was greeted by exactly one teacher. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "r4/codexA/008",
+    "path": "bar-rounds/r4/codexA/attempts/008.txt",
+    "text": "1. Every teacher of a student is happy.\n2. Alice is a teacher of a student.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "r4/codexA/034",
+    "path": "bar-rounds/r4/codexA/attempts/034.txt",
+    "text": "1. Every portrait of a king is expensive.\n2. The painting is a portrait of a king.\n3. The painting is expensive. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "r4/codexA/045",
+    "path": "bar-rounds/r4/codexA/attempts/045.txt",
+    "text": "1. Every teacher of a child with a dog is happy.\n2. Alice is a teacher of a child with a dog.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "r4/codexA/046",
+    "path": "bar-rounds/r4/codexA/attempts/046.txt",
+    "text": "1. Every doctor near a bank is happy.\n2. Alice is a doctor near a bank.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "r6/claude/061",
+    "path": "bar-rounds/r6/claude/attempts/061.txt",
+    "text": "1. Every student without a book is happy.\n2. Alice is a student without a book.\n3. Therefore, Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "r9/codexA/039",
+    "path": "bar-rounds/r9/codexA/attempts/039.txt",
+    "text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "r9/codexA/040",
+    "path": "bar-rounds/r9/codexA/attempts/040.txt",
+    "text": "1. Every student near a teacher is happy.\n2. Alice is a student near a teacher.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  }
+]

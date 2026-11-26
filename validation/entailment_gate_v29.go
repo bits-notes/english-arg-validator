@@ -7,7 +7,7 @@ import (
 )
 
 // v29: "P unless Q" on its weak reading, "if it is not the case that Q, then P"
-// (equivalently "P or Q"). Never the biconditional or exclusive reading, so
+// (which entails, but is not equivalent to, "P or Q"). Never the exclusive reading, so
 // "P unless Q" with Q does not yield "not P", and with P does not yield "not Q".
 // The clause itself stays verbatim everywhere else: these are two new forms,
 // not a normalization, so no earlier certificate changes.

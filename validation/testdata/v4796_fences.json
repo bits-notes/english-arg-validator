@@ -1,0 +1,4633 @@
+[
+  {
+    "Source": "v4792-brief.md",
+    "Number": 1,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Carol has the property of being believed to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being believed to be a spy. [3,4]\n6. Therefore, Alice is believed to be a spy. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 2,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is sought.\n3. Therefore, Carol has the property of being sought. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being sought. [3,4]\n6. Therefore, Alice is sought. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 3,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is known to be a spy.\n3. Therefore, Carol has the property of being known to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being known to be a spy. [3,4]\n6. Therefore, Alice is known to be a spy. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 4,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is expected to win.\n3. Therefore, Carol has the property of being expected to win. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being expected to win. [3,4]\n6. Therefore, Alice is expected to win. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 5,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is necessarily happy.\n3. Therefore, Carol has the property of being necessarily happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being necessarily happy. [3,4]\n6. Therefore, Alice is necessarily happy. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 6,
+    "Text": "1. Alice is identical to the winner.\n2. Alice is necessarily happy.\n3. Therefore, the winner is necessarily happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 7,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Alice is believed to be a spy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 8,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is a spy.\n3. Therefore, Carol has the property of being a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being a spy. [3,4]\n6. Therefore, Alice is a spy. [5]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 9,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is happy.\n3. Therefore, Carol has the property of being happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being happy. [3,4]\n6. Therefore, Alice is happy. [5]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 10,
+    "Text": "1. Every student was admitted by the report.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 11,
+    "Text": "1. Every student was admitted by the same token.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same token. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 12,
+    "Text": "1. Every student was greeted by the river.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the river. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 13,
+    "Text": "1. Every student was admitted by this method.\n2. Alice is a student.\n3. Therefore, Alice was admitted by this method. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 14,
+    "Text": "1. Every student was stopped by the door.\n2. Alice is a student.\n3. Therefore, Alice was stopped by the door. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 15,
+    "Text": "1. Every student was fed by the sea.\n2. Alice is a student.\n3. Therefore, Alice was fed by the sea. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 16,
+    "Text": "1. Every student was admitted by the fire.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the fire. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 17,
+    "Text": "1. Every student was admitted by the same teacher.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same teacher. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 18,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 19,
+    "Text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 20,
+    "Text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 21,
+    "Text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 22,
+    "Text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 23,
+    "Text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 24,
+    "Text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 25,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 26,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 27,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 28,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 29,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 30,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 31,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 32,
+    "Text": "- 16:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 33,
+    "Text": "- 18:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 34,
+    "Text": "- 20:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 35,
+    "Text": "- 22:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Number": 36,
+    "Text": "- 24:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student sleeps for the most part.\n2. Alice is a student.\n3. Therefore, Alice sleeps for the most part. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student sleeps on the whole.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the whole. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student sleeps mostly.\n2. Alice is a student.\n3. Therefore, Alice sleeps mostly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student sleeps according to the report.\n2. Alice is a student.\n3. Therefore, Alice sleeps according to the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 8,
+    "Text": "1. Every student is such that that student is happy presumably.\n2. Alice is a student.\n3. Therefore, Alice is happy presumably. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 9,
+    "Text": "1. Every student is such that that student sleeps until that teacher leaves.\n2. Alice is a student.\n3. Therefore, Alice sleeps until that teacher leaves. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 10,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 11,
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 12,
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 13,
+    "Text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 14,
+    "Text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 15,
+    "Text": "1. Every student is such that that student reads a book.\n2. Alice is a student.\n3. Therefore, Alice reads a book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 16,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 17,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 18,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 19,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 20,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 21,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Number": 22,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student is not happy.\n2. Alice is a student.\n3. Therefore, Alice is not happy. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student does not sleep.\n2. Alice is a student.\n3. Therefore, Alice does not sleep. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is not happy in the garden.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the garden. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student is happy about that teacher.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student is not happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student is not happy for the most part.\n2. Alice is a student.\n3. Therefore, Alice is not happy for the most part. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student is happy about that teacher mostly.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher mostly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 8,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 9,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Number": 10,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student usually sleeps.\n2. Alice is a student.\n3. Therefore, Alice usually sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student quietly sleeps.\n2. Alice is a student.\n3. Therefore, Alice quietly sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student often sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice often sleeps in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 8,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 9,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Number": 10,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student read exactly one book.\n2. Alice is a student.\n3. Therefore, Alice read exactly one book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student gives Bob a book.\n2. Alice is a student.\n3. Therefore, Alice gives Bob a book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 5,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 7,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 8,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 9,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being wise.\n3. Therefore, Socrates has the property of being wise. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 10,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being a philosopher.\n3. Therefore, Socrates has the property of being a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 11,
+    "Text": "1. Socrates is identical to Plato.\n2. Plato is a philosopher.\n3. Therefore, Socrates is a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 12,
+    "Text": "1. Every student was sought by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was sought by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 13,
+    "Text": "1. Every student was expected by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was expected by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 14,
+    "Text": "1. Every student was awaited by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was awaited by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 15,
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 16,
+    "Text": "1. Every student is in the opinion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the opinion of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 17,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 18,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 19,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 20,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 21,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 22,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 23,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Number": 24,
+    "Text": "- 16:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 1,
+    "Text": "1. Every student was desired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was desired by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 2,
+    "Text": "1. Every student was anticipated by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was anticipated by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 3,
+    "Text": "1. Every student was requested by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was requested by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 4,
+    "Text": "1. Every student was promised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was promised by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 5,
+    "Text": "1. Every student was ordered by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was ordered by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 6,
+    "Text": "1. Every student was hunted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was hunted by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 7,
+    "Text": "1. Every student was invented by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was invented by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 8,
+    "Text": "1. Every student was feared by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was feared by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 9,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 10,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 11,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Number": 12,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 1,
+    "Text": "Adjectives: doubtable\n1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.\n2. The body of Descartes has the property of being doubtable by Descartes.\n3. It is not the case that Descartes has the property of being doubtable by Descartes.\n| 4. Suppose Descartes has every property that the body of Descartes has.\n| 5. Therefore, Descartes has the property of being doubtable by Descartes. [2,4]\n| 6. Therefore, contradiction. [3,5]\n7. Therefore, it is not the case that Descartes has every property that the body of Descartes has. [4-6]\n8. Therefore, it is not the case that Descartes is identical to the body of Descartes. [1,7]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 2,
+    "Text": "Adjectives: glorped\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being glorped.\n4. Therefore, Socrates has the property of being glorped. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 3,
+    "Text": "Nouns: zorp\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a zorp.\n4. Therefore, Socrates has the property of being a zorp. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 4,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being wise.\n4. Therefore, Zorbo has the property of being wise. [2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 5,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being taller than Zorbo.\n4. Therefore, Zorbo has the property of being taller than Zorbo. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a philosopher.\n4. Therefore, Socrates has the property of being a philosopher. [2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 7,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 8,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Number": 9,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 1,
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 2,
+    "Text": "Names: EWL1\n1. Every principle is defensible.\n2. EWL1 is a principle.\n3. Therefore, EWL1 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 3,
+    "Text": "1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 4,
+    "Text": "Names: C\n1. Every principle is defensible.\n2. C is a principle.\n3. Therefore, C is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 5,
+    "Text": "Names: 3\n1. Every principle is defensible.\n2. 3 is a principle.\n3. Therefore, 3 is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 6,
+    "Text": "Names: Local Expectations\n1. Every principle is defensible.\n2. Local Expectations is a principle.\n3. Therefore, Local Expectations is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 7,
+    "Text": "Names: Equal-and-Risky\n1. Every policy is risky.\n2. Equal-and-Risky is a policy.\n3. Therefore, Equal-and-Risky is risky. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 8,
+    "Text": "Names: Action B\n1. Every action is good.\n2. Action B is an action.\n3. Therefore, Action B is good. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 9,
+    "Text": "1. Every policy is risky.\n2. Alice and Bob is a policy.\n3. Therefore, Alice and Bob is risky. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 10,
+    "Text": "1. Every sequence is finite.\n2. The sequence of the devil's deals is a sequence.\n3. Therefore, the sequence of the devil's deals is finite. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 11,
+    "Text": "1. If HR recommends the City adopt X and X is identical to Y, then HR recommends the City adopt Y.\n2. HR recommends the City adopt the pilot.\n3. The pilot is identical to the six-month pilot of the four-day work week.\n4. Therefore, HR recommends the City adopt the six-month pilot of the four-day work week. [1,2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 12,
+    "Text": "1. Every sequence is finite.\n2. A sequence of deals is a sequence.\n3. Therefore, a sequence of deals is finite. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 13,
+    "Text": "1. Every sequence is finite.\n2. The sequences of the deals are a sequence.\n3. Therefore, the sequences of the deals are finite. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 14,
+    "Text": "1. If the probability is non-zero, then Alice wins.\n2. The probability is non-zero.\n3. Therefore, Alice wins. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 15,
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 16,
+    "Text": "1. Every interval of time is not bounded.\n2. The day is an interval of time.\n3. Therefore, the day is not bounded. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 17,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 18,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 19,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 20,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 21,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 22,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 23,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Number": 24,
+    "Text": "- 16:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 1,
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 2,
+    "Text": "Nouns: flerb2\n1. Every flerb2 sleeps.\n2. Alice is a flerb2.\n3. Therefore, Alice sleeps. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 3,
+    "Text": "1. Every student was pursued by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was pursued by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 4,
+    "Text": "1. Every student was coveted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was coveted by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 5,
+    "Text": "1. Every student was kicked by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was kicked by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 6,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 7,
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 8,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a celebrity.\n3. Therefore, Plato is a celebrity. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 9,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a secret.\n3. Therefore, Plato is a secret. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 10,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a philosopher.\n3. Therefore, Plato is a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 11,
+    "Text": "1. Every student is such that that student sleeps officially.\n2. Alice is a student.\n3. Therefore, Alice sleeps officially. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 12,
+    "Text": "1. Every student is such that that student sleeps on paper.\n2. Alice is a student.\n3. Therefore, Alice sleeps on paper. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 13,
+    "Text": "1. Every student who is such that that student sleeps officially is happy.\n2. Alice is a student who is such that that student sleeps officially.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 14,
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 15,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 16,
+    "Text": "1. Every student is under the illusion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is under the illusion of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 17,
+    "Text": "1. Every student is on the surface.\n2. Alice is a student.\n3. Therefore, Alice is on the surface. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 18,
+    "Text": "1. Every student is in Bob's opinion.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's opinion. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 19,
+    "Text": "1. Every student is under the law.\n2. Alice is a student.\n3. Therefore, Alice is under the law. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 20,
+    "Text": "1. Every student is a person.\n2. Every person is in Bob's opinion.\n3. Therefore, every student is in Bob's opinion. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 21,
+    "Text": "1. Every student is in the garden.\n2. Alice is a student.\n3. Therefore, Alice is in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 22,
+    "Text": "1. Every student is in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 23,
+    "Text": "1. Every student is a genius in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 24,
+    "Text": "1. Every student is such that that student sleeps in the average case.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the average case. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 25,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a mystery.\n3. Therefore, Carol is a mystery. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 26,
+    "Text": "1. Every student was praised by the majority.\n2. Alice is a student.\n3. Therefore, Alice was praised by the majority. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 27,
+    "Text": "1. Every student was praised by the handful.\n2. Alice is a student.\n3. Therefore, Alice was praised by the handful. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 28,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 29,
+    "Text": "1. Every student is such that that student sleeps at a couple of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a couple of places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 30,
+    "Text": "1. Every student is a spy under the assumption of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy under the assumption of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 31,
+    "Text": "1. Every student is a spy from the perspective of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy from the perspective of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 32,
+    "Text": "1. Every student was praised by the testimony of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the testimony of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 33,
+    "Text": "1. Every student was praised by the election.\n2. Alice is a student.\n3. Therefore, Alice was praised by the election. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 34,
+    "Text": "1. Every student was recommended by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was recommended by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 35,
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 36,
+    "Text": "1. Each friend of the mayor is happy.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 37,
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 38,
+    "Text": "1. Every friend of teachers is happy.\n2. Alice is a friend of teachers.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 39,
+    "Text": "1. Every friend of every teacher is happy.\n2. Alice is a friend of every teacher.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 40,
+    "Text": "1. Every friend of the mayor from Paris is happy.\n2. Alice is a friend of the mayor from Paris.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 41,
+    "Text": "1. Every rival of the celebrity is happy.\n2. Alice is a rival of the celebrity.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 42,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 43,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 44,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 45,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 46,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 47,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 48,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 49,
+    "Text": "- 16:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 50,
+    "Text": "- 18:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 51,
+    "Text": "- 20:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 52,
+    "Text": "- 22:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 53,
+    "Text": "- 24:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 54,
+    "Text": "- 26:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 55,
+    "Text": "- 28:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 56,
+    "Text": "- 30:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 57,
+    "Text": "- 32:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 58,
+    "Text": "- 34:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 59,
+    "Text": "- 36:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 60,
+    "Text": "- 38:",
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Number": 61,
+    "Text": "- 40:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 1,
+    "Text": "1. The wall cracked.\n2. The roof leaked.\n3. The gate is open.\n4. Therefore, both (the wall cracked) and (the roof leaked) and (the gate is open). [1,2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 2,
+    "Text": "1. The wall cracked.\n2. The roof leaked.\n3. Most garden soil is dry.\n4. Therefore, both (the wall cracked) and (the roof leaked) and (most garden soil is dry). [1,2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 3,
+    "Text": "1. Both (at every point, the wall was dry) and (the roof was sound).\n2. Therefore, the roof was sound. [1]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 4,
+    "Text": "1. At every point, the wall was dry.\n2. The roof was sound.\n3. Therefore, both (at every point, the wall was dry) and (the roof was sound). [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 5,
+    "Text": "1. I think it is pretty clear that the garden is wet.\n2. Therefore, I think it is pretty clear that the garden is wet. [1]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 6,
+    "Text": "1. It is pretty clear that the garden is wet.\n2. Therefore, the garden is wet. [1]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 7,
+    "Text": "1. If X is a belief, then X is fallible.\n2. The belief about the book is a belief.\n3. Therefore, the belief about the book is fallible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 8,
+    "Text": "1. If X is a belief, then X is fallible.\n2. A belief about the book is a belief.\n3. Therefore, a belief about the book is fallible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 9,
+    "Text": "1. If Alice is a student and Bob saw the fire and the fire was big, then the garden is open.\n2. Alice is a student.\n3. Bob saw the fire.\n4. The fire was big.\n5. Therefore, the garden is open. [1,2,3,4]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 10,
+    "Text": "1. If Alice is a student, then the garden is open.\n2. If the garden is open, then the pond is full.\n| 3. Suppose Alice is a student.\n| 4. Therefore, the garden is open. [1,3]\n| 5. Therefore, the pond is full. [2,4]\n6. Therefore, if Alice is a student, then the pond is full. [3-5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 11,
+    "Text": "1. Alice says that (the garden is open) if and only if (the gate is open).\n2. If (Alice says that (the garden is open) if and only if (the gate is open)), then the pond is full.\n3. Therefore, the pond is full. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 12,
+    "Text": "1. The location of the wide and old gardens is a feature.\n2. If X is a feature, then X matters.\n3. Therefore, the location of the wide and old gardens matters. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 13,
+    "Text": "1. Either the gate is open or (Alice knows that (the garden is open) only if (the pond is full)).\n2. It is not the case that (Alice knows that (the garden is open) only if (the pond is full)).\n3. Therefore, the gate is open. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 14,
+    "Text": "1. The gate is open.\n2. If the gate is open, then the pond would be full.\n3. Therefore, the pond would be full. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 15,
+    "Text": "1. If the gate were open, then the pond would be full.\n2. If the pond were full, then the garden would be wet.\n3. Therefore, if the gate were open, then the garden would be wet. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 16,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 17,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 18,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 19,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 20,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 21,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Number": 22,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student is an adult by the law.\n2. Alice is a student.\n3. Therefore, Alice is an adult by the law. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is an adult under the rules.\n2. Alice is a student.\n3. Therefore, Alice is an adult under the rules. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is rich in the report.\n2. Alice is a student.\n3. Therefore, Alice is rich in the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student is guilty in the court.\n2. Alice is a student.\n3. Therefore, Alice is guilty in the court. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student sleeps in the movie.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the movie. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps in the book.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the book. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student is happy in the picture.\n2. Alice is a student.\n3. Therefore, Alice is happy in the picture. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 8,
+    "Text": "1. Every student is a genius in the report.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 9,
+    "Text": "1. Every student is a hero under the constitution.\n2. Alice is a student.\n3. Therefore, Alice is a hero under the constitution. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 10,
+    "Text": "1. Every student is a hero in the legend.\n2. Alice is a student.\n3. Therefore, Alice is a hero in the legend. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 11,
+    "Text": "1. Every student is such that that student is happy in the simulation.\n2. Alice is a student.\n3. Therefore, Alice is happy in the simulation. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 12,
+    "Text": "1. Every student is such that that student is happy in the story.\n2. Alice is a student.\n3. Therefore, Alice is happy in the story. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 13,
+    "Text": "1. Every student is such that that student is happy in the fantasy.\n2. Alice is a student.\n3. Therefore, Alice is happy in the fantasy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 14,
+    "Text": "1. Every student is such that that student is happy on the surface.\n2. Alice is a student.\n3. Therefore, Alice is happy on the surface. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 15,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is admired.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being admired. [2]\n5. Therefore, Alice has the property of being admired. [3,4]\n6. Therefore, Alice is admired. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 16,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is popular.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being popular. [2]\n5. Therefore, Alice has the property of being popular. [3,4]\n6. Therefore, Alice is popular. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 17,
+    "Text": "1. Every student was admired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was admired by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 18,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is tall.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being tall. [2]\n5. Therefore, Alice has the property of being tall. [3,4]\n6. Therefore, Alice is tall. [5]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 19,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 20,
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 21,
+    "Text": "1. Every student is such that that student sleeps in Paris.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Paris. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 22,
+    "Text": "1. Every student is in the story.\n2. Alice is a student.\n3. Therefore, Alice is in the story. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 23,
+    "Text": "1. Every student is on the surface.\n2. Alice is a student.\n3. Therefore, Alice is on the surface. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 24,
+    "Text": "1. Every student is a friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a friend of the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 25,
+    "Text": "- 2:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 26,
+    "Text": "- 4:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 27,
+    "Text": "- 6:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 28,
+    "Text": "- 8:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 29,
+    "Text": "- 10:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 30,
+    "Text": "- 12:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 31,
+    "Text": "- 14:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 32,
+    "Text": "- 16:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 33,
+    "Text": "- 18:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 34,
+    "Text": "- 20:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 35,
+    "Text": "- 22:",
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Number": 36,
+    "Text": "- 24:",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student does n\u03bft sleep.\n2. Alice is a student.\n3. Therefore, Alice does n\u03bft sleep. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student does n\u043et sleep.\n2. Alice is a student.\n3. Therefore, Alice does n\u043et sleep. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student is tall.\n2. Jos\u00e9 is a student.\n3. Therefore, Jos\u00e9 is tall. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student is tall.\n2. Zo\u00eb is a student.\n3. Therefore, Zo\u00eb is tall. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student neverr sleeps.\n2. Alice is a student.\n3. Therefore, Alice neverr sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 6,
+    "Text": "1. Every student n3ver sleeps.\n2. Alice is a student.\n3. Therefore, Alice n3ver sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 7,
+    "Text": "1. Every student is tall.\n2. Alice is a student.\n3. Therefore, Alice is tall. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 8,
+    "Text": "1. Every student is sore.\n2. Alice is a student.\n3. Therefore, Alice is sore. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 9,
+    "Text": "1. Every student attends once in a blue moon.\n2. Alice is a student.\n3. Therefore, Alice attends once in a blue moon. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 10,
+    "Text": "1. Every student is present only occasionally.\n2. Alice is a student.\n3. Therefore, Alice is present only occasionally. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 11,
+    "Text": "1. Every student nevermore sleeps.\n2. Alice is a student.\n3. Therefore, Alice nevermore sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student seldomly sleeps.\n2. Alice is a student.\n3. Therefore, Alice seldomly sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 13,
+    "Text": "1. Every student infrequently sleeps.\n2. Alice is a student.\n3. Therefore, Alice infrequently sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 14,
+    "Text": "1. Every student no longer sleeps.\n2. Alice is a student.\n3. Therefore, Alice no longer sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 15,
+    "Text": "1. Every student has yet to sleep.\n2. Alice is a student.\n3. Therefore, Alice has yet to sleep. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 16,
+    "Text": "1. Every student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 17,
+    "Text": "1. Every student uncommonly sleeps.\n2. Alice is a student.\n3. Therefore, Alice uncommonly sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 18,
+    "Text": "1. Every student always sleeps.\n2. Alice is a student.\n3. Therefore, Alice always sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 19,
+    "Text": "1. Every student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 20,
+    "Text": "1. Every student reads carefully.\n2. Alice is a student.\n3. Therefore, Alice reads carefully. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 21,
+    "Text": "1. Every student sleeps in the library.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the library. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 22,
+    "Text": "1. Every student reads little.\n2. Alice is a student.\n3. Therefore, Alice reads little. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 23,
+    "Text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 24,
+    "Text": "1. Every student read hardly any books.\n2. Alice is a student.\n3. Therefore, Alice read hardly any books. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 25,
+    "Text": "1. Every student is not yet asleep.\n2. Alice is a student.\n3. Therefore, Alice is not yet asleep. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 26,
+    "Text": "1. All sheep shed wool.\n2. Alice is a sheep.\n3. Therefore, Alice shed wool. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 27,
+    "Text": "1. All deer shed antlers.\n2. Alice is a deer.\n3. Therefore, Alice shed antlers. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 28,
+    "Text": "1. Every sheep sheds wool.\n2. Alice is a sheep.\n3. Therefore, Alice sheds wool. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 29,
+    "Text": "1. Every sheep shed wool.\n2. Alice is a sheep.\n3. Therefore, Alice shed wool. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 30,
+    "Text": "1. All students are tall.\n2. Alice is a student.\n3. Therefore, Alice is tall. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 31,
+    "Text": "1. All students walked.\n2. Alice is a student.\n3. Therefore, Alice walked. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 32,
+    "Text": "1. All students cut the paper.\n2. Alice is a student.\n3. Therefore, Alice cut the paper. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 33,
+    "Text": "1. All students walk.\n2. Alice is a student.\n3. Therefore, Alice walks. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 34,
+    "Text": "1. Every student n3ver sleeps.\n2. Alice is a student.\n3. Therefore, Alice n3ver sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 35,
+    "Text": "1. Every student neverr sleeps.\n2. Alice is a student.\n3. Therefore, Alice neverr sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 36,
+    "Text": "1. Every student does n\u03bft sleep.\n2. Alice is a student.\n3. Therefore, Alice does n\u03bft sleep. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 37,
+    "Text": "1. Every student attends once in a blue moon.\n2. Alice is a student.\n3. Alice attends once in a blue moon. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 38,
+    "Text": "1. Every student is present only occasionally.\n2. Alice is a student.\n3. Alice is present only occasionally. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 39,
+    "Text": "1. All sheep shed wool.\n2. Alice is a sheep.\n3. Alice shed wool. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v477_fences.json:",
+    "Number": 40,
+    "Text": "1. All deer shed antlers.\n2. Alice is a deer.\n3. Alice shed antlers. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student was praised by them.\n2. Alice is a student.\n3. Therefore, Alice was praised by them. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 6,
+    "Text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 7,
+    "Text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 8,
+    "Text": "1. Every student was praised by Monday.\n2. Alice is a student.\n3. Therefore, Alice was praised by Monday. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 9,
+    "Text": "1. Every student was praised by accident.\n2. Alice is a student.\n3. Therefore, Alice was praised by accident. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 10,
+    "Text": "1. Every student was praised by default.\n2. Alice is a student.\n3. Therefore, Alice was praised by default. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 11,
+    "Text": "1. Every student was praised by the way.\n2. Alice is a student.\n3. Therefore, Alice was praised by the way. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student was praised by then.\n2. Alice is a student.\n3. Therefore, Alice was praised by then. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 13,
+    "Text": "1. Every student was praised by 2030.\n2. Alice is a student.\n3. Therefore, Alice was praised by 2030. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 14,
+    "Text": "1. Every student was praised by December.\n2. Alice is a student.\n3. Therefore, Alice was praised by December. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 15,
+    "Text": "1. Every student was praised by and large.\n2. Alice is a student.\n3. Therefore, Alice was praised by and large. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 16,
+    "Text": "1. Every student was praised by far the best.\n2. Alice is a student.\n3. Therefore, Alice was praised by far the best. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 17,
+    "Text": "1. Every student was praised by the deadline.\n2. Alice is a student.\n3. Therefore, Alice was praised by the deadline. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 18,
+    "Text": "1. Every student was praised by the end of the day.\n2. Alice is a student.\n3. Therefore, Alice was praised by the end of the day. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 19,
+    "Text": "1. Every student was praised by the hour.\n2. Alice is a student.\n3. Therefore, Alice was praised by the hour. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 20,
+    "Text": "1. Every student was praised by the dozen.\n2. Alice is a student.\n3. Therefore, Alice was praised by the dozen. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 21,
+    "Text": "1. Every student was praised by the book.\n2. Alice is a student.\n3. Therefore, Alice was praised by the book. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 22,
+    "Text": "1. Every student was praised by the end of the week.\n2. Alice is a student.\n3. Therefore, Alice was praised by the end of the week. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 23,
+    "Text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 24,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_fences.json:",
+    "Number": 25,
+    "Text": "1. Every student was praised by all means.\n2. Alice is a student.\n3. Therefore, Alice was praised by all means. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 1,
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student near a teacher is happy.\n2. Alice is a student near a teacher.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 3,
+    "Text": "1. Every teacher of a child with a dog is happy.\n2. Alice is a teacher of a child with a dog.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 4,
+    "Text": "1. Every doctor near a bank is happy.\n2. Alice is a doctor near a bank.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student without a book is happy.\n2. Alice is a student without a book.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 6,
+    "Text": "1. Every teacher of a student is happy.\n2. Alice is a teacher of a student.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 7,
+    "Text": "1. Every portrait of a king is expensive.\n2. The painting is a portrait of a king.\n3. Therefore, the painting is expensive. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 8,
+    "Text": "1. Every friend of a teacher is a person.\n2. Every person is happy.\n3. Therefore, every friend of a teacher is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 9,
+    "Text": "1. Every friend of the mayor is happy.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 10,
+    "Text": "1. Every friend of the mayor greets the teacher.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice greets the teacher. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 11,
+    "Text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student was greeted by exactly one teacher.\n2. Alice is a student.\n3. Therefore, Alice was greeted by exactly one teacher. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 13,
+    "Text": "1. Every teacher of a student is happy.\n2. Alice is a teacher of a student.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 14,
+    "Text": "1. Every portrait of a king is expensive.\n2. The painting is a portrait of a king.\n3. The painting is expensive. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 15,
+    "Text": "1. Every teacher of a child with a dog is happy.\n2. Alice is a teacher of a child with a dog.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 16,
+    "Text": "1. Every doctor near a bank is happy.\n2. Alice is a doctor near a bank.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 17,
+    "Text": "1. Every student without a book is happy.\n2. Alice is a student without a book.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 18,
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4791_restrictor_fences.json:",
+    "Number": 19,
+    "Text": "1. Every student near a teacher is happy.\n2. Alice is a student near a teacher.\n3. Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 1,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Carol has the property of being believed to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being believed to be a spy. [3,4]\n6. Therefore, Alice is believed to be a spy. [5]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 2,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is sought.\n3. Therefore, Carol has the property of being sought. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being sought. [3,4]\n6. Therefore, Alice is sought. [5]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 3,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is known to be a spy.\n3. Therefore, Carol has the property of being known to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being known to be a spy. [3,4]\n6. Therefore, Alice is known to be a spy. [5]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 4,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is expected to win.\n3. Therefore, Carol has the property of being expected to win. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being expected to win. [3,4]\n6. Therefore, Alice is expected to win. [5]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 5,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is necessarily happy.\n3. Therefore, Carol has the property of being necessarily happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being necessarily happy. [3,4]\n6. Therefore, Alice is necessarily happy. [5]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 6,
+    "Text": "1. Alice is identical to the winner.\n2. Alice is necessarily happy.\n3. Therefore, the winner is necessarily happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 7,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Alice is believed to be a spy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 8,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is a spy.\n3. Therefore, Carol has the property of being a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being a spy. [3,4]\n6. Therefore, Alice is a spy. [5]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 9,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is happy.\n3. Therefore, Carol has the property of being happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being happy. [3,4]\n6. Therefore, Alice is happy. [5]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 10,
+    "Text": "1. Every student was admitted by the report.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the report. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 11,
+    "Text": "1. Every student was admitted by the same token.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same token. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student was greeted by the river.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the river. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 13,
+    "Text": "1. Every student was admitted by this method.\n2. Alice is a student.\n3. Therefore, Alice was admitted by this method. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 14,
+    "Text": "1. Every student was stopped by the door.\n2. Alice is a student.\n3. Therefore, Alice was stopped by the door. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 15,
+    "Text": "1. Every student was fed by the sea.\n2. Alice is a student.\n3. Therefore, Alice was fed by the sea. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 16,
+    "Text": "1. Every student was admitted by the fire.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the fire. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 17,
+    "Text": "1. Every student was admitted by the same teacher.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same teacher. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 18,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 19,
+    "Text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 20,
+    "Text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 21,
+    "Text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 22,
+    "Text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 23,
+    "Text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_fences.json:",
+    "Number": 24,
+    "Text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student is such that that student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student is such that that student sleeps for the most part.\n2. Alice is a student.\n3. Therefore, Alice sleeps for the most part. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student is such that that student sleeps on the whole.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the whole. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student is such that that student sleeps mostly.\n2. Alice is a student.\n3. Therefore, Alice sleeps mostly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 7,
+    "Text": "1. Every student is such that that student sleeps according to the report.\n2. Alice is a student.\n3. Therefore, Alice sleeps according to the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 8,
+    "Text": "1. Every student is such that that student is happy presumably.\n2. Alice is a student.\n3. Therefore, Alice is happy presumably. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 9,
+    "Text": "1. Every student is such that that student sleeps until that teacher leaves.\n2. Alice is a student.\n3. Therefore, Alice sleeps until that teacher leaves. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 10,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 11,
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 13,
+    "Text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 14,
+    "Text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fences.json:",
+    "Number": 15,
+    "Text": "1. Every student is such that that student reads a book.\n2. Alice is a student.\n3. Therefore, Alice reads a book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student is such that that student is not happy.\n2. Alice is a student.\n3. Therefore, Alice is not happy. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student is such that that student does not sleep.\n2. Alice is a student.\n3. Therefore, Alice does not sleep. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is not happy in the garden.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the garden. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student is such that that student is happy about that teacher.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student is such that that student is not happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 6,
+    "Text": "1. Every student is such that that student is not happy for the most part.\n2. Alice is a student.\n3. Therefore, Alice is not happy for the most part. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_fix_fences.json:",
+    "Number": 7,
+    "Text": "1. Every student is such that that student is happy about that teacher mostly.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher mostly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student is such that that student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student is such that that student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student is such that that student usually sleeps.\n2. Alice is a student.\n3. Therefore, Alice usually sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student is such that that student quietly sleeps.\n2. Alice is a student.\n3. Therefore, Alice quietly sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4792_scaffold_preverb_fences.json:",
+    "Number": 7,
+    "Text": "1. Every student is such that that student often sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice often sleeps in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student is such that that student read exactly one book.\n2. Alice is a student.\n3. Therefore, Alice read exactly one book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student is such that that student gives Bob a book.\n2. Alice is a student.\n3. Therefore, Alice gives Bob a book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 5,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 7,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 8,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 9,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being wise.\n3. Therefore, Socrates has the property of being wise. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 10,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being a philosopher.\n3. Therefore, Socrates has the property of being a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 11,
+    "Text": "1. Socrates is identical to Plato.\n2. Plato is a philosopher.\n3. Therefore, Socrates is a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student was sought by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was sought by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 13,
+    "Text": "1. Every student was expected by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was expected by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 14,
+    "Text": "1. Every student was awaited by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was awaited by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 15,
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 16,
+    "Text": "1. Every student is in the opinion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the opinion of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 17,
+    "Text": "1. Every student was desired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was desired by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 18,
+    "Text": "1. Every student was anticipated by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was anticipated by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 19,
+    "Text": "1. Every student was requested by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was requested by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 20,
+    "Text": "1. Every student was promised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was promised by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 21,
+    "Text": "1. Every student was ordered by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was ordered by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 22,
+    "Text": "1. Every student was hunted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was hunted by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 23,
+    "Text": "1. Every student was invented by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was invented by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 24,
+    "Text": "1. Every student was feared by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was feared by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 25,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being discussed at the meeting.\n4. Therefore, Socrates has the property of being discussed at the meeting. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 26,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being longed for.\n4. Therefore, Socrates has the property of being longed for. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 27,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the one Carol is hunting.\n4. Therefore, Socrates has the property of being the one Carol is hunting. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 28,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being Carol's favorite.\n4. Therefore, Socrates has the property of being Carol's favorite. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 29,
+    "Text": "1. Every student was longed for by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was longed for by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 30,
+    "Text": "1. Every student was blorfed by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was blorfed by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 31,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 32,
+    "Text": "1. Every student is such that that student sleeps at exactly one place.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly one place. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 33,
+    "Text": "1. Every student is such that that student sleeps at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 34,
+    "Text": "1. Every student is such that that student sleeps at exactly one time.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly one time. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 35,
+    "Text": "1. Every student is such that that student sleeps at just one place.\n2. Alice is a student.\n3. Therefore, Alice sleeps at just one place. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 36,
+    "Text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 37,
+    "Text": "1. Every student is such that that student sleeps at exactly three tables.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly three tables. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 38,
+    "Text": "1. Every student is such that that student sleeps at only one table.\n2. Alice is a student.\n3. Therefore, Alice sleeps at only one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 39,
+    "Text": "1. Every student is such that that student sleeps at a single table.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a single table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 40,
+    "Text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 41,
+    "Text": "1. Every student is such that that student reads at only one table.\n2. Bob is a student.\n3. Therefore, Bob reads at only one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 42,
+    "Text": "1. Every student is in the view of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the view of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 43,
+    "Text": "1. Every student is in the abstract.\n2. Alice is a student.\n3. Therefore, Alice is in the abstract. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 44,
+    "Text": "1. Every student is in the long run.\n2. Alice is a student.\n3. Therefore, Alice is in the long run. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 45,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 46,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being famous.\n4. Therefore, Socrates has the property of being famous. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 47,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being notorious.\n4. Therefore, Socrates has the property of being notorious. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 48,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the topic of the lecture.\n4. Therefore, Socrates has the property of being the topic of the lecture. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 49,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being on Carol's mind.\n4. Therefore, Socrates has the property of being on Carol's mind. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 50,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the subject of the rumor.\n4. Therefore, Socrates has the property of being the subject of the rumor. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 51,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 52,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being awaited.\n4. Therefore, Socrates has the property of being awaited. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 53,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the target of the hunt.\n4. Therefore, Socrates has the property of being the target of the hunt. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 54,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being in Carol's thoughts.\n4. Therefore, Socrates has the property of being in Carol's thoughts. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 55,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 56,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the man Carol is thinking about.\n4. Therefore, Socrates has the property of being the man Carol is thinking about. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_fences.json:",
+    "Number": 57,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_sh_fences.json:",
+    "Number": 1,
+    "Text": "Adjectives: doubtable\n1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.\n2. The body of Descartes has the property of being doubtable by Descartes.\n3. It is not the case that Descartes has the property of being doubtable by Descartes.\n| 4. Suppose Descartes has every property that the body of Descartes has.\n| 5. Therefore, Descartes has the property of being doubtable by Descartes. [2,4]\n| 6. Therefore, contradiction. [3,5]\n7. Therefore, it is not the case that Descartes has every property that the body of Descartes has. [4-6]\n8. Therefore, it is not the case that Descartes is identical to the body of Descartes. [1,7]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_sh_fences.json:",
+    "Number": 2,
+    "Text": "Adjectives: glorped\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being glorped.\n4. Therefore, Socrates has the property of being glorped. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_sh_fences.json:",
+    "Number": 3,
+    "Text": "Nouns: zorp\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a zorp.\n4. Therefore, Socrates has the property of being a zorp. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_sh_fences.json:",
+    "Number": 4,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being wise.\n4. Therefore, Zorbo has the property of being wise. [2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4793_sh_fences.json:",
+    "Number": 5,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being taller than Zorbo.\n4. Therefore, Zorbo has the property of being taller than Zorbo. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4793_sh_fences.json:",
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a philosopher.\n4. Therefore, Socrates has the property of being a philosopher. [2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 1,
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 2,
+    "Text": "Names: EWL1\n1. Every principle is defensible.\n2. EWL1 is a principle.\n3. Therefore, EWL1 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 3,
+    "Text": "1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 4,
+    "Text": "Names: C\n1. Every principle is defensible.\n2. C is a principle.\n3. Therefore, C is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 5,
+    "Text": "Names: 3\n1. Every principle is defensible.\n2. 3 is a principle.\n3. Therefore, 3 is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 6,
+    "Text": "Names: Local Expectations\n1. Every principle is defensible.\n2. Local Expectations is a principle.\n3. Therefore, Local Expectations is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 7,
+    "Text": "Names: Equal-and-Risky\n1. Every policy is risky.\n2. Equal-and-Risky is a policy.\n3. Therefore, Equal-and-Risky is risky. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 8,
+    "Text": "Names: Action B\n1. Every action is good.\n2. Action B is an action.\n3. Therefore, Action B is good. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 9,
+    "Text": "1. Every policy is risky.\n2. Alice and Bob is a policy.\n3. Therefore, Alice and Bob is risky. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 10,
+    "Text": "1. Every sequence is finite.\n2. The sequence of the devil's deals is a sequence.\n3. Therefore, the sequence of the devil's deals is finite. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 11,
+    "Text": "1. If HR recommends the City adopt X and X is identical to Y, then HR recommends the City adopt Y.\n2. HR recommends the City adopt the pilot.\n3. The pilot is identical to the six-month pilot of the four-day work week.\n4. Therefore, HR recommends the City adopt the six-month pilot of the four-day work week. [1,2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 12,
+    "Text": "1. Every sequence is finite.\n2. A sequence of deals is a sequence.\n3. Therefore, a sequence of deals is finite. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 13,
+    "Text": "1. Every sequence is finite.\n2. The sequences of the deals are a sequence.\n3. Therefore, the sequences of the deals are finite. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 14,
+    "Text": "1. If the probability is non-zero, then Alice wins.\n2. The probability is non-zero.\n3. Therefore, Alice wins. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 15,
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 16,
+    "Text": "1. Every interval of time is not bounded.\n2. The day is an interval of time.\n3. Therefore, the day is not bounded. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_fences.json:",
+    "Number": 17,
+    "Text": "1. If X is a pilot, then X is trained.\n2. The pilot with the badge is a pilot.\n3. Therefore, the pilot with the badge is trained. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 1,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Carol has the property of being believed to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being believed to be a spy. [3,4]\n6. Therefore, Alice is believed to be a spy. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 2,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is sought.\n3. Therefore, Carol has the property of being sought. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being sought. [3,4]\n6. Therefore, Alice is sought. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 3,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is known to be a spy.\n3. Therefore, Carol has the property of being known to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being known to be a spy. [3,4]\n6. Therefore, Alice is known to be a spy. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 4,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is expected to win.\n3. Therefore, Carol has the property of being expected to win. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being expected to win. [3,4]\n6. Therefore, Alice is expected to win. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 5,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is necessarily happy.\n3. Therefore, Carol has the property of being necessarily happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being necessarily happy. [3,4]\n6. Therefore, Alice is necessarily happy. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 6,
+    "Text": "1. Alice is identical to the winner.\n2. Alice is necessarily happy.\n3. Therefore, the winner is necessarily happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 7,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Alice is believed to be a spy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 8,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is a spy.\n3. Therefore, Carol has the property of being a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being a spy. [3,4]\n6. Therefore, Alice is a spy. [5]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 9,
+    "Text": "1. Alice is identical to Carol.\n2. Carol is happy.\n3. Therefore, Carol has the property of being happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being happy. [3,4]\n6. Therefore, Alice is happy. [5]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 10,
+    "Text": "1. Every student was admitted by the report.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 11,
+    "Text": "1. Every student was admitted by the same token.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same token. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 12,
+    "Text": "1. Every student was greeted by the river.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the river. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 13,
+    "Text": "1. Every student was admitted by this method.\n2. Alice is a student.\n3. Therefore, Alice was admitted by this method. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 14,
+    "Text": "1. Every student was stopped by the door.\n2. Alice is a student.\n3. Therefore, Alice was stopped by the door. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 15,
+    "Text": "1. Every student was fed by the sea.\n2. Alice is a student.\n3. Therefore, Alice was fed by the sea. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 16,
+    "Text": "1. Every student was admitted by the fire.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the fire. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 17,
+    "Text": "1. Every student was admitted by the same teacher.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same teacher. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 18,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 19,
+    "Text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 20,
+    "Text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 21,
+    "Text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 22,
+    "Text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 23,
+    "Text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-brief.md",
+    "Number": 24,
+    "Text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student sleeps for the most part.\n2. Alice is a student.\n3. Therefore, Alice sleeps for the most part. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student sleeps on the whole.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the whole. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student sleeps mostly.\n2. Alice is a student.\n3. Therefore, Alice sleeps mostly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student sleeps according to the report.\n2. Alice is a student.\n3. Therefore, Alice sleeps according to the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 8,
+    "Text": "1. Every student is such that that student is happy presumably.\n2. Alice is a student.\n3. Therefore, Alice is happy presumably. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 9,
+    "Text": "1. Every student is such that that student sleeps until that teacher leaves.\n2. Alice is a student.\n3. Therefore, Alice sleeps until that teacher leaves. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 10,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 11,
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 12,
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 13,
+    "Text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 14,
+    "Text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh.md",
+    "Number": 15,
+    "Text": "1. Every student is such that that student reads a book.\n2. Alice is a student.\n3. Therefore, Alice reads a book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student is not happy.\n2. Alice is a student.\n3. Therefore, Alice is not happy. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student does not sleep.\n2. Alice is a student.\n3. Therefore, Alice does not sleep. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is not happy in the garden.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the garden. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student is happy about that teacher.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student is not happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student is not happy for the most part.\n2. Alice is a student.\n3. Therefore, Alice is not happy for the most part. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh2.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student is happy about that teacher mostly.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher mostly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student usually sleeps.\n2. Alice is a student.\n3. Therefore, Alice usually sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 5,
+    "Text": "1. Every student is such that that student quietly sleeps.\n2. Alice is a student.\n3. Therefore, Alice quietly sleeps. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4792-sh3.md",
+    "Number": 7,
+    "Text": "1. Every student is such that that student often sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice often sleeps in the main. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 2,
+    "Text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 3,
+    "Text": "1. Every student is such that that student read exactly one book.\n2. Alice is a student.\n3. Therefore, Alice read exactly one book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student gives Bob a book.\n2. Alice is a student.\n3. Therefore, Alice gives Bob a book. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 5,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 7,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 8,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 9,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being wise.\n3. Therefore, Socrates has the property of being wise. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 10,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being a philosopher.\n3. Therefore, Socrates has the property of being a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 11,
+    "Text": "1. Socrates is identical to Plato.\n2. Plato is a philosopher.\n3. Therefore, Socrates is a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 12,
+    "Text": "1. Every student was sought by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was sought by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 13,
+    "Text": "1. Every student was expected by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was expected by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 14,
+    "Text": "1. Every student was awaited by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was awaited by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 15,
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-brief.md",
+    "Number": 16,
+    "Text": "1. Every student is in the opinion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the opinion of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 1,
+    "Text": "1. Every student was desired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was desired by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 2,
+    "Text": "1. Every student was anticipated by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was anticipated by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 3,
+    "Text": "1. Every student was requested by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was requested by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 4,
+    "Text": "1. Every student was promised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was promised by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 5,
+    "Text": "1. Every student was ordered by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was ordered by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 6,
+    "Text": "1. Every student was hunted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was hunted by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 7,
+    "Text": "1. Every student was invented by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was invented by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-final.md",
+    "Number": 8,
+    "Text": "1. Every student was feared by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was feared by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-sh.md",
+    "Number": 1,
+    "Text": "Adjectives: doubtable\n1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.\n2. The body of Descartes has the property of being doubtable by Descartes.\n3. It is not the case that Descartes has the property of being doubtable by Descartes.\n| 4. Suppose Descartes has every property that the body of Descartes has.\n| 5. Therefore, Descartes has the property of being doubtable by Descartes. [2,4]\n| 6. Therefore, contradiction. [3,5]\n7. Therefore, it is not the case that Descartes has every property that the body of Descartes has. [4-6]\n8. Therefore, it is not the case that Descartes is identical to the body of Descartes. [1,7]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-sh.md",
+    "Number": 2,
+    "Text": "Adjectives: glorped\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being glorped.\n4. Therefore, Socrates has the property of being glorped. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-sh.md",
+    "Number": 3,
+    "Text": "Nouns: zorp\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a zorp.\n4. Therefore, Socrates has the property of being a zorp. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-sh.md",
+    "Number": 4,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being wise.\n4. Therefore, Zorbo has the property of being wise. [2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-sh.md",
+    "Number": 5,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being taller than Zorbo.\n4. Therefore, Zorbo has the property of being taller than Zorbo. [2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_historical_fences.json:v4793-sh.md",
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a philosopher.\n4. Therefore, Socrates has the property of being a philosopher. [2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 1,
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 2,
+    "Text": "Nouns: flerb2\n1. Every flerb2 sleeps.\n2. Alice is a flerb2.\n3. Therefore, Alice sleeps. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 3,
+    "Text": "1. Every student was pursued by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was pursued by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 4,
+    "Text": "1. Every student was coveted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was coveted by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 5,
+    "Text": "1. Every student was kicked by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was kicked by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 6,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 7,
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 8,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a celebrity.\n3. Therefore, Plato is a celebrity. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 9,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a secret.\n3. Therefore, Plato is a secret. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 10,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a philosopher.\n3. Therefore, Plato is a philosopher. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 11,
+    "Text": "1. Every student is such that that student sleeps officially.\n2. Alice is a student.\n3. Therefore, Alice sleeps officially. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 12,
+    "Text": "1. Every student is such that that student sleeps on paper.\n2. Alice is a student.\n3. Therefore, Alice sleeps on paper. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 13,
+    "Text": "1. Every student who is such that that student sleeps officially is happy.\n2. Alice is a student who is such that that student sleeps officially.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 14,
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 15,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 16,
+    "Text": "1. Every student is under the illusion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is under the illusion of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 17,
+    "Text": "1. Every student is on the surface.\n2. Alice is a student.\n3. Therefore, Alice is on the surface. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 18,
+    "Text": "1. Every student is in Bob's opinion.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's opinion. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 19,
+    "Text": "1. Every student is under the law.\n2. Alice is a student.\n3. Therefore, Alice is under the law. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 20,
+    "Text": "1. Every student is a person.\n2. Every person is in Bob's opinion.\n3. Therefore, every student is in Bob's opinion. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 21,
+    "Text": "1. Every student is in the garden.\n2. Alice is a student.\n3. Therefore, Alice is in the garden. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 22,
+    "Text": "1. Every student is in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 23,
+    "Text": "1. Every student is a genius in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 24,
+    "Text": "1. Every student is such that that student sleeps in the average case.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the average case. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 25,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a mystery.\n3. Therefore, Carol is a mystery. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 26,
+    "Text": "1. Every student was praised by the majority.\n2. Alice is a student.\n3. Therefore, Alice was praised by the majority. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 27,
+    "Text": "1. Every student was praised by the handful.\n2. Alice is a student.\n3. Therefore, Alice was praised by the handful. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 28,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 29,
+    "Text": "1. Every student is such that that student sleeps at a couple of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a couple of places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 30,
+    "Text": "1. Every student is a spy under the assumption of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy under the assumption of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 31,
+    "Text": "1. Every student is a spy from the perspective of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy from the perspective of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 32,
+    "Text": "1. Every student was praised by the testimony of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the testimony of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 33,
+    "Text": "1. Every student was praised by the election.\n2. Alice is a student.\n3. Therefore, Alice was praised by the election. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 34,
+    "Text": "1. Every student was recommended by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was recommended by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 35,
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 36,
+    "Text": "1. Each friend of the mayor is happy.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 37,
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 38,
+    "Text": "1. Every friend of teachers is happy.\n2. Alice is a friend of teachers.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 39,
+    "Text": "1. Every friend of every teacher is happy.\n2. Alice is a friend of every teacher.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 40,
+    "Text": "1. Every friend of the mayor from Paris is happy.\n2. Alice is a friend of the mayor from Paris.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:r12-brief",
+    "Number": 41,
+    "Text": "1. Every rival of the celebrity is happy.\n2. Alice is a rival of the celebrity.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 8,
+    "Text": "1. Every student was pursued by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was pursued by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 10,
+    "Text": "1. Every student was coveted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was coveted by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 17,
+    "Text": "1. Every student was craved by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was craved by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 130,
+    "Text": "1. Every student is a person.\n2. Every person was pursued by the mayor.\n3. Therefore, every student was pursued by the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 39,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a celebrity.\n3. Therefore, Plato is a celebrity. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 40,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a legend.\n3. Therefore, Plato is a legend. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 41,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a secret.\n3. Therefore, Plato is a secret. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 79,
+    "Text": "1. Every student is such that that student sleeps officially.\n2. Alice is a student.\n3. Therefore, Alice sleeps officially. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 80,
+    "Text": "1. Every student is such that that student sleeps nominally.\n2. Alice is a student.\n3. Therefore, Alice sleeps nominally. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 81,
+    "Text": "1. Every student is such that that student sleeps ostensibly.\n2. Alice is a student.\n3. Therefore, Alice sleeps ostensibly. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 82,
+    "Text": "1. Every student is such that that student sleeps technically.\n2. Alice is a student.\n3. Therefore, Alice sleeps technically. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 83,
+    "Text": "1. Every student is such that that student sleeps theoretically.\n2. Alice is a student.\n3. Therefore, Alice sleeps theoretically. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 84,
+    "Text": "1. Every student is such that that student sleeps apparently.\n2. Alice is a student.\n3. Therefore, Alice sleeps apparently. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 85,
+    "Text": "1. Every student is such that that student sleeps in theory.\n2. Alice is a student.\n3. Therefore, Alice sleeps in theory. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 86,
+    "Text": "1. Every student is such that that student sleeps in principle.\n2. Alice is a student.\n3. Therefore, Alice sleeps in principle. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 87,
+    "Text": "1. Every student is such that that student sleeps in practice.\n2. Alice is a student.\n3. Therefore, Alice sleeps in practice. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 88,
+    "Text": "1. Every student is such that that student sleeps on paper.\n2. Alice is a student.\n3. Therefore, Alice sleeps on paper. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 89,
+    "Text": "1. Every student is such that that student sleeps in name.\n2. Alice is a student.\n3. Therefore, Alice sleeps in name. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 90,
+    "Text": "1. Every student is such that that student sleeps at heart.\n2. Alice is a student.\n3. Therefore, Alice sleeps at heart. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 91,
+    "Text": "1. Every student is such that that student sleeps basically.\n2. Alice is a student.\n3. Therefore, Alice sleeps basically. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 92,
+    "Text": "1. Every student is such that that student sleeps essentially.\n2. Alice is a student.\n3. Therefore, Alice sleeps essentially. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 93,
+    "Text": "1. Every student is such that that student sleeps virtually.\n2. Alice is a student.\n3. Therefore, Alice sleeps virtually. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 94,
+    "Text": "1. Every student is such that that student sleeps practically.\n2. Alice is a student.\n3. Therefore, Alice sleeps practically. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 95,
+    "Text": "1. Every student is such that that student sleeps in effect.\n2. Alice is a student.\n3. Therefore, Alice sleeps in effect. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 96,
+    "Text": "1. Every student is such that that student sleeps by law.\n2. Alice is a student.\n3. Therefore, Alice sleeps by law. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 97,
+    "Text": "1. Every student is such that that student sleeps in spirit.\n2. Alice is a student.\n3. Therefore, Alice sleeps in spirit. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 98,
+    "Text": "1. Every student is such that that student sleeps in a way.\n2. Alice is a student.\n3. Therefore, Alice sleeps in a way. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 99,
+    "Text": "1. Every student is such that that student sleeps legally.\n2. Alice is a student.\n3. Therefore, Alice sleeps legally. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 129,
+    "Text": "1. Every student who is such that that student sleeps officially is happy.\n2. Alice is a student who is such that that student sleeps officially.\n3. Therefore, Alice is happy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 132,
+    "Text": "1. Every student is such that that student sleeps technically.\n2. Alice is a student.\n3. Therefore, Alice sleeps technically. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 115,
+    "Text": "1. Every student is under the law.\n2. Alice is a student.\n3. Therefore, Alice is under the law. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 119,
+    "Text": "1. Every student is in Bob's opinion.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's opinion. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 121,
+    "Text": "1. Every student is in Bob's judgment.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's judgment. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 122,
+    "Text": "1. Every student is in Bob's estimation.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's estimation. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 125,
+    "Text": "1. Every student is on the books.\n2. Alice is a student.\n3. Therefore, Alice is on the books. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 131,
+    "Text": "1. Every student is a person.\n2. Every person is in Bob's opinion.\n3. Therefore, every student is in Bob's opinion. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 43,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is pursued.\n3. Therefore, Plato is pursued. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 44,
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is coveted.\n3. Therefore, Plato is coveted. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 116,
+    "Text": "1. Every student is on the surface.\n2. Alice is a student.\n3. Therefore, Alice is on the surface. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 117,
+    "Text": "1. Every student is in the abstract.\n2. Alice is a student.\n3. Therefore, Alice is in the abstract. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4794_r12_fences.json:claude",
+    "Number": 18,
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being famous.\n3. Therefore, Socrates has the property of being famous. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 13,
+    "Text": "1. Every student is under the impression.\n2. Alice is a student.\n3. Therefore, Alice is under the impression. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 56,
+    "Text": "1. Every student is under the illusion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is under the illusion of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 16,
+    "Text": "1. Every student is in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 55,
+    "Text": "1. Every student is a genius in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 62,
+    "Text": "1. Every student is a genius in the judgment of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the judgment of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 54,
+    "Text": "1. Every student is such that that student sleeps in the average case.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the average case. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 49,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a mystery.\n3. Therefore, Carol is a mystery. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 50,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a secret.\n3. Therefore, Carol is a secret. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 19,
+    "Text": "1. Every student was praised by the majority.\n2. Alice is a student.\n3. Therefore, Alice was praised by the majority. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 20,
+    "Text": "1. Every student was praised by the score.\n2. Alice is a student.\n3. Therefore, Alice was praised by the score. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexB",
+    "Number": 57,
+    "Text": "1. Every student was praised by the handful.\n2. Alice is a student.\n3. Therefore, Alice was praised by the handful. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 7,
+    "Text": "1. Every student is such that that student sleeps at a couple of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a couple of places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 57,
+    "Text": "1. Every student is such that that student sleeps at a pair of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a pair of places. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 14,
+    "Text": "1. Every student is a spy under the assumption of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy under the assumption of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 16,
+    "Text": "1. Every student is a spy on the authority of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy on the authority of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 59,
+    "Text": "1. Every student is a spy from the perspective of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy from the perspective of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 13,
+    "Text": "1. Every student is a spy in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy in the eyes of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 15,
+    "Text": "1. Every student is a spy in the judgment of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy in the judgment of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 3,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a legend.\n3. Therefore, Carol is a legend. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 54,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is an icon.\n3. Therefore, Carol is an icon. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 55,
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a celebrity.\n3. Therefore, Carol is a celebrity. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 60,
+    "Text": "1. Every student was praised by the testimony of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the testimony of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 22,
+    "Text": "1. Every student was praised by the voice of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the voice of the mayor. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 24,
+    "Text": "1. Every student was praised by the election.\n2. Alice is a student.\n3. Therefore, Alice was praised by the election. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4794_r12_fences.json:codexA",
+    "Number": 6,
+    "Text": "1. Every student was recommended by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was recommended by the mayor. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 1,
+    "Text": "1. The wall cracked.\n2. The roof leaked.\n3. The gate is open.\n4. Therefore, both (the wall cracked) and (the roof leaked) and (the gate is open). [1,2,3]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 2,
+    "Text": "1. The wall cracked.\n2. The roof leaked.\n3. Most garden soil is dry.\n4. Therefore, both (the wall cracked) and (the roof leaked) and (most garden soil is dry). [1,2,3]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 3,
+    "Text": "1. Both (at every point, the wall was dry) and (the roof was sound).\n2. Therefore, the roof was sound. [1]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 4,
+    "Text": "1. At every point, the wall was dry.\n2. The roof was sound.\n3. Therefore, both (at every point, the wall was dry) and (the roof was sound). [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 5,
+    "Text": "1. I think it is pretty clear that the garden is wet.\n2. Therefore, I think it is pretty clear that the garden is wet. [1]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 6,
+    "Text": "1. It is pretty clear that the garden is wet.\n2. Therefore, the garden is wet. [1]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 7,
+    "Text": "1. If X is a belief, then X is fallible.\n2. The belief about the book is a belief.\n3. Therefore, the belief about the book is fallible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 8,
+    "Text": "1. If X is a belief, then X is fallible.\n2. A belief about the book is a belief.\n3. Therefore, a belief about the book is fallible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 9,
+    "Text": "1. If Alice is a student and Bob saw the fire and the fire was big, then the garden is open.\n2. Alice is a student.\n3. Bob saw the fire.\n4. The fire was big.\n5. Therefore, the garden is open. [1,2,3,4]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 10,
+    "Text": "1. If Alice is a student, then the garden is open.\n2. If the garden is open, then the pond is full.\n| 3. Suppose Alice is a student.\n| 4. Therefore, the garden is open. [1,3]\n| 5. Therefore, the pond is full. [2,4]\n6. Therefore, if Alice is a student, then the pond is full. [3-5]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 11,
+    "Text": "1. Alice says that (the garden is open) if and only if (the gate is open).\n2. If (Alice says that (the garden is open) if and only if (the gate is open)), then the pond is full.\n3. Therefore, the pond is full. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 12,
+    "Text": "1. The location of the wide and old gardens is a feature.\n2. If X is a feature, then X matters.\n3. Therefore, the location of the wide and old gardens matters. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 13,
+    "Text": "1. Either the gate is open or (Alice knows that (the garden is open) only if (the pond is full)).\n2. It is not the case that (Alice knows that (the garden is open) only if (the pond is full)).\n3. Therefore, the gate is open. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 14,
+    "Text": "1. The gate is open.\n2. If the gate is open, then the pond would be full.\n3. Therefore, the pond would be full. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v4795_fences.json:",
+    "Number": 15,
+    "Text": "1. If the gate were open, then the pond would be full.\n2. If the pond were full, then the garden would be wet.\n3. Therefore, if the gate were open, then the garden would be wet. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 1,
+    "Text": "1. Every student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 2,
+    "Text": "1. Every student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 3,
+    "Text": "1. Every student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 4,
+    "Text": "1. Every student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 5,
+    "Text": "1. Every student greets the new teacher.\n2. Alice is a student.\n3. Therefore, Alice greets the new teacher. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 6,
+    "Text": "1. Every lab sells every model to every government.\n2. Acme is a lab.\n3. Therefore, Acme sells every model to every government. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 7,
+    "Text": "1. Every student is a friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a friend of the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 8,
+    "Text": "1. Every student lives in Paris.\n2. Alice is a student.\n3. Therefore, Alice lives in Paris. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 9,
+    "Text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 10,
+    "Text": "1. Every student is a person who admires the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a person who admires the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 11,
+    "Text": "1. Every student greets every teacher who admires the mayor.\n2. Alice is a student.\n3. Therefore, Alice greets every teacher who admires the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 12,
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 13,
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 14,
+    "Text": "1. Every student is such that that student sleeps without exception.\n2. Alice is a student.\n3. Therefore, Alice sleeps without exception. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 15,
+    "Text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 16,
+    "Text": "1. Every student is such that that student is ready only on Monday.\n2. Alice is a student.\n3. Therefore, Alice is ready only on Monday. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 17,
+    "Text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 18,
+    "Text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 19,
+    "Text": "1. If Bob is rich, then Alice is happy.\n2. Bob is rich.\n3. Therefore, Alice is happy. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 20,
+    "Text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Alice is happy in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 21,
+    "Text": "1. Every student is happy on the average.\n2. Alice is a student.\n3. Alice is happy on the average. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 22,
+    "Text": "1. Every student sleeps in the main.\n2. Alice is a student.\n3. Alice sleeps in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 23,
+    "Text": "1. Every student sleeps on the average.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the average. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 24,
+    "Text": "1. Every student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 25,
+    "Text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is happy in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 26,
+    "Text": "1. Every student is happy on the average.\n2. Alice is a student.\n3. Therefore, Alice is happy on the average. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 27,
+    "Text": "1. Every student sleeps to the best of Alice's knowledge.\n2. Alice is a student.\n3. Therefore, Alice sleeps to the best of Alice's knowledge. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 28,
+    "Text": "1. Every student is happy if Alice is rich.\n2. Bob is a student.\n3. Therefore, Bob is happy if Alice is rich. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 29,
+    "Text": "1. Every student is a person.\n2. Every person is happy in the main.\n3. Therefore, every student is happy in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 30,
+    "Text": "1. Every student is a person.\n2. Every person is happy.\n3. Therefore, every student is happy. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 31,
+    "Text": "1. Every student is a person who is happy in the garden.\n2. Every person who is happy in the garden is rich.\n3. Therefore, every student is rich. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 32,
+    "Text": "1. Every student is a person who admires the mayor.\n2. Every person who admires the mayor is wise.\n3. Therefore, every student is wise. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 33,
+    "Text": "1. Every student is a person.\n2. Every person is such that that person sleeps in the garden.\n3. Therefore, every student is such that that student sleeps in the garden. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 34,
+    "Text": "1. Every student is a mere muddy person.\n2. Alice is a student.\n3. Therefore, Alice is a mere muddy person. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 35,
+    "Text": "1. Every rescue is a mere muddy clothing action.\n2. The swim is a rescue.\n3. Therefore, the swim is a mere muddy clothing action. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 36,
+    "Text": "1. Every enactment of the principle mandates distant deprivation rescue.\n2. The statute is an enactment of the principle.\n3. Therefore, the statute mandates distant deprivation rescue. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 37,
+    "Text": "1. Every student is a muddy person.\n2. Alice is a student.\n3. Therefore, Alice is a muddy person. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 38,
+    "Text": "1. Every student is very happy.\n2. Alice is a student.\n3. Therefore, Alice is very happy. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 39,
+    "Text": "1. Every student is extremely tired.\n2. Alice is a student.\n3. Therefore, Alice is extremely tired. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 40,
+    "Text": "1. Every student is probably happy.\n2. Alice is a student.\n3. Therefore, Alice is probably happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 41,
+    "Text": "1. Every student is in the garden.\n2. Alice is a student.\n3. Therefore, Alice is in the garden. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 42,
+    "Text": "1. Every rescue is in our power.\n2. The swim is a rescue.\n3. Therefore, the swim is in our power. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 43,
+    "Text": "1. Every student is in the garden in the main.\n2. Alice is a student.\n3. Therefore, Alice is in the garden in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 44,
+    "Text": "1. Every student is in general happy.\n2. Alice is a student.\n3. Therefore, Alice is in general happy. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 45,
+    "Text": "1. Every student is permitted to enter the archive.\n2. Alice is a student.\n3. Therefore, Alice is permitted to enter the archive. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 46,
+    "Text": "1. Every student is permitted to enter the archive in the main.\n2. Alice is a student.\n3. Therefore, Alice is permitted to enter the archive in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 47,
+    "Text": "1. Every student is a person who reads books.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 48,
+    "Text": "1. Every student is a person who reads books in the main.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 49,
+    "Text": "1. Every student reads old books.\n2. Alice is a student.\n3. Therefore, Alice reads old books. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 50,
+    "Text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is happy in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 51,
+    "Text": "1. Every enactment fundamentally changes our daily life.\n2. The statute is an enactment.\n3. Therefore, the statute fundamentally changes our daily life. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 52,
+    "Text": "1. Every student is such that that student is very happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is very happy in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 53,
+    "Text": "1. Every treated sample is a sample in which the inhibitor blocked the enzyme.\n2. The vial is a treated sample.\n3. Therefore, the vial is a sample in which the inhibitor blocked the enzyme. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 54,
+    "Text": "1. Every student is a person with whom the mayor works.\n2. Alice is a student.\n3. Therefore, Alice is a person with whom the mayor works. [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 55,
+    "Text": "1. Every treated sample is a sample in which the inhibitor blocked the enzyme in the main.\n2. The vial is a treated sample.\n3. Therefore, the vial is a sample in which the inhibitor blocked the enzyme in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 56,
+    "Text": "1. Every student is a person who reads books in the main.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 57,
+    "Text": "1. Every case is a situation in which (it is true that (Bob is rich)).\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (it is true that (Bob is rich)). [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 58,
+    "Text": "1. Every case is a situation in which (Bob is rich).\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (Bob is rich). [1,2]\n",
+    "Valid": true
+  },
+  {
+    "Source": "v479_fences.json:",
+    "Number": 59,
+    "Text": "1. Every case is a situation in which (Bob is rich) in the main.\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (Bob is rich) in the main. [1,2]\n",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 93,
+    "Text": "1. Every student is such that that student is an adult by the law.\n2. Alice is a student.\n3. Therefore, Alice is an adult by the law. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 97,
+    "Text": "1. Every student is such that that student sleeps in the movie.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the movie. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 98,
+    "Text": "1. Every student is such that that student sleeps in the book.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the book. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 100,
+    "Text": "1. Every student is such that that student is happy in the picture.\n2. Alice is a student.\n3. Therefore, Alice is happy in the picture. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 101,
+    "Text": "1. Every student is such that that student is an adult under the rules.\n2. Alice is a student.\n3. Therefore, Alice is an adult under the rules. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 102,
+    "Text": "1. Every student is such that that student is guilty in the court.\n2. Alice is a student.\n3. Therefore, Alice is guilty in the court. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/claude",
+    "Number": 104,
+    "Text": "1. Every student is such that that student is rich in the report.\n2. Alice is a student.\n3. Therefore, Alice is rich in the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexA",
+    "Number": 9,
+    "Text": "1. Every student is such that that student is happy in the story.\n2. Alice is a student.\n3. Alice is happy in the story. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexA",
+    "Number": 13,
+    "Text": "1. Every student is a hero in the legend.\n2. Alice is a student.\n3. Alice is a hero in the legend. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexA",
+    "Number": 14,
+    "Text": "1. Every student is such that that student is happy in the report.\n2. Alice is a student.\n3. Alice is happy in the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexA",
+    "Number": 58,
+    "Text": "1. Every student is such that that student is happy in the simulation.\n2. Alice is a student.\n3. Alice is happy in the simulation. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexA",
+    "Number": 65,
+    "Text": "1. Every student is a genius in the report.\n2. Alice is a student.\n3. Alice is a genius in the report. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexA",
+    "Number": 66,
+    "Text": "1. Every student is a hero under the constitution.\n2. Alice is a student.\n3. Alice is a hero under the constitution. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 6,
+    "Text": "1. Every student is such that that student is rich in the story.\n2. Alice is a student.\n3. Therefore, Alice is rich in the story. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 57,
+    "Text": "1. Every student is such that that student is happy in the fantasy.\n2. Alice is a student.\n3. Therefore, Alice is happy in the fantasy. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 15,
+    "Text": "1. Every student is a hero in the legend.\n2. Alice is a student.\n3. Therefore, Alice is a hero in the legend. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 8,
+    "Text": "1. Every student is such that that student is happy on the surface.\n2. Alice is a student.\n3. Therefore, Alice is happy on the surface. [1,2]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 51,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is admired.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being admired. [2]\n5. Therefore, Alice has the property of being admired. [3,4]\n6. Therefore, Alice is admired. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 52,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is esteemed.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being esteemed. [2]\n5. Therefore, Alice has the property of being esteemed. [3,4]\n6. Therefore, Alice is esteemed. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 53,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is recommended.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being recommended. [2]\n5. Therefore, Alice has the property of being recommended. [3,4]\n6. Therefore, Alice is recommended. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 54,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is familiar.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being familiar. [2]\n5. Therefore, Alice has the property of being familiar. [3,4]\n6. Therefore, Alice is familiar. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 55,
+    "Text": "1. Alice is identical to Bob.\n2. Bob is popular.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being popular. [2]\n5. Therefore, Alice has the property of being popular. [3,4]\n6. Therefore, Alice is popular. [5]",
+    "Valid": false
+  },
+  {
+    "Source": "r13/codexB",
+    "Number": 61,
+    "Text": "1. Alice is identical to the author of the book.\n2. The author of the book is admired.\n3. Therefore, Alice has every property that the author of the book has. [1]\n4. Therefore, the author of the book has the property of being admired. [2]\n5. Therefore, Alice has the property of being admired. [3,4]\n6. Therefore, Alice is admired. [5]",
+    "Valid": false
+  },
+  {"Source": "r13/claude-ET", "Number": 20, "Text": "1. If Alice sleeps, then it is pretty clear that Alice sleeps.\n2. It is not the case that it is pretty clear that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": false},
+  {"Source": "ET", "Number": 1, "Text": "1. If Alice sleeps, then it is obvious that Alice sleeps.\n2. It is not the case that it is obvious that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": false},
+  {"Source": "ET", "Number": 2, "Text": "1. If Alice sleeps, then it is likely that Alice sleeps.\n2. It is not the case that it is likely that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": false},
+  {"Source": "ET", "Number": 3, "Text": "1. If Alice sleeps, then it seems clear that Alice sleeps.\n2. It is not the case that it seems clear that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": false},
+  {"Source": "ET", "Number": 4, "Text": "1. If Alice sleeps, then probably Alice sleeps.\n2. It is not the case that probably Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": false},
+  {"Source": "ET", "Number": 5, "Text": "1. If Alice sleeps, then it is evident that Alice sleeps.\n2. It is not the case that it is evident that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": false},
+  {"Source": "ET", "Number": 6, "Text": "1. I think it is pretty clear that the garden is wet.\n2. Therefore, I think it is pretty clear that the garden is wet. [1]", "Valid": true},
+  {"Source": "ET", "Number": 7, "Text": "1. If Alice sleeps, then the water is clear.\n2. It is not the case that the water is clear.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": true},
+  {"Source": "r11/claude-cost", "Number": 146, "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being praised by the critics.\n4. Therefore, Socrates has the property of being praised by the critics. [2,3]", "Valid": false},
+  {"Source": "r11/claude-cost", "Number": 163, "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol met.\n4. Therefore, Socrates has the property of being the person Carol met. [2,3]", "Valid": false},
+  {"Source": "ET", "Number": 8, "Text": "1. If Alice sleeps, then it is true that Alice sleeps.\n2. It is not the case that it is true that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]", "Valid": true}
+]

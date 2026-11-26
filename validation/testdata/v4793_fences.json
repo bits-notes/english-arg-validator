@@ -1,0 +1,214 @@
+[
+  {
+    "number": 1,
+    "text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 2,
+    "text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 3,
+    "text": "1. Every student is such that that student read exactly one book.\n2. Alice is a student.\n3. Therefore, Alice read exactly one book. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 4,
+    "text": "1. Every student is such that that student gives Bob a book.\n2. Alice is a student.\n3. Therefore, Alice gives Bob a book. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 5,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 6,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 7,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 8,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 9,
+    "text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being wise.\n3. Therefore, Socrates has the property of being wise. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 10,
+    "text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being a philosopher.\n3. Therefore, Socrates has the property of being a philosopher. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 11,
+    "text": "1. Socrates is identical to Plato.\n2. Plato is a philosopher.\n3. Therefore, Socrates is a philosopher. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 12,
+    "text": "1. Every student was sought by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was sought by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 13,
+    "text": "1. Every student was expected by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was expected by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 14,
+    "text": "1. Every student was awaited by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was awaited by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 15,
+    "text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 16,
+    "text": "1. Every student is in the opinion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the opinion of the mayor. [1,2]",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 17,
+    "text": "1. Every student was desired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was desired by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 18,
+    "text": "1. Every student was anticipated by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was anticipated by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 19,
+    "text": "1. Every student was requested by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was requested by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 20,
+    "text": "1. Every student was promised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was promised by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 21,
+    "text": "1. Every student was ordered by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was ordered by the mayor. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 22,
+    "text": "1. Every student was hunted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was hunted by the mayor. [1,2]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 23,
+    "text": "1. Every student was invented by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was invented by the mayor. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 24,
+    "text": "1. Every student was feared by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was feared by the mayor. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 25,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being discussed at the meeting.\n4. Therefore, Socrates has the property of being discussed at the meeting. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 26,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being longed for.\n4. Therefore, Socrates has the property of being longed for. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 27,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the one Carol is hunting.\n4. Therefore, Socrates has the property of being the one Carol is hunting. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 28,
+    "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being Carol's favorite.\n4. Therefore, Socrates has the property of being Carol's favorite. [2,3]",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 29,
+    "text": "1. Every student was longed for by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was longed for by the mayor. [1,2]",
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "number": 30,
+    "text": "1. Every student was blorfed by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was blorfed by the mayor. [1,2]",
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "number": 31,
+    "text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {"number": 32, "text": "1. Every student is such that that student sleeps at exactly one place.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly one place. [1,2]", "valid": false, "rule": ""},
+  {"number": 33, "text": "1. Every student is such that that student sleeps at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly one table. [1,2]", "valid": false, "rule": ""},
+  {"number": 34, "text": "1. Every student is such that that student sleeps at exactly one time.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly one time. [1,2]", "valid": false, "rule": ""},
+  {"number": 35, "text": "1. Every student is such that that student sleeps at just one place.\n2. Alice is a student.\n3. Therefore, Alice sleeps at just one place. [1,2]", "valid": false, "rule": ""},
+  {"number": 36, "text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]", "valid": false, "rule": ""},
+  {"number": 37, "text": "1. Every student is such that that student sleeps at exactly three tables.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly three tables. [1,2]", "valid": false, "rule": ""},
+  {"number": 38, "text": "1. Every student is such that that student sleeps at only one table.\n2. Alice is a student.\n3. Therefore, Alice sleeps at only one table. [1,2]", "valid": false, "rule": ""},
+  {"number": 39, "text": "1. Every student is such that that student sleeps at a single table.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a single table. [1,2]", "valid": false, "rule": ""},
+  {"number": 40, "text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]", "valid": false, "rule": ""},
+  {"number": 41, "text": "1. Every student is such that that student reads at only one table.\n2. Bob is a student.\n3. Therefore, Bob reads at only one table. [1,2]", "valid": false, "rule": ""},
+  {"number": 42, "text": "1. Every student is in the view of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the view of the mayor. [1,2]", "valid": false, "rule": ""},
+  {"number": 43, "text": "1. Every student is in the abstract.\n2. Alice is a student.\n3. Therefore, Alice is in the abstract. [1,2]", "valid": true, "rule": ""},
+  {"number": 44, "text": "1. Every student is in the long run.\n2. Alice is a student.\n3. Therefore, Alice is in the long run. [1,2]", "valid": true, "rule": ""},
+  {"number": 45, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]", "valid": false, "rule": ""},
+  {"number": 46, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being famous.\n4. Therefore, Socrates has the property of being famous. [2,3]", "valid": false, "rule": ""},
+  {"number": 47, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being notorious.\n4. Therefore, Socrates has the property of being notorious. [2,3]", "valid": false, "rule": ""},
+  {"number": 48, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the topic of the lecture.\n4. Therefore, Socrates has the property of being the topic of the lecture. [2,3]", "valid": false, "rule": ""},
+  {"number": 49, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being on Carol's mind.\n4. Therefore, Socrates has the property of being on Carol's mind. [2,3]", "valid": false, "rule": ""},
+  {"number": 50, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the subject of the rumor.\n4. Therefore, Socrates has the property of being the subject of the rumor. [2,3]", "valid": false, "rule": ""},
+  {"number": 51, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]", "valid": false, "rule": ""},
+  {"number": 52, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being awaited.\n4. Therefore, Socrates has the property of being awaited. [2,3]", "valid": false, "rule": ""},
+  {"number": 53, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the target of the hunt.\n4. Therefore, Socrates has the property of being the target of the hunt. [2,3]", "valid": false, "rule": ""},
+  {"number": 54, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being in Carol's thoughts.\n4. Therefore, Socrates has the property of being in Carol's thoughts. [2,3]", "valid": false, "rule": ""},
+  {"number": 55, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]", "valid": false, "rule": ""},
+  {"number": 56, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the man Carol is thinking about.\n4. Therefore, Socrates has the property of being the man Carol is thinking about. [2,3]", "valid": false, "rule": ""},
+  {"number": 57, "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]", "valid": false, "rule": ""}
+]

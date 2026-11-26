@@ -138,6 +138,9 @@ func readingFOL(f *folFormula) string {
 		}
 		ops := map[string]string{"and": "∧", "or": "∨", "implies": "→", "iff": "↔"}
 		if op, ok := ops[f.op]; ok {
+			if f.op == "implies" && !f.materialGuard {
+				op = "⇒"
+			}
 			return "(" + render(f.children[0], env) + " " + op + " " + render(f.children[1], env) + ")"
 		}
 		cs := make([]string, len(f.children))
@@ -181,7 +184,9 @@ func readingConjunctiveMP(conjuncts []string, consequent string) string {
 func readingUniversal(pair clausePair) *folFormula {
 	a := &folFormula{op: "atom", symbol: "is/" + pair.left, terms: []string{"$reading"}}
 	b := &folFormula{op: "atom", symbol: "is/" + pair.right, terms: []string{"$reading"}}
-	f := fol("every", fol("implies", a, b))
+	guard := fol("implies", a, b)
+	guard.materialGuard = true
+	f := fol("every", guard)
 	f.symbol = "$reading"
 	return f
 }

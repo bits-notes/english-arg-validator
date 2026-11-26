@@ -325,7 +325,7 @@ func TestEntailmentGateTruthTableOracle(t *testing.T) {
 		if _, parsed := ParseNumberedArgument(argument, numberedArgumentOptions{}); !parsed.Passed {
 			t.Fatalf("oracle syntax failure: %s\n%s", parsed.Message, argument)
 		}
-		report, result := CheckEntailmentGate(argument)
+		report, result := checkInferenceGate(argument)
 		if len(report.Steps) != 1 || report.Passed != result.Passed {
 			t.Fatalf("inconsistent oracle gate result: %+v %s\n%s", report, result.Message, argument)
 		}
@@ -446,7 +446,7 @@ func TestEntailmentGateFitchTruthTableOracle(t *testing.T) {
 		if _, r := ParseNumberedArgument(argument, numberedArgumentOptions{}); !r.Passed {
 			t.Fatalf("oracle syntax: %s\n%s", r.Message, argument)
 		}
-		report, result := CheckEntailmentGate(argument)
+		report, result := checkInferenceGate(argument)
 		if report.Passed != result.Passed {
 			t.Fatal("inconsistent gate result")
 		}
@@ -650,7 +650,7 @@ func TestEntailmentGateV15ModalOracle(t *testing.T) {
 			if listedStrictRefusal(t, argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(argument)
+			report, result := checkInferenceGate(argument)
 			if report.Passed != tc.valid || result.Passed != tc.valid {
 				t.Fatalf("valid=%v: %s %+v", tc.valid, result.Message, report)
 			}

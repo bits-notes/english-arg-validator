@@ -49,7 +49,7 @@ func relationWords(s string) bool {
 	return true
 }
 
-// opaqueContextWord reports whether opaqueContextWords matches inside one
+// opaqueContextWord checks the legacy grammar view of the shared tags in one
 // whitespace-free word. Its alternatives contain no spaces, so a match in a
 // joined string is always a match inside one of its words: checking word by
 // word is exact. Results are cached per word, which keeps the long span loops in
@@ -68,7 +68,7 @@ func opaqueContextWord(w string) bool {
 	if v, ok := opaqueContextWordCache.Load(w); ok {
 		return v.(bool)
 	}
-	m := opaqueContextWords.MatchString(w)
+	m := v4793LegacyContextWords.MatchString(w)
 	if opaqueContextWordCount.Load() < opaqueContextWordCacheLimit {
 		if _, loaded := opaqueContextWordCache.LoadOrStore(w, m); !loaded {
 			opaqueContextWordCount.Add(1)
@@ -76,6 +76,40 @@ func opaqueContextWord(w string) bool {
 	}
 	return m
 }
+// relationCountingPhrase: s opens with a counting or proportional quantifier (exactly/at least/at most/more than/
+// fewer than/most/few/many/several/only/just/both/all/a numeral …). Such a phrase is a quantifier, never a name.
+func relationCountingPhrase(s string) bool {
+	w := strings.Fields(strings.ToLower(s))
+	if len(w) == 0 {
+		return false
+	}
+	if len(w) > 1 && (w[0] == "at" && (w[1] == "least" || w[1] == "most") || (w[0] == "more" || w[0] == "fewer" || w[0] == "less") && w[1] == "than" ||
+		w[0] == "a" && (w[1] == "few" || w[1] == "couple" || w[1] == "handful" || w[1] == "dozen" || w[1] == "lot" || w[1] == "majority" || w[1] == "minority")) {
+		return true
+	}
+	return v4793QuantityWords[w[0]] && w[0] != "every" && w[0] != "each" && w[0] != "some" && w[0] != "no" ||
+		looseNumber.MatchString(w[0]) && looseNumber.FindString(w[0]) == w[0] || w[0] == "all" || w[0] == "both" || w[0] == "neither" || w[0] == "either"
+}
+
+// relationCountingClause: some word position of s opens a counting phrase.
+func relationCountingClause(s string) bool {
+	w := strings.Fields(normalizeClause(s))
+	for i := range w {
+		if relationCountingPhrase(strings.Join(w[i:min(i+3, len(w))], " ")) && !wordSet("all both either neither only just")[w[i]] {
+			return true
+		}
+	}
+	return false
+}
+
+// relationTerm: relationTermCandidate under this policy (v48.3: loose refuses counting phrases as terms).
+func (policy strictRules) relationTerm(s string) (relationTerm, bool) {
+	if policy.counting_terms_refused && relationCountingPhrase(s) {
+		return relationTerm{}, false
+	}
+	return relationTermCandidate(s)
+}
+
 func relationTermCandidate(s string) (relationTerm, bool) {
 	t := relationTerm{text: s}
 	first, rest, _ := strings.Cut(s, " ")
@@ -116,6 +150,15 @@ func relationCandidates(statement string) []relationClause {
 }
 
 func (policy strictRules) relationCandidates(statement string) []relationClause {
+	return memoStrict(policy, "relation", statement, strictRules.relationCandidatesUncached)
+}
+
+func (policy strictRules) relationCandidatesUncached(statement string) []relationClause {
+	// v48.3: any clause with a counting phrase has no relational reading in loose (it would split "at most" into a
+	// name "at" and a verb "most one student admires").
+	if policy.counting_terms_refused && relationCountingClause(statement) {
+		return nil
+	}
 	if out := policy.nplaceCandidates(statement); len(out) > 0 {
 		return out
 	}
@@ -129,7 +172,7 @@ func (policy strictRules) relationCandidates(statement string) []relationClause 
 	scaffold, innerNot := false, false
 	if head, body, ok := strings.Cut(s, " is such that "); ok {
 		var valid bool
-		bound, valid = relationTermCandidate(head)
+		bound, valid = policy.relationTerm(head)
 		if !valid || bound.quant == "" {
 			return nil
 		}
@@ -191,7 +234,7 @@ func (policy strictRules) relationCandidates(statement string) []relationClause 
 					r.terms[slot], boundSlot = bound, slot
 				} else {
 					var ok bool
-					r.terms[slot], ok = relationTermCandidate(piece)
+					r.terms[slot], ok = policy.relationTerm(piece)
 					if !ok {
 						valid = false
 						break
@@ -335,6 +378,11 @@ func relationHasQuantifier(s string) bool {
 }
 
 func (policy strictRules) matchRelationalRule(p []NumberedArgumentStep, c NumberedArgumentStep, rule string) schemaMatchOutcome {
+	if rule == "UI" || rule == "negative UI" {
+		if out, refused := policy.universalAgreementRefusal(p[0].Statement); refused {
+			return out
+		}
+	}
 	if !relationHasQuantifier(p[0].Statement) && !relationHasQuantifier(c.Statement) && len(policy.nplaceCandidates(p[0].Statement)) == 0 && len(policy.nplaceCandidates(c.Statement)) == 0 {
 		return schemaMatchOutcome{}
 	}
@@ -355,6 +403,17 @@ func (policy strictRules) matchRelationalRule(p []NumberedArgumentStep, c Number
 					continue
 				}
 			}
+			admissible := true
+			for _, terms := range [][]relationTerm{a.terms, b.terms} {
+				for _, term := range terms {
+					if term.quant == "" && !policy.admissibleInstanceTerm(term.text) {
+						admissible = false
+					}
+				}
+			}
+			if !admissible {
+				continue
+			}
 			if a.verb != b.verb {
 				continue
 			}
@@ -364,6 +423,9 @@ func (policy strictRules) matchRelationalRule(p []NumberedArgumentStep, c Number
 				memberships = policy.relationMembership(p[1].Statement)
 			}
 			for _, member := range memberships {
+				if len(p) == 2 && !policy.admissibleInstanceTerm(member.left) {
+					continue
+				}
 				all := true
 				for _, x := range a.readings() {
 					for _, y := range b.readings() {
@@ -609,6 +671,11 @@ func (policy strictRules) gateRelationalScopes(c NumberedArgumentStep, steps map
 		s := steps[id]
 		if id == c.Number {
 			s = c
+		}
+		// v48.3 (design review l3 codexA/035): the scope rewriting reads clauses without policy, so a counting phrase
+		// ("at most one student") would be a name there. In loose, a line with one gets no relational scope reading.
+		if policy.counting_terms_refused && relationCountingClause(s.Statement) {
+			return raw
 		}
 		if !relationHasQuantifier(s.Statement) && len(policy.nplaceCandidates(s.Statement)) == 0 {
 			continue
@@ -872,7 +939,7 @@ func (policy strictRules) relationalEEName(first, existential NumberedArgumentSt
 	for _, pair := range conjunctionCandidates(first.Statement) {
 		for _, sides := range [][2]string{{pair.left, pair.right}, {pair.right, pair.left}} {
 			for _, m := range policy.relationMembership(sides[0]) {
-				if !fitchNamePattern.MatchString(m.left) {
+				if !fitchNamePattern.MatchString(m.left) || !policy.admissibleInstanceTerm(m.left) {
 					continue
 				}
 				for _, source := range policy.relationCandidates(existential.Statement) {

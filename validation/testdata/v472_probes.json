@@ -1,0 +1,128 @@
+[
+  {
+    "id": "unlisted-name",
+    "argument": "1. If X sleeps, then X rests.\n2. Schmingus Flerbbus sleeps.\n3. Schmingus Flerbbus rests. [1,2]",
+    "passed": false
+  },
+  {
+    "id": "declared-name",
+    "argument": "Names: Schmingus, Flerbbus\n1. If X sleeps, then X rests.\n2. Schmingus Flerbbus sleeps.\n3. Schmingus Flerbbus rests. [1,2]",
+    "passed": true
+  },
+  {
+    "id": "veto-names-majority",
+    "argument": "Names: majority\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-nouns-people",
+    "argument": "Nouns: people\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-names-group",
+    "argument": "Names: group\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-names-it",
+    "argument": "Names: it\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-adjectives-every",
+    "argument": "Adjectives: every\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-nouns-two",
+    "argument": "Nouns: two\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-names-may",
+    "argument": "Names: may\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-nouns-water",
+    "argument": "Nouns: water\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-nouns-team",
+    "argument": "Nouns: team\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-nouns-crowd",
+    "argument": "Nouns: crowd\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-adjectives-twenty-first",
+    "argument": "Adjectives: twenty-first\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-nouns-money",
+    "argument": "Nouns: money\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-adjectives-former",
+    "argument": "Adjectives: former\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "veto-names-Robots",
+    "argument": "Names: Robots\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": false,
+    "rule": "decl."
+  },
+  {
+    "id": "name-common-adjective",
+    "argument": "Names: Green\n1. Green is green.\n2. Green is green. [1]",
+    "passed": false,
+    "rule": "decl.name_collision"
+  },
+  {
+    "id": "plural-tightens-some",
+    "argument": "Plural nouns: flurben\n1. Some flurben sleep.\n2. Some flurben sleep. [1]",
+    "passed": false,
+    "rule": "amb.some-plural"
+  },
+  {
+    "id": "unused-warning",
+    "argument": "Nouns: quuxtron\n1. Alice sleeps.\n2. Alice sleeps. [1]",
+    "passed": true
+  },
+  {
+    "id": "distributive-stays-closed",
+    "argument": "Adjectives: glorpy\n1. Alice and Bob are glorpy.\n2. Alice and Bob are glorpy. [1]",
+    "passed": false
+  },
+  {
+    "id": "pronoun-stays-closed",
+    "argument": "Names: Schmingus\n1. If it sleeps, then Schmingus rests.\n2. It sleeps.\n3. Schmingus rests. [1,2]",
+    "passed": false
+  },
+  {
+    "id": "indefinite-stays-closed",
+    "argument": "Names: Schmingus\n1. If X sleeps, then X rests.\n2. A Schmingus sleeps.\n3. A Schmingus rests. [1,2]",
+    "passed": false
+  }
+]

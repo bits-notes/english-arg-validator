@@ -7,8 +7,9 @@ import (
 	"sync/atomic"
 )
 
-// StrictNote explains a conservative catalog refusal. A note is attached only
-// when disabling this rule alone certifies the failed step. It is not a verdict.
+// StrictNote carries a diagnostic or an advisory, never a verdict. Refusal
+// diagnostics explain rules whose removal certifies a failed step; note.*
+// advisories explain conventions used by successful steps.
 type StrictNote struct {
 	ID          string   `json:"id"`
 	Name        string   `json:"name"`
@@ -30,6 +31,7 @@ func (policy strictRules) strictStepPasses(step NumberedArgumentStep, steps map[
 	if counter := strictRetryCounter.Load(); counter != nil {
 		counter.Add(1)
 	}
+	policy.vocabulary = vocabularyOf(steps)
 	policy.slotNames = schematicNameEvidence(steps)
 	policy.termSlots = ruleTermSlots(step, steps)
 	policy.pluralWitnessBlocked = rulePluralWitnessBlocks(step, steps)
@@ -284,12 +286,12 @@ var strictNotes = []StrictNote{
 	{ID: "eg.name_witness", Name: "Named existential witnesses", Since: "v44.0", Why: "A definite may covary with another quantifier; descriptions do not fix one witness.", AlsoRefuses: []string{"1. The dog is red.\n2. Therefore, something is red. [1]"}, Fix: []string{"State the existential claim as its own premise, or use an evidenced proper name in an unquantified subject clause."}},
 	{ID: "term.numeral", Name: "No numeral-led terms", Since: "v44.0", Why: "A numeral phrase can state an exact quantity rather than identify one constant.", AlsoRefuses: []string{"1. All rodents are animals.\n2. Six mice are rodents.\n3. Therefore, six mice are animals. [1,2]"}, Fix: []string{"Name the thing, or use 'the mouse'."}},
 	{ID: "identity.constant_sides", Name: "Constant identity sides", Since: "v44.0", Why: "Pronouns can shift referent and quantities need not identify one object.", AlsoRefuses: []string{"1. He is identical to Alpha.\n2. He is identical to Beta.\n3. Therefore, Alpha is identical to Beta. [1,2]"}, Fix: []string{"Name the thing, or use 'the dog' on each side."}},
-	{ID: "identity.extensional_context", Name: "Closed extensional identity contexts", Since: "v44.0", Why: "An unlisted predicate may describe an intensional role under which co-referring names cannot be exchanged.", AlsoRefuses: []string{"1. The man is identical to Clark.\n2. The man is famous as a hero.\n3. Therefore, Clark is famous as a hero. [1,2]"}, Fix: []string{"State the substituted claim as a premise."}},
+	{ID: "identity.extensional_context", Name: "Closed extensional identity contexts", Since: "v44.0", Why: "An unlisted predicate may describe an intensional role under which co-referring names cannot be exchanged.", AlsoRefuses: []string{"1. The man is identical to Clark.\n2. The man is popular as a hero.\n3. Therefore, Clark is popular as a hero. [1,2]"}, Fix: []string{"State the substituted claim as a premise."}},
 	{ID: "slot.letter_in_name", Name: "Letters adjacent to names", Since: "v44.0", Why: "A schematic letter may be a literal component of Model U or Malcolm X.", AlsoRefuses: []string{"1. If Model U is red, then Model U is warm.\n2. Model U is red.\n3. Therefore, Model U is warm. [1,2]"}, Fix: []string{"Use a variable away from names, or write the name out."}},
-	{ID: "term.inflection_verbatim", Name: "Verbatim noun inflection", Since: "v44.0", Why: "A plural surface may not denote instances of the stem guessed by deleting its suffix.", AlsoRefuses: []string{"1. All dogs are wet.\n2. The dog is a dog.\n3. Therefore, the dog is wet. [1,2]"}, Fix: []string{"Write the rule with singular 'every N' (Every dog is wet)."}},
+	{ID: "term.inflection_verbatim", Name: "Verbatim noun and verb inflection", Since: "v44.0", Why: "A plural surface may not denote instances of the stem guessed by deleting its suffix. Instantiation must also preserve the premise verb form; singular every/each subjects cannot use a bare base verb unless it is also a past form. All/all-the subjects (with any head noun) and conjoined subjects are plural, so use every for a singular instance.", AlsoRefuses: []string{"1. All dogs are wet.\n2. The dog is a dog.\n3. Therefore, the dog is wet. [1,2]"}, Fix: []string{"Write the rule with singular 'every N' (Every dog is wet).", "Keep the verb exactly as in the premise (Alice cut the paper).", universalAgreementHint, pluralUniversalHint}},
 	{ID: "scope.mixed_andor", Name: "Mixed connective scope", Since: "v44.0", Why: "A and B or C may mean A and (B or C) or (A and B) or C; relative clauses and lowercase names do not disambiguate it.", AlsoRefuses: []string{"1. Ann is a singer who dances and Bob is happy or Cal reads.\n2. Therefore, Ann is a singer who dances. [1]"}, Fix: []string{"Use 'both … and' or 'either … or' to show the grouping."}},
 	{ID: "scope.clause_start", Name: "Controlled clause starts", Since: "v44.0", Why: "Each inspected clause must start with a determiner, proper name, pronoun or numeral. An unrecognized start may be an operator with wider scope.", AlsoRefuses: []string{"1. It is not the case that perhaps the lamp is lit and the door is open.\n2. Therefore, either it is not the case that perhaps the lamp is lit or it is not the case that the door is open. [1]"}, Fix: []string{"Move the operator into each clause, or state the claim as an explicit premise."}},
-	{ID: "opener.ing_frame", Name: "Initial -ing frame", Since: "v44.0", Why: "Following the script may qualify the entire conjunction rather than name its subject. Even genuine gerund subjects are refused when inspected.", AlsoRefuses: []string{"1. It is not the case that it is not the case that swimming is healthy.\n2. Therefore, swimming is healthy. [1]"}, Fix: []string{"Move the frame into each clause, or state the framed claim as its own premise."}},
+	{ID: "opener.ing_frame", Name: "Initial -ing frame", Since: "v44.0", Why: "Following the script may qualify the entire conjunction rather than name its subject. Even genuine gerund subjects are refused when inspected.", AlsoRefuses: []string{"1. It is not the case that it is not the case that swimming is healthy.\n2. Therefore, swimming is healthy. [1]"}, Fix: []string{"Move the frame into each clause, or state the framed claim as its own premise.", initialIngHint}},
 	{ID: "scope.elided_copula", Name: "Closed copula elision", Since: "v44.0", Why: "In Either the men are quiet or fish, fish may be a verb rather than a predicate with an omitted copula. Unknown predicates are not expanded.", AlsoRefuses: []string{"1. Either the men are quiet or fish.\n2. Therefore, either the men are quiet or the men are fish. [1]"}, Fix: []string{"Repeat the subject and verb: 'or the men are fish'."}},
 	{ID: "scope.description_negation", Name: "Description negation scope", Since: "v44.0", Why: "Wide negation need not assert that a description denotes; narrow predicate negation can presuppose existence. Only proper names permit the conversion.", AlsoRefuses: []string{"1. It is not the case that the present king of France is bald.\n2. Therefore, the present king of France is not bald. [1]"}, Fix: []string{"Add 'There is exactly one present king of France' and name it, or keep the wide negation."}},
 	{ID: "opener.ly_exception", Name: "Adverb-capable noun exceptions", Since: "v44.0", Why: "Daily, early and only can be adverbs with scope over an entire sentence, even when they also have nominal uses.", AlsoRefuses: []string{"1. It is not the case that it is not the case that daily the lamp is lit.\n2. Therefore, daily the lamp is lit. [1]"}, Fix: []string{"Move the adverb into each clause, or state the framed claim as its own premise."}},
@@ -300,7 +302,7 @@ var strictNotes = []StrictNote{
 		Since:       "v46.2",
 		Why:         "a pronoun's referent depends on context and can differ between statements",
 		AlsoRefuses: []string{"1. If it rains, then it is wet.\n2. It rains.\n3. Therefore, it is wet. [1,2]"},
-		Fix:         []string{"replace the pronoun with the name or noun phrase it refers to, e.g. 'the card'"},
+		Fix:         []string{"replace the pronoun with the name or noun phrase it refers to, e.g. 'the card'; repeat that noun phrase in each statement, or declare its name with a Names: header"},
 	},
 	{
 		ID:          "term.possessive_cross_statement",
@@ -314,4 +316,10 @@ var strictNotes = []StrictNote{
 		Why:         `"a/an N" can mean any N (generic) or some N (existential), and the step can depend on which`,
 		Fix:         []string{`use a name (Rex), "every N" for the generic reading, or "some N" / "there is an N that ..." for the existential reading`},
 		AlsoRefuses: []string{"1. Every guard is awake.\n2. An officer is a guard.\n3. Therefore, an officer is awake. [1,2]"}},
+	{ID: "term.verb_number", Name: "Verbatim verb number", Since: "v47.2.1",
+		Why:         "Changing is/are, was/were, has/have or does/do can change the number of the subject and hence the proposition.",
+		Fix:         []string{"Keep the copula or auxiliary number verbatim in matched clauses."},
+		AlsoRefuses: []string{"1. The dog is hungry.\n2. Therefore, the dog are hungry. [1]"}},
+	{ID: "term.opaque_property", Name: "Opaque property predicate", Since: "v47.9.2", Why: "An opaque predicate cannot be carried through property abstraction or co-reference.", Fix: []string{v4792OpaquePropertyHint}, AlsoRefuses: []string{"1. Carol is sought.\n2. Therefore, Carol has the property of being sought. [1]"}},
+	{ID: "term.identity_unreviewed_word", Name: "Unreviewed identity predicate word", Since: "v47.9.3", Why: "A predicate transported through co-reference or property reasoning must use reviewed content words; only declared Names supply reviewed terms.", Fix: []string{v4793UnreviewedHint}, AlsoRefuses: []string{"1. Carol is zorbaceous.\n2. Therefore, Carol has the property of being zorbaceous. [1]"}},
 }

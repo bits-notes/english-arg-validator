@@ -37,11 +37,17 @@ var v21AcceptedCases = []v20GateCase{
 }
 
 func TestCatalogV21(t *testing.T) {
-	if EntailmentGateCatalogVersion != "v46.5" {
+	if EntailmentGateCatalogVersion != "v48.8" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 	for _, tc := range v21AcceptedCases {
-		t.Run(tc.name, func(t *testing.T) { checkV20Case(t, tc) })
+		t.Run(tc.name, func(t *testing.T) {
+			if tc.name == "literal that-clause predicate" {
+				assertStrictRefusal(t, tc.argument, "term.opaque_property", "Drop the property step")
+				return
+			}
+			checkV20Case(t, tc)
+		})
 	}
 	for _, tc := range []struct {
 		arg  string
@@ -168,8 +174,11 @@ func TestCatalogV21PropertyScope(t *testing.T) {
 
 func TestCatalogV21FormsAppendOnly(t *testing.T) {
 	names := EntailmentGateForms()
-	if len(names) != 121 { // v27 appends six description forms; v29 appends two unless forms.
+	if len(names) != 122 { // v47.2 appends schematic instantiation of a premise.
 		t.Fatalf("form count %d", len(names))
+	}
+	if names[121] != "schematic instantiation of a premise" {
+		t.Fatalf("v47.2 appended form: %s", names[121])
 	}
 	want := "property instantiation (arbitrary property)|distinguishing property|distinguishing property nonidentity|distinguishing property non-inclusion"
 	if got := strings.Join(names[81:85], "|"); got != want {
@@ -179,7 +188,7 @@ func TestCatalogV21FormsAppendOnly(t *testing.T) {
 	if got := strings.Join(names[113:119], "|"); got != want {
 		t.Fatalf("v27 appended forms: %s", got)
 	}
-	if got := strings.Join(names[119:], "|"); got != "unless elimination|unless conversion" {
+	if got := strings.Join(names[119:121], "|"); got != "unless elimination|unless conversion" {
 		t.Fatalf("v29 appended forms: %s", got)
 	}
 }

@@ -97,7 +97,7 @@ func TestCatalogV25OpaqueScopeGuard(t *testing.T) {
 }
 
 func TestCatalogV25ReadableFallbackPrecedence(t *testing.T) {
-	_, report := CheckEntailmentGate("1. Either it rains or it rains and it snows.\n2. Therefore, it snows. [1]")
+	_, report := checkInferenceGate("1. Either it rains or it rains and it snows.\n2. Therefore, it snows. [1]")
 	if report.Passed {
 		t.Fatal("FOL fallback chose a mixed-connective reading")
 	}

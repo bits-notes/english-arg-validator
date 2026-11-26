@@ -15,7 +15,7 @@ func TestV46NameSlots(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			text := "1. " + tc.name + " is a nurse.\n2. If X is a nurse, then X is trained.\n3. Therefore, " + tc.name + " is trained. [1,2]"
-			r, res := CheckEntailmentGate(text)
+			r, res := checkInferenceGate(text)
 			if r.Passed != tc.pass {
 				t.Fatalf("pass=%v want=%v: %s", r.Passed, tc.pass, res.Message)
 			}
@@ -51,7 +51,7 @@ func TestV46ContextNameEvidence(t *testing.T) {
 	} {
 		t.Run(tc.name+tc.extra, func(t *testing.T) {
 			text := "1. If X arrived, then X was seen.\n2. " + tc.name + " arrived.\n3. " + tc.extra + "\n4. Therefore, " + tc.name + " was seen. [1,2]"
-			r, res := CheckEntailmentGate(text)
+			r, res := checkInferenceGate(text)
 			if r.Passed != tc.pass {
 				t.Fatalf("pass=%v want=%v: %s", r.Passed, tc.pass, res.Message)
 			}
@@ -95,7 +95,7 @@ func TestV46DegreeOpeners(t *testing.T) {
 				t.Errorf("opener pass=%v want=%v", got, tc.pass)
 			}
 			text := "1. Both " + statement + " and the bell rings.\n2. Therefore, " + statement + ". [1]"
-			r, res := CheckEntailmentGate(text)
+			r, res := checkInferenceGate(text)
 			if r.Passed != tc.pass {
 				t.Fatalf("pass=%v want=%v: %s", r.Passed, tc.pass, res.Message)
 			}

@@ -58,7 +58,7 @@ func TestCatalogV9SurfaceForms(t *testing.T) {
 			if listedStrictRefusal(t, tt.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tt.argument)
+			report, result := checkInferenceGate(tt.argument)
 			if report.Passed != tt.want || result.Passed != tt.want {
 				t.Fatalf("want %v: %+v; %+v", tt.want, report, result)
 			}
@@ -84,7 +84,7 @@ func TestCatalogV9Contractions(t *testing.T) {
 			}
 			for _, direction := range [][2]string{pair, {pair[1], pair[0]}} {
 				argument := fmt.Sprintf("1. If %s %s %s, then Ben is ready.\n2. %s %s %s.\n3. Therefore, Ben is ready. [1,2]", subject, direction[0], complement, subject, direction[1], complement)
-				report, result := CheckEntailmentGate(argument)
+				report, result := checkInferenceGate(argument)
 				if !report.Passed || !result.Passed {
 					t.Fatalf("%s: %+v", argument, result)
 				}
@@ -98,7 +98,7 @@ func TestCatalogV9Markers(t *testing.T) {
 		t.Run(marker, func(t *testing.T) {
 			argument := fmt.Sprintf("1. The lamp is lit.\n2. %s the lamp is lit. [1]\n3. %s the lamp is lit. [2]", marker, marker)
 			for _, newline := range []string{"\n", "\r\n", "\r"} {
-				report, result := CheckEntailmentGate(strings.ReplaceAll(argument, "\n", newline))
+				report, result := checkInferenceGate(strings.ReplaceAll(argument, "\n", newline))
 				if !report.Passed || !result.Passed {
 					t.Fatalf("%+v", result)
 				}

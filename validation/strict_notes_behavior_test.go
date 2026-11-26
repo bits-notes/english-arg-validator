@@ -42,10 +42,16 @@ func TestStrictNotesConcurrentAndOwned(t *testing.T) {
 				// v46.1: bare plural/mass slot values refused (reading shift).
 				// The singular-value guard now explains the plural-witness example.
 				wantID := note.ID
+				// v47.8 item 2: the independent all-subject guard also blocks
+				// these examples when their original strictness flag is disabled.
+				maskedByAll := wantID == "noun.pluralia_tantum" || wantID == "term.numeral"
 				if wantID == "slot.plural_witness" {
 					wantID = "slot.value_singular"
 				}
-				report, _ := CheckEntailmentGate(note.AlsoRefuses[0], notesOn)
+				report, result := CheckEntailmentGate(note.AlsoRefuses[0], notesOn)
+				if maskedByAll && !strings.Contains(result.Message, "term.inflection_verbatim") {
+					t.Errorf("missing all-subject refusal: %s", result.Message)
+				}
 				if report.Passed {
 					t.Errorf("diagnostic leaked into verdict for %s", note.ID)
 					continue
@@ -62,7 +68,8 @@ func TestStrictNotesConcurrentAndOwned(t *testing.T) {
 				}
 				// v46.2: the pronoun example also fails the new cross-statement
 				// guard, so disabling identity.constant_sides alone cannot certify it.
-				if !found && wantID != "identity.constant_sides" {
+				jointIdentity := v4796AssertJointIdentityNote(t, note.AlsoRefuses[0], wantID, found)
+				if !found && wantID != "identity.constant_sides" && !maskedByAll && !jointIdentity {
 					t.Errorf("missing concurrent note %s", wantID)
 				}
 			}

@@ -1,0 +1,44 @@
+[
+  {
+    "number": 1,
+    "text": "1. Every student is such that that student is not happy.\n2. Alice is a student.\n3. Therefore, Alice is not happy. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 2,
+    "text": "1. Every student is such that that student does not sleep.\n2. Alice is a student.\n3. Therefore, Alice does not sleep. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 3,
+    "text": "1. Every student is such that that student is not happy in the garden.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the garden. [1,2]",
+    "valid": false,
+    "rule": "amb.negative-adjunct"
+  },
+  {
+    "number": 4,
+    "text": "1. Every student is such that that student is happy about that teacher.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 5,
+    "text": "1. Every student is such that that student is not happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the main. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 6,
+    "text": "1. Every student is such that that student is not happy for the most part.\n2. Alice is a student.\n3. Therefore, Alice is not happy for the most part. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 7,
+    "text": "1. Every student is such that that student is happy about that teacher mostly.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher mostly. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  }
+]

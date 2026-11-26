@@ -29,7 +29,7 @@
                   "1. If it rains, then it is wet.\n2. It rains.\n3. Therefore, it is wet. [1,2]"
                 ],
                 "fix": [
-                  "replace the pronoun with the name or noun phrase it refers to, e.g. 'the card'"
+                  "replace the pronoun with the name or noun phrase it refers to, e.g. 'the card'; repeat that noun phrase in each statement, or declare its name with a Names: header"
                 ]
               }
             ],

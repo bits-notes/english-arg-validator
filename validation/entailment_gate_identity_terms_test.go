@@ -41,7 +41,7 @@ func TestEntailmentGateIdentityTermsMustRefer(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			report, _ := CheckEntailmentGate(tc.argument)
+			report, _ := checkInferenceGate(tc.argument)
 			if report.Passed != tc.want {
 				t.Fatalf("accepted=%v, want %v\n%s", report.Passed, tc.want, tc.argument)
 			}
@@ -53,7 +53,7 @@ func TestEntailmentGateIdentityTermsMustRefer(t *testing.T) {
 // ordinary relation, so identity substitution goes through it.
 func TestEntailmentGateIntensionalVerbBlocked(t *testing.T) {
 	argument := "1. Lois is looking for Superman.\n2. Superman is identical to Clark.\n3. Therefore, Lois is looking for Clark. [1,2]"
-	if report, _ := CheckEntailmentGate(argument); report.Passed {
+	if report, _ := checkInferenceGate(argument); report.Passed {
 		t.Fatal("identity substitution through an intensional verb must be rejected")
 	}
 }

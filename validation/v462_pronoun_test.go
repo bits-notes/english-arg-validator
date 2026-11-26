@@ -17,7 +17,7 @@ var v462PronounProbes = map[string]struct{ text, rule string }{
 	"schema literal":      {"1. If X is fond of his wife, then X is happy.\n2. The man is fond of his wife.\n3. Therefore, the man is happy. [1,2]", "term.possessive_cross_statement"},
 	"schema value":        {"1. If Alice is X, then Bob is X.\n2. Alice is fond of his wife.\n3. Therefore, Bob is fond of his wife. [1,2]", "term.possessive_cross_statement"},
 	"property comparison": {"1. Socrates is identical to himself.\n2. Therefore, Socrates has the property of being identical to himself. [1]", "term.pronoun_cross_statement"},
-	"pattern matcher":     {"1. If he sings, then the bell rings.\n2. Therefore, if it is not the case that the bell rings, then it is not the case that he sings. [1]", "term.pronoun_cross_statement"},
+	"pattern matcher":     {"1. He sings.\n2. Therefore, it is not the case that it is not the case that he sings. [1]", "term.pronoun_cross_statement"},
 	"universal predicate": {"1. Every cat is fond of him.\n2. Felix is a cat.\n3. Therefore, Felix is fond of him. [1,2]", "term.pronoun_cross_statement"},
 	"modal pattern":       {"1. It is not the case that possibly, it is not the case that it is wet.\n2. Therefore, necessarily, it is wet. [1]", "term.pronoun_cross_statement"},
 	"Fitch scope":         {"1. If he sings, then Alice sings.\n| 2. Suppose he sings.\n| 3. Therefore, Alice sings. [1,2]\n4. Therefore, if he sings, then Alice sings. [2-3]", "term.pronoun_cross_statement"},

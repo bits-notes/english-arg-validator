@@ -1,0 +1,92 @@
+[
+  {
+    "number": 1,
+    "text": "1. Every student is such that that student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 2,
+    "text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 3,
+    "text": "1. Every student is such that that student sleeps for the most part.\n2. Alice is a student.\n3. Therefore, Alice sleeps for the most part. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 4,
+    "text": "1. Every student is such that that student sleeps on the whole.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the whole. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 5,
+    "text": "1. Every student is such that that student sleeps mostly.\n2. Alice is a student.\n3. Therefore, Alice sleeps mostly. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 6,
+    "text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 7,
+    "text": "1. Every student is such that that student sleeps according to the report.\n2. Alice is a student.\n3. Therefore, Alice sleeps according to the report. [1,2]",
+    "valid": false,
+    "rule": "amb.pp-attachment"
+  },
+  {
+    "number": 8,
+    "text": "1. Every student is such that that student is happy presumably.\n2. Alice is a student.\n3. Therefore, Alice is happy presumably. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 9,
+    "text": "1. Every student is such that that student sleeps until that teacher leaves.\n2. Alice is a student.\n3. Therefore, Alice sleeps until that teacher leaves. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 10,
+    "text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 11,
+    "text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 12,
+    "text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 13,
+    "text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "valid": false,
+    "rule": "term.clause_inside"
+  },
+  {
+    "number": 14,
+    "text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]",
+    "valid": false,
+    "rule": "comma.exact"
+  },
+  {
+    "number": 15,
+    "text": "1. Every student is such that that student reads a book.\n2. Alice is a student.\n3. Therefore, Alice reads a book. [1,2]",
+    "valid": true,
+    "rule": ""
+  }
+]

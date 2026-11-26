@@ -9,6 +9,8 @@ import (
 func TestCatalogV8Coverage(t *testing.T) {
 	// v44 by-design refusals: retained separately from the accepted controls.
 	refused := map[string]strictRefusal{
+		// v47.2.1: bare plural subjects are not individual witnesses.
+		"TestCatalogV8Coverage/whales": {"term.inflection_verbatim", "singular 'every N'"},
 		// scope.clause_start: an inspected clause has no admitted opener.
 		"TestCatalogV8Coverage/moral_exact_live_repair": {"scope.clause_start", "move the operator into each clause"},
 		// scope.clause_start: an inspected clause has no admitted opener.
@@ -26,6 +28,7 @@ func TestCatalogV8Coverage(t *testing.T) {
 		name, argument string
 		want           bool
 	}{
+		{"singular mammal", "1. Every mammal breathes air.\n2. Rex is a mammal.\n3. Therefore, Rex breathes air. [1,2]", true},
 		{"whales", "1. All mammals breathe air.\n2. Whales are mammals.\n3. Therefore, whales breathe air. [1,2]", true},
 		{"moral exact live repair", "1. Factory farming causes enormous suffering to animals that can feel pain.\n2. People can eat well without meat.\n3. If people can eat well without meat, then most of the suffering caused by factory farming is unnecessary.\n4. Therefore, most of the suffering caused by factory farming is unnecessary. [2,3]\n5. Causing unnecessary suffering is wrong.\n6. If factory farming causes enormous suffering to animals that can feel pain and most of the suffering caused by factory farming is unnecessary and causing unnecessary suffering is wrong, then we should stop supporting factory farming.\n7. Therefore, we should stop supporting factory farming. [1,4,5,6]", true},
 		{"three", "1. Rain falls.\n2. Wind blows.\n3. Snow melts.\n4. If rain falls and wind blows and snow melts, then rivers rise.\n5. Therefore, rivers rise. [4,3,1,2]", true},
@@ -59,7 +62,7 @@ func TestCatalogV8Coverage(t *testing.T) {
 			if listedStrictRefusal(t, tt.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tt.argument)
+			report, result := checkInferenceGate(tt.argument)
 			if report.Passed != tt.want || result.Passed != tt.want {
 				t.Fatalf("want passed=%v: report=%+v result=%+v", tt.want, report, result)
 			}
@@ -104,7 +107,7 @@ func TestPlainAndGateBound(t *testing.T) {
 			if listedStrictRefusal(t, strings.Join(lines, "\n"), refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(strings.Join(lines, "\n"))
+			report, result := checkInferenceGate(strings.Join(lines, "\n"))
 			if report.Passed != (count == 12) || result.Passed != (count == 12) {
 				t.Fatalf("unexpected cap result: %+v %+v", report, result)
 			}

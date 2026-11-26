@@ -1,0 +1,26 @@
+Natural Earth place names — public domain
+
+Source: https://github.com/nvkelso/natural-earth-vector
+Version: repository commit ca96624a56bd078437bca8184e78163e5039ad19
+Retrieved 2026-11-23 from raw.githubusercontent.com/nvkelso/natural-earth-vector.
+Upstream LICENSE.md: "Everything here is public domain."
+Terms: https://www.naturalearthdata.com/about/terms-of-use/
+All versions of Natural Earth raster and vector map data are public domain.
+Authors: Tom Patterson, Nathaniel Vaughn Kelso and Natural Earth contributors.
+No permission or attribution is required.
+
+Inputs under geojson/:
+  ne_110m_admin_0_countries.geojson
+  ne_50m_populated_places.geojson
+  ne_110m_geography_marine_polys.geojson
+  ne_110m_rivers_lake_centerlines.geojson
+  ne_110m_geography_regions_polys.geojson
+
+Reproduction: download those files at the pinned commit, then run
+  node scripts/gen-places.cjs DIRECTORY_OF_PINNED_GEOJSON
+Only names are extracted; no geometry is redistributed. Selection and
+normalization are documented in EXCLUDED.md and the generator.
+
+political-places.txt is a subset extracted by the same generator from country
+NAME_EN/NAME_LONG and populated-place NAME/NAME_EN/NAMEASCII fields. It uses
+the same version and public-domain licence. CONTINENT is not political.

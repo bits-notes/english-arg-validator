@@ -1,0 +1,44 @@
+[
+  {
+    "number": 1,
+    "text": "1. Every student is such that that student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 2,
+    "text": "1. Every student is such that that student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 3,
+    "text": "1. Every student is such that that student usually sleeps.\n2. Alice is a student.\n3. Therefore, Alice usually sleeps. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 4,
+    "text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 5,
+    "text": "1. Every student is such that that student quietly sleeps.\n2. Alice is a student.\n3. Therefore, Alice quietly sleeps. [1,2]",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 6,
+    "text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "number": 7,
+    "text": "1. Every student is such that that student often sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice often sleeps in the main. [1,2]",
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  }
+]

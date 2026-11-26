@@ -52,7 +52,7 @@ func TestSentenceFrames(t *testing.T) {
 			if listedStrictRefusal(t, tc.text, strictRefused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tc.text)
+			report, result := checkInferenceGate(tc.text)
 			if report.Passed != tc.valid {
 				t.Errorf("passed=%v want %v: %+v / %+v", report.Passed, tc.valid, report, result)
 			}
@@ -73,7 +73,7 @@ func TestSentenceFramesDisjunction(t *testing.T) {
 		{"elimination", "1. Bob reckons the server crashed or the network failed.\n2. It is not the case that Bob reckons the server crashed.\n3. Therefore, the network failed. [1,2]"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			r, _ := CheckEntailmentGate(tc.text)
+			r, _ := checkInferenceGate(tc.text)
 			if r.Passed {
 				t.Fatal("unsafe complement coordination certified")
 			}
@@ -117,7 +117,7 @@ func TestModifiedQuantifierSlots(t *testing.T) {
 		ui := "1. Every person is mortal.\n2. " + q + " is a philosopher.\n3. Therefore, " + q + " is mortal. [1,2]"
 		schema := "1. If X is a philosopher, then X is wise.\n2. " + q + " is a philosopher.\n3. Therefore, " + q + " is wise. [1,2]"
 		for _, text := range []string{ui, schema} {
-			if _, r := CheckEntailmentGate(text); r.Passed {
+			if _, r := checkInferenceGate(text); r.Passed {
 				t.Errorf("modified quantifier bound as a term: %s", text)
 			}
 		}
@@ -138,7 +138,7 @@ func TestClosedClassOpeners(t *testing.T) {
 	}
 	for _, opener := range refuse {
 		text := "1. " + opener + " the server crashed and the network failed.\n2. Therefore, the network failed. [1]"
-		if _, r := CheckEntailmentGate(text); r.Passed {
+		if _, r := checkInferenceGate(text); r.Passed {
 			t.Errorf("opener %q certified a sentence-internal step", opener)
 		}
 	}
@@ -153,7 +153,7 @@ func TestClosedClassOpeners(t *testing.T) {
 	for _, text := range []string{
 		"1. The server crashed and the network failed.\n2. Therefore, the network failed. [1]",
 	} {
-		if _, r := CheckEntailmentGate(text); !r.Passed {
+		if _, r := checkInferenceGate(text); !r.Passed {
 			t.Errorf("control refused: %s: %s", text, r.Message)
 		}
 	}
@@ -177,7 +177,7 @@ func TestStructuralTermRules(t *testing.T) {
 		"1. They ponder if Alpha is red.\n2. Alpha is red.\n3. Therefore, They ponder. [1,2]",
 	}
 	for _, text := range refused {
-		if _, r := CheckEntailmentGate(text); r.Passed {
+		if _, r := checkInferenceGate(text); r.Passed {
 			t.Errorf("certified: %s", text)
 		}
 	}
@@ -199,7 +199,7 @@ func TestStructuralTermRules(t *testing.T) {
 	for _, text := range []string{
 		"1. The ground is wet if the rain falls.\n2. The rain falls.\n3. Therefore, the ground is wet. [1,2]",
 	} {
-		if _, r := CheckEntailmentGate(text); !r.Passed {
+		if _, r := checkInferenceGate(text); !r.Passed {
 			t.Errorf("control refused: %s: %s", text, r.Message)
 		}
 	}
@@ -229,7 +229,7 @@ func TestAuditPart2Rules(t *testing.T) {
 		"majority schematic": "1. If X is red, then X is warm.\n2. A majority of robots is red.\n3. Therefore, a majority of robots is warm. [1,2]\n",
 	}
 	for name, text := range refused {
-		if report, _ := CheckEntailmentGate(text); report.Passed {
+		if report, _ := checkInferenceGate(text); report.Passed {
 			t.Errorf("%s: want NOT CERTIFIED", name)
 		}
 	}
@@ -246,7 +246,7 @@ func TestAuditPart2Rules(t *testing.T) {
 		"subject UI":   "1. Every courier sends Parcel to Bob.\n2. Alice is a courier.\n3. Therefore, Alice sends Parcel to Bob. [1,2]\n",
 	}
 	for name, text := range valid {
-		if report, _ := CheckEntailmentGate(text); !report.Passed {
+		if report, _ := checkInferenceGate(text); !report.Passed {
 			t.Errorf("%s: want VALID: %+v", name, report.Steps)
 		}
 	}
@@ -259,11 +259,11 @@ func TestAdmiresNotExtensional(t *testing.T) {
 		"1. Lois admires every hero.\n2. Bruce is a hero.\n3. Therefore, Lois admires Bruce. [1,2]\n",
 		"1. Lois admires Bruce.\n2. Bruce is a hero.\n3. Therefore, Lois admires some hero. [1,2]\n",
 	} {
-		if report, _ := CheckEntailmentGate(text); report.Passed {
+		if report, _ := checkInferenceGate(text); report.Passed {
 			t.Errorf("want NOT CERTIFIED: %q", text)
 		}
 	}
-	if report, _ := CheckEntailmentGate("1. Lois greets every hero.\n2. Bruce is a hero.\n3. Therefore, Lois greets Bruce. [1,2]\n"); !report.Passed {
+	if report, _ := checkInferenceGate("1. Lois greets every hero.\n2. Bruce is a hero.\n3. Therefore, Lois greets Bruce. [1,2]\n"); !report.Passed {
 		t.Errorf("greets control: want VALID")
 	}
 }
@@ -276,7 +276,7 @@ func TestBothConjunction(t *testing.T) {
 		"1. Both Ann sings and Bob dances.\n2. Therefore, Bob dances. [1]\n",
 	}
 	for _, text := range valid {
-		if report, _ := CheckEntailmentGate(text); !report.Passed {
+		if report, _ := checkInferenceGate(text); !report.Passed {
 			t.Errorf("want VALID: %q %+v", text, report.Steps)
 		}
 	}
@@ -285,7 +285,7 @@ func TestBothConjunction(t *testing.T) {
 		"1. Ann believes both Bob sings and Cal dances.\n2. Therefore, Cal dances. [1]\n",
 	}
 	for _, text := range refused {
-		if report, _ := CheckEntailmentGate(text); report.Passed {
+		if report, _ := checkInferenceGate(text); report.Passed {
 			t.Errorf("want NOT CERTIFIED: %q", text)
 		}
 	}
@@ -314,7 +314,7 @@ func TestInventoryFalsePositivesV42(t *testing.T) {
 		// A gerund subject: no comma, no other subject, a finite verb follows.
 	}
 	for _, text := range certified {
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Fatalf("should be certified (%s):\n%s", result.Message, text)
 		}
 	}
@@ -327,14 +327,14 @@ func TestInventoryFalsePositivesV42(t *testing.T) {
 		"1. If considering X we stop, then X is risky.\n2. Considering the cost we stop.\n3. Therefore, the cost is risky. [1,2]",
 	}
 	for _, text := range refused {
-		if _, result := CheckEntailmentGate(text); result.Passed {
+		if _, result := checkInferenceGate(text); result.Passed {
 			t.Fatalf("should stay refused:\n%s", text)
 		}
 	}
 	// A term that reads as containing a clause stays refused (a noun/verb
 	// homonym may be ambiguous), but the message names the binding.
 	homonym := "1. If X are available threat channels, then X are dangerous.\n2. Physics exploits not known to humans are available threat channels.\n3. Therefore, physics exploits not known to humans are dangerous. [1,2]"
-	report, result := CheckEntailmentGate(homonym)
+	report, result := checkInferenceGate(homonym)
 	if result.Passed {
 		t.Fatal("homonym term should stay refused")
 	}

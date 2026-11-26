@@ -43,7 +43,7 @@ func TestCatalogV7MPDischargedBiconditionals(t *testing.T) {
 			if listedStrictRefusal(t, test.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if !result.Passed || !report.Passed {
 				t.Fatalf("gate failed: result=%#v report=%#v", result, report)
 			}
@@ -135,7 +135,7 @@ func TestCatalogV7MPDischargedBiconditionalsRejectAdversarialNearMisses(t *testi
 
 	for _, test := range negatives {
 		t.Run(test.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if result.Passed || report.Passed {
 				t.Fatalf("adversarial near-miss unexpectedly passed: result=%#v report=%#v", result, report)
 			}

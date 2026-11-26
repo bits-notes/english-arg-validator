@@ -173,7 +173,7 @@ func TestCatalogV16BiconditionalCompoundSides(t *testing.T) {
 					if listedStrictRefusal(t, argument, refused) {
 						return
 					}
-					report, result := CheckEntailmentGate(argument)
+					report, result := checkInferenceGate(argument)
 					if !report.Passed || !result.Passed {
 						t.Fatalf("%s\n%s", result.Message, argument)
 					}

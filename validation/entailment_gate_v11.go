@@ -127,7 +127,7 @@ var contextQuantifierWords = map[string]bool{
 // Intensional, modal, existence and complement-clause vocabulary. Inside such
 // contexts neither substitution of co-referring names nor existential
 // generalization on a name is truth-preserving, so the forms stay opaque.
-var opaqueContextWords = regexp.MustCompile(`(?i)\b(?:suspect(?:s|ed|ing)?|dream(?:s|ed|ing)?|pretend(?:s|ed|ing)?|allegedly|supposedly|reportedly|believes?|believed|thinks?|thought|knows?|knew|known|wants?|wanted|hopes?|hoped|fears?|feared|seeks?|sought|wish|wishes|wished|doubts?|doubted|imagines?|imagined|supposes?|supposed|says?|said|claims?|claimed|asserts?|asserted|denies|deny|denied|expects?|expected|intends?|intended|realizes?|realized|recognizes?|recognized|notices?|noticed|learns?|learned|wonders?|wondered|prefers?|preferred|necessarily|possibly|necessary|possible|might|may|could|would|should|must|can|exists?|existed|existence|real|fictional|imaginary|called|named|that|whether)\b`)
+// The shared intensional register is defined in v4793_intensional.go.
 
 var truthFunctionalWrapper = regexp.MustCompile(`(?i)\bit is (?:not )?the case that\b`)
 
@@ -271,7 +271,7 @@ func (policy strictRules) matchSchematicExistentialIntroduction(premises []Numbe
 			continue
 		}
 		transparent, hasQuantifier := substitutionContext(premiseText, term)
-		if !transparent || !substitutionTerm(term, hasQuantifier) {
+		if !transparent || !substitutionTerm(term, hasQuantifier) || !policy.admissibleInstanceTerm(term) {
 			continue
 		}
 		replaced, count, ok := replaceTermOccurrences(premiseText, term, marker)
@@ -312,6 +312,14 @@ func (policy strictRules) matchIdentitySubstitution(premises []NumberedArgumentS
 			if !conclusionTransparent && modalSubjectName(normalizeClausePreservingCase(conclusion.Statement), direction[1]) {
 				conclusionTransparent = true
 			}
+			// pb literal-identity ruling (v48.1 loose): every position is transparent, attitude complements included,
+			// except quotation (a quoted name is mentioned, not used), matching the strict seals.
+			// v48.2 (design review, l2 codexB/032): a mention position (called/named/nicknamed/titled/dubbed/known as/referred
+			// to as + the name, "the name/word X") also mentions the name; literal identity does not reach it.
+			if policy.literal_identity && !strings.ContainsAny(premiseText+conclusion.Statement, "\"“”") &&
+				!identityMentionPosition(premiseText+" . "+conclusion.Statement, identity.left, identity.right) {
+				transparent, conclusionTransparent = true, true
+			}
 			hasQuantifier := premiseQuantifier || conclusionQuantifier
 			if !transparent || !conclusionTransparent || !substitutionTerm(identity.left, hasQuantifier) || !substitutionTerm(identity.right, hasQuantifier) {
 				continue
@@ -331,6 +339,48 @@ func (policy strictRules) matchIdentitySubstitution(premises []NumberedArgumentS
 		outcome.mismatch = reason
 	}
 	return outcome
+}
+
+// v48.5 (mention ruling 11/25): an unquoted name refers to its bearer; only a quoted or "the name X" use mentions the word.
+// An unquoted name always refers to its bearer, so literal identity reaches every position, "is called Alice" and
+// "Alice has five letters" included. A name is mentioned only when explicitly marked: quotation (checked by the
+// caller) or a name-noun before it, "the word/name/term/string/label/nickname X". This replaces the v48.3 closed
+// naming class and word-property predicates.
+// v48.7 (design review l7 codexB/061, 065, 052): the name-noun class is closed and complete.
+var identityMentionMarkers = regexp.MustCompile(`(?i)\bthe (?:(?:first|last|given|family|middle|pen|stage)[\s-]name|name|word|term|string|label|nickname|surname|forename|spelling|alias|moniker|handle|title|username)\s+([\pL\pN'’-]+(?:\s+[\pL\pN'’-]+)?)`)
+
+// v48.7 (design review l7 codexB/064 "‘Alice’ has five letters"): every quotation style marks a mention. The caller's
+// double-quote test covers " “ ”; a term wrapped in single, guillemet or low-9 quotes is checked here.
+var identityQuotePairs = [][2]string{{"'", "'"}, {"‘", "’"}, {"’", "’"}, {"«", "»"}, {"»", "«"}, {"‹", "›"}, {"‚", "‘"}, {"‚", "’"}, {"„", "“"}, {"„", "”"}, {"“", "”"}, {"\"", "\""}}
+
+// identityMentionPosition: one of the identity terms (or its first word) follows an explicit name-noun in text, or
+// is wrapped in quotation marks of any style.
+func identityMentionPosition(text string, terms ...string) bool {
+	if strings.ContainsAny(text, "«»‹›‚„") {
+		return true
+	}
+	lowerText := strings.ToLower(text)
+	for _, t := range terms {
+		t = strings.ToLower(strings.TrimSpace(t))
+		for _, q := range identityQuotePairs {
+			if t != "" && strings.Contains(lowerText, q[0]+t+q[1]) {
+				return true
+			}
+		}
+	}
+	for _, m := range identityMentionMarkers.FindAllStringSubmatch(text, -1) {
+		mentioned := strings.ToLower(m[1])
+		for _, t := range terms {
+			t = strings.ToLower(strings.TrimSpace(t))
+			if t == "" {
+				continue
+			}
+			if mentioned == t || strings.HasPrefix(mentioned+" ", t+" ") || strings.HasPrefix(t+" ", strings.Fields(mentioned)[0]+" ") {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // quantifiedInstanceSubject reports whether an instance-position subject is a

@@ -182,7 +182,7 @@ func TestCatalogV19(t *testing.T) {
 
 	for _, tc := range append(append([]v19GateCase{}, v19AcceptedCases...), v19RejectedCases...) {
 		t.Run(tc.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if len(report.Steps) == 0 {
 				t.Fatalf("no gated steps: %s", result.Message)
 			}
@@ -231,7 +231,7 @@ func TestCatalogV19BridgeNamesBothClauses(t *testing.T) {
 2. It is not the case that Bob lit a fire.
 3. Therefore, it is not the case that Alice went home. [1,2]`, "alice had gone home", "alice went home"},
 	} {
-		report, result := CheckEntailmentGate(tc.argument)
+		report, result := checkInferenceGate(tc.argument)
 		if report.Passed || len(report.Steps) != 1 {
 			t.Fatalf("expected failed step: %s", result.Message)
 		}
@@ -248,7 +248,7 @@ func TestCatalogV19WouldInAntecedentDoesNotChangeKind(t *testing.T) {
 	argument := `1. If Alice would have lit a fire, then the room is warm.
 2. The room is warm.
 3. Therefore, Alice lit a fire. [1,2]`
-	report, result := CheckEntailmentGate(argument)
+	report, result := checkInferenceGate(argument)
 	if report.Passed || len(report.Steps) != 1 {
 		t.Fatalf("expected a failed material inference: %s", result.Message)
 	}

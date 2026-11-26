@@ -2,8 +2,18 @@ package validation
 
 // strictRules belongs to one evaluation. Diagnostic retries copy it; no mutable
 // package state or locks are needed, including for concurrent library callers.
+// Keep this type comparable: declaration-free policies key the schema cache.
+// Evaluation-local vocabulary uses an immutable pointer and bypasses that cache.
 type strictRules struct {
+	looseSyntax                     bool // only the v48 dispatcher enables admitted syntax-family retries
+	literal_identity                bool // v48.1 loose: pb's literal-identity ruling; never set in legacy
+	counting_terms_refused          bool // v48.3 loose: counting phrases ("exactly one N") are never relational name terms
+	loose_veridical_frame           bool // v48.1 loose: scope.clause_start exempts only "Because C, A" frames
+	memo                            *strictMemo
+	vocabulary                      *Vocabulary
 	term_indefinite_singular        bool
+	term_opaque_property            bool
+	term_identity_unreviewed_word   bool
 	isolatedPronounPrefix           string // private replay spelling; never user vocabulary
 	term_pronoun_cross_statement    bool
 	term_possessive_cross_statement bool
@@ -19,6 +29,7 @@ type strictRules struct {
 	identity_extensional_context    bool
 	slot_letter_in_name             bool
 	term_inflection_verbatim        bool
+	term_verb_number                bool
 	termSlots                       [256]bool
 	slot_value_singular             bool
 	slotNames                       *map[string]bool
@@ -66,6 +77,10 @@ func (rules strictRules) hit(id string) bool {
 
 // recording returns a copy of rules that records the strict rules that fire.
 func (rules strictRules) recording() (strictRules, *firedRules) {
+	if rules.memo == nil {
+		memo := strictMemo{}
+		rules.memo = &memo
+	}
 	fired := &firedRules{ids: map[string]bool{}}
 	rules.fired = fired
 	return rules, fired
@@ -74,6 +89,8 @@ func (rules strictRules) recording() (strictRules, *firedRules) {
 func allStrictRules() strictRules {
 	return strictRules{
 		term_indefinite_singular:        true,
+		term_opaque_property:            true,
+		term_identity_unreviewed_word:   true,
 		term_pronoun_cross_statement:    true,
 		term_possessive_cross_statement: true,
 		slot_plural_mass_value:          false,
@@ -87,6 +104,7 @@ func allStrictRules() strictRules {
 		identity_extensional_context:    true,
 		slot_letter_in_name:             true,
 		term_inflection_verbatim:        true,
+		term_verb_number:                true,
 		slot_value_singular:             true,
 		opener_frame:                    true,
 		opener_adverb:                   true,
@@ -112,8 +130,27 @@ func allStrictRules() strictRules {
 	}
 }
 
+// withLiteralIdentity applies pb's literal-identity ruling (2026-11-24): "the literal validity of the argument is
+// correct, and we should allow all three". Identity substitution (direct, property, description, schematic) reaches
+// any predicate and any term position. Seals, pronoun/indexical reference rules and UI into intensional passives
+// (term.opaque_property's post-certificate refusal) are unaffected. Loose only; legacy stays the v47.9.10 baseline.
+func (rules strictRules) withLiteralIdentity() strictRules {
+	rules.literal_identity = true
+	// v48.3 (design review, l3 codexA/035): set on the same loose-only path. "Exactly one student admires every teacher"
+	// must not be read as a name admiring every teacher; counting quantifiers do not commute with every.
+	rules.counting_terms_refused = true
+	rules.identity_safe_position = false
+	rules.identity_extensional_context = false
+	rules.term_identity_unreviewed_word = false
+	return rules
+}
+
 func (rules strictRules) without(id string) strictRules {
 	switch id {
+	case "term.identity_unreviewed_word":
+		rules.term_identity_unreviewed_word = false
+	case "term.opaque_property":
+		rules.term_opaque_property = false
 	case "term.indefinite_singular":
 		rules.term_indefinite_singular = false
 	case "term.pronoun_cross_statement":
@@ -140,6 +177,8 @@ func (rules strictRules) without(id string) strictRules {
 		rules.identity_extensional_context = false
 	case "slot.letter_in_name":
 		rules.slot_letter_in_name = false
+	case "term.verb_number":
+		rules.term_verb_number = false
 	case "term.inflection_verbatim":
 		rules.term_inflection_verbatim = false
 	case "scope.mixed_andor":

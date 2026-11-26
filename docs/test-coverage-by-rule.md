@@ -4,7 +4,7 @@ Positive is the number of gated steps the validation tests accepted with that fo
 
 Catalog version: `v45.1`.
 
-The table lists every form `english-arg-validator --forms` prints (`validation.EntailmentGateForms`), in that order. Regenerate it with the commands below.
+The historical v45.1 table lists every form at that version; later additions are documented below. At that version, the list matches every form `english-arg-validator --forms` prints (`validation.EntailmentGateForms`), in that order. Regenerate it with the commands below.
 
 ## Regenerate
 
@@ -175,3 +175,65 @@ executable accepted/rejected modal examples. Catalog v31 still has 121 forms.
 verdicts and mismatch text, and certifying fixes. `TestDocsRulesStrictNotes`
 keeps the generated [strictness table](rules.md#strictness-notes) synchronized
 with the Go catalog.
+
+## v47.0 ambiguity guards
+
+- `amb.quantifier-order`: `TestV47Catalog/quantifier-order`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.quantifier-negation`: `TestV47Catalog/quantifier-negation`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.negative-indefinite`: `TestV47Catalog/negative-indefinite`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.negative-adjunct`: `TestV47Catalog/negative-adjunct`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.not-because`: `TestV47Catalog/not-because`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.such-that-disjunction`: `TestV47Catalog/such-that-disjunction`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.pp-attachment`: `TestV47Catalog/pp-attachment`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.relative-head`: `TestV47Catalog/relative-head`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.relative-restriction`: `TestV47Catalog/relative-restriction`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.relative-coordination`: `TestV47Catalog/relative-coordination`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.adverb-attachment`: `TestV47Catalog/adverb-attachment`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.connective-grouping`: `TestV47Catalog/connective-grouping`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.negative-coordination`: `TestV47Catalog/negative-coordination`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.collective-plural`: `TestV47Catalog/collective-plural`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.collective-coordination`: `TestV47Catalog/collective-coordination`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.indefinite-generic`: `TestV47Catalog/indefinite-generic`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.bare-plural`: `TestV47Catalog/bare-plural`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.bare-cardinality`: `TestV47Catalog/bare-cardinality`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.some-plural`: `TestV47Catalog/some-plural`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.modal-flavour`: `TestV47Catalog/modal-flavour`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.comparative-ellipsis`: `TestV47Catalog/comparative-ellipsis`, with example, also-refuses, all inventory rewrites and structured fields.
+- `amb.conjunction-modifier`: `TestV47Catalog/conjunction-modifier`, with example, also-refuses, all inventory rewrites and structured fields.
+
+`TestV47NarrowingBoundaries`, `TestV47SingleSiteAndLocalScopeControls`, `TestV47ScopeDoesNotChooseAmbiguousReading`, `TestV47OuterDenialNeedsBoundaryForCompoundOperand`, `TestV47ParenthesesDoNotDecideLexicalForce`, `TestV47RelativeRestrictionExemptionsAreLocal` and `TestV47R1bBoundaries` test scope and allowlisted boundaries. `TestV47EveryStatement` tests unused premises, conclusions, negation and assumptions; `TestV47Attempts` replays the external required r1/r1b attempts (skips absent directories).
+
+Historical inference/schema fixtures use the test-only `checkInferenceGate`
+helper. It runs the public gate first and returns every legacy failure unchanged;
+only an `amb.*` refusal allows inspection of the underlying inference result.
+This preserves the old inference coverage without advertising those sentences as
+v47-compatible. The executable documentation still uses the public CLI-equivalent
+path; 19 former accept examples are now explicitly marked refused.
+`testdata/v47_rewrite_conflicts.json` pins the 14 distinct inventory rewrites that
+trigger another required family (15 of 97 rewrite occurrences). All 97 still
+pass legacy reuse and clear their own family; 82 pass the public v47 gate.
+
+## v47.1 conditional policy
+
+`v471_conditional_test.go` checks the public gate: six external r1b cases (skip only when absent), retained factual controls, nested MP on both sides, all six wholly refused schemas, CP paradoxes/strengthening, epistemic MT and categorical/indicative notation separation. `v471_v16_refusals.json` pins the 487 changed historical matrix cases by exact rule set; all other v16 verdicts and every historical certificate form remain checked. The v47 ambiguity reuse fixture uses reiteration for conditional statements rather than forbidden nested MP.
+
+Every restricted audit rule is documented in the [v47.1 table](rules.md#v471-ordinary-english-conditional-restrictions); executable documentation covers valid replacements and retired whole schemas. Targeted adversarial tests cover dispatch, encoding, CP provenance and surface aliases. Full `go test ./...` is reserved for the host.
+
+### v47.2 premise instances
+
+`TestV472ConditionalInstance` covers `schematic instantiation of a premise`:
+Singer, two variables (including U/V), a declared name, consequent-only variables,
+and preserved disjunction, negation and grouping are accepted; partial/mixed bindings,
+connective changes, dropped/added conjuncts, swapped sides, added negation,
+indefinite/plural/pronoun values, nesting, reordering and regrouping are refused.
+`TestV472ConditionalProofContingentLimit` pins `B ⊢ if A then B` to
+`cond.conditional_proof`. The schema has 4 accept and 21 reject executable
+examples in `docs/rules.md`. `TestV47Attempts` and `TestV471R1b` preserve the
+39 ambiguity and 6 strict-if refusal attempts; the baseline bar remains required.
+
+`TestV472PremiseInstance` adds situation frames, atomic premises, schematic
+intensional objects and preserved real quantifiers; it refuses partial/mixed
+substitution, frame/quantifier/connective changes, two citations and quantified
+object smuggling, including a subsequent v38 object-instantiation step.
+`TestV472PremiseInstanceSingerWhole` checks the external eight-step Singer
+fixture by absolute path (skipping only when absent).

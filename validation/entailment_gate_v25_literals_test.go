@@ -111,7 +111,7 @@ func TestCatalogV25LiteralFreshness(t *testing.T) {
 | 3. Therefore, atom{"is/red", "\u0077itness"}. [2]
 4. Therefore, atom{"is/red", "\u0077itness"}. [1,2-3]`,
 	} {
-		report, r := CheckEntailmentGate(argument)
+		report, r := checkInferenceGate(argument)
 		if r.Passed {
 			t.Fatal("escaped eigenname escaped freshness check", argument)
 		}

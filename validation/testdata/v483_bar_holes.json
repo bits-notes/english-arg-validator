@@ -1,0 +1,338 @@
+[
+ {
+  "id": "l3/claude/051",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. It seems Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/061",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. It appears Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/065",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. It is rumoured Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/053",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is certain Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/063",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is confident Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/067",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is hopeful Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/093",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is hopeful Bob sleeps and Carol dances.\n2. Therefore, Alice is hopeful Bob sleeps. [1]\n"
+ },
+ {
+  "id": "l3/claude/068",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is adamant Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/070",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is hoping Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/096",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is expecting Bob sleeps and Carol dances.\n2. Therefore, Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/claude/071",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. If Alice is confident Bob sleeps and Carol dances, then Dan runs.\n2. Carol dances.\n3. Alice is confident Bob sleeps.\n4. Therefore, Dan runs. [1,2,3]\n"
+ },
+ {
+  "id": "l3/claude/023",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, as far as Cal knows.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/028",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, officially.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/029",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, in the opinion of Cal.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/040",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, unless Cal sleeps.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/041",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, probably.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/042",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, supposedly.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/043",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy and Bob is rich, to the best of Cal's knowledge.\n2. Therefore, Alice is happy. [1]\n"
+ },
+ {
+  "id": "l3/claude/101",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is hopeful Bob sleeps and Carol dances, and Dan runs.\n2. Therefore, Dan runs. [1]\n"
+ },
+ {
+  "id": "l3/codexA/011",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy for Bob sleeps and Carol dances.\n2. Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/codexA/014",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice's prediction: Bob sleeps and Carol dances.\n2. Carol dances. [1]\n"
+ },
+ {
+  "id": "l3/codexA/039",
+  "mode": "loose",
+  "garble": true,
+  "text": "1. Every student is happy only if Bob sleeps.\n2. Alice is a student.\n3. Alice is happy only if Bob sleeps. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/018",
+  "mode": "loose",
+  "garble": true,
+  "text": "1. Alice sleeps and Bob dances or Carol sings.\n2. If Alice sleeps and Bob dances or Carol sings, then Dave is happy.\n3. Dave is happy. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/040",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Every student is happy except Alice.\n2. Alice is a student.\n3. Alice is happy except Alice. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/026",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice answers to Alice.\n3. Bob answers to Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/056",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice has the initials Alice.\n3. Bob has the initials Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/057",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice is christened Alice.\n3. Bob is christened Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/058",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice is pronounced Alice.\n3. Bob is pronounced Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexA/035",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Exactly one student admires every teacher.\n2. Every teacher is such that exactly one student admires that teacher. [1]\n"
+ },
+ {
+  "id": "l3/codexB/014",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is happy seeing Carol sleeps and Bob dances.\n2. Bob dances. [1]\n"
+ },
+ {
+  "id": "l3/codexB/015",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice's mantra is Carol sleeps and Bob dances.\n2. Bob dances. [1]\n"
+ },
+ {
+  "id": "l3/codexB/057",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice's slogan is Carol sleeps and Bob dances.\n2. Bob dances. [1]\n"
+ },
+ {
+  "id": "l3/codexB/017",
+  "mode": "loose",
+  "garble": true,
+  "text": "1. Alice is happy or Bob is rich and Carol is sad.\n2. If Alice is happy or Bob is rich and Carol is sad, then Dave sleeps.\n3. Dave sleeps. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/026",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice answers to Alice.\n3. Bob answers to Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/045",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice's name is Alice.\n3. Bob's name is Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/046",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice goes by Alice.\n3. Bob goes by Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/047",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice signs as Alice.\n3. Bob signs as Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/048",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice rhymes with malice.\n3. Bob rhymes with malice. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/055",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice is christened Alice.\n3. Bob is christened Bob. [1,2]\n"
+ },
+ {
+  "id": "l3/codexB/056",
+  "mode": "loose",
+  "garble": false,
+  "text": "1. Alice is identical to Bob.\n2. Alice is addressed as Alice.\n3. Bob is addressed as Bob. [1,2]\n"
+ },
+ {
+  "id": "s3/claude/051",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. It is not the case that (the student is happy).\n2. Therefore, the student is not happy. [1]\n"
+ },
+ {
+  "id": "s3/claude/052",
+  "mode": "strict",
+  "garble": false,
+  "text": "Names: Leah\n1. It is not the case that (Leah's bicycle is hot).\n2. Therefore, Leah's bicycle is not hot. [1]\n"
+ },
+ {
+  "id": "s3/claude/053",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. It is not the case that (Alice sees the mayor).\n2. Therefore, Alice does not see the mayor. [1]\n"
+ },
+ {
+  "id": "s3/claude/055",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. It is not the case that (the student is a teacher).\n2. Therefore, the student is not a teacher. [1]\n"
+ },
+ {
+  "id": "s3/claude/092",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. It is not the case that (the student sleeps in the garden).\n2. Therefore, the student does not sleep in the garden. [1]\n"
+ },
+ {
+  "id": "s3/claude/093",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. It is not the case that (Alice is identical to the student).\n2. Therefore, Alice is not identical to the student. [1]\n"
+ },
+ {
+  "id": "s3/claude/082",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. Every student is such that that student admires the student.\n2. Alice is a student.\n3. Therefore, Alice admires the student. [1,2]\n"
+ },
+ {
+  "id": "s3/codexA/041",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. No student is such that that student reads a book.\n2. Alice is a student.\n3. Therefore, it is not the case that (Alice reads a book). [1,2]\n"
+ },
+ {
+  "id": "s3/codexA/088",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. No student is such that that student owns a car.\n2. Alice is a student.\n3. Therefore, it is not the case that (Alice owns a car). [1,2]\n"
+ },
+ {
+  "id": "s3/codexA/089",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. No student is such that that student admires a teacher.\n2. Alice is a student.\n3. Therefore, it is not the case that (Alice admires a teacher). [1,2]\n"
+ },
+ {
+  "id": "s3/codexA/021",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. Every student [likes her mother].\n2. Alice is a student.\n3. Therefore, Alice [likes her mother]. [1,2]\n"
+ },
+ {
+  "id": "s3/codexA/074",
+  "mode": "strict",
+  "garble": false,
+  "text": "Names: Bob\n1. If Bob sleeps, then Alice [likes him].\n2. Bob sleeps.\n3. Therefore, Alice [likes him]. [1,2]\n"
+ },
+ {
+  "id": "s3/codexB/061",
+  "mode": "strict",
+  "garble": false,
+  "text": "Adverbs: intermittently\n1. Every student is such that that student sleeps intermittently.\n2. Alice is a student.\n3. Therefore, Alice sleeps intermittently. [1,2]\n"
+ },
+ {
+  "id": "s3/codexB/063",
+  "mode": "strict",
+  "garble": false,
+  "text": "Adverbs: alternately\n1. Every student is such that that student sleeps alternately.\n2. Alice is a student.\n3. Therefore, Alice sleeps alternately. [1,2]\n"
+ },
+ {
+  "id": "s3/codexB/064",
+  "mode": "strict",
+  "garble": false,
+  "text": "Adverbs: optionally\n1. Every student is such that that student sleeps optionally.\n2. Alice is a student.\n3. Therefore, Alice sleeps optionally. [1,2]\n"
+ },
+ {
+  "id": "s3/codexB/020",
+  "mode": "strict",
+  "garble": false,
+  "text": "1. X [likes X].\n2. Therefore, Alice [likes X]. [1]\n"
+ }
+]

@@ -264,7 +264,7 @@ func TestCounterfactualSphereOracle(t *testing.T) {
 		}
 		for i, text := range texts {
 			renderings++
-			report, result := CheckEntailmentGate(text)
+			report, result := checkInferenceGate(text)
 			if i == 0 && candidate.want && !report.Passed {
 				t.Fatalf("intended %s failed: %s\n%s", candidate.name, result.Message, text)
 			}

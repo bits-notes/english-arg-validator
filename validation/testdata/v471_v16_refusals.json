@@ -1,0 +1,1463 @@
+{
+  "92": [
+    "cond.biconditional_introduction"
+  ],
+  "96": [
+    "cond.biconditional_introduction"
+  ],
+  "101": [
+    "cond.biconditional_introduction"
+  ],
+  "102": [
+    "cond.biconditional_introduction"
+  ],
+  "105": [
+    "cond.biconditional_introduction"
+  ],
+  "109": [
+    "cond.biconditional_introduction"
+  ],
+  "110": [
+    "cond.biconditional_introduction"
+  ],
+  "111": [
+    "cond.biconditional_introduction"
+  ],
+  "112": [
+    "cond.biconditional_introduction"
+  ],
+  "113": [
+    "cond.biconditional_introduction"
+  ],
+  "114": [
+    "cond.biconditional_introduction"
+  ],
+  "115": [
+    "cond.biconditional_introduction"
+  ],
+  "116": [
+    "cond.biconditional_introduction"
+  ],
+  "117": [
+    "cond.biconditional_introduction"
+  ],
+  "119": [
+    "cond.biconditional_introduction"
+  ],
+  "120": [
+    "cond.biconditional_introduction"
+  ],
+  "121": [
+    "cond.biconditional_introduction"
+  ],
+  "122": [
+    "cond.biconditional_introduction"
+  ],
+  "124": [
+    "cond.biconditional_introduction"
+  ],
+  "125": [
+    "cond.biconditional_introduction"
+  ],
+  "126": [
+    "cond.biconditional_introduction"
+  ],
+  "129": [
+    "cond.biconditional_introduction"
+  ],
+  "130": [
+    "cond.biconditional_introduction"
+  ],
+  "133": [
+    "cond.biconditional_introduction"
+  ],
+  "138": [
+    "cond.biconditional_introduction"
+  ],
+  "142": [
+    "cond.biconditional_introduction"
+  ],
+  "145": [
+    "cond.biconditional_introduction"
+  ],
+  "146": [
+    "cond.biconditional_introduction"
+  ],
+  "147": [
+    "cond.biconditional_introduction"
+  ],
+  "148": [
+    "cond.biconditional_introduction"
+  ],
+  "149": [
+    "cond.biconditional_introduction"
+  ],
+  "150": [
+    "cond.biconditional_introduction"
+  ],
+  "151": [
+    "cond.biconditional_introduction"
+  ],
+  "152": [
+    "cond.biconditional_introduction"
+  ],
+  "153": [
+    "cond.biconditional_introduction"
+  ],
+  "156": [
+    "cond.biconditional_introduction"
+  ],
+  "157": [
+    "cond.biconditional_introduction"
+  ],
+  "160": [
+    "cond.biconditional_introduction"
+  ],
+  "165": [
+    "cond.biconditional_introduction"
+  ],
+  "166": [
+    "cond.biconditional_introduction"
+  ],
+  "169": [
+    "cond.biconditional_introduction"
+  ],
+  "198": [
+    "cond.modus_ponens"
+  ],
+  "199": [
+    "cond.conditional_proof"
+  ],
+  "205": [
+    "cond.modus_ponens"
+  ],
+  "211": [
+    "cond.biconditional_chaining"
+  ],
+  "218": [
+    "cond.biconditional_chaining"
+  ],
+  "221": [
+    "cond.biconditional_elimination"
+  ],
+  "222": [
+    "cond.biconditional_elimination"
+  ],
+  "223": [
+    "cond.biconditional_commutation"
+  ],
+  "224": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "225": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "226": [
+    "cond.biconditional_chaining"
+  ],
+  "227": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "228": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "229": [
+    "cond.biconditional_elimination"
+  ],
+  "231": [
+    "cond.biconditional_commutation"
+  ],
+  "232": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "233": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "234": [
+    "cond.biconditional_chaining"
+  ],
+  "235": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "236": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "241": [
+    "cond.biconditional_chaining"
+  ],
+  "249": [
+    "cond.biconditional_chaining"
+  ],
+  "253": [
+    "cond.biconditional_elimination"
+  ],
+  "254": [
+    "cond.biconditional_elimination"
+  ],
+  "255": [
+    "cond.biconditional_commutation"
+  ],
+  "256": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "257": [
+    "cond.biconditional_chaining"
+  ],
+  "258": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "259": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "260": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "265": [
+    "cond.biconditional_chaining"
+  ],
+  "266": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "267": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "273": [
+    "cond.biconditional_chaining"
+  ],
+  "274": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "275": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "282": [
+    "cond.biconditional_chaining"
+  ],
+  "288": [
+    "cond.biconditional_chaining"
+  ],
+  "290": [
+    "cond.biconditional_elimination"
+  ],
+  "291": [
+    "cond.biconditional_elimination"
+  ],
+  "292": [
+    "cond.biconditional_commutation"
+  ],
+  "293": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "294": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "295": [
+    "cond.biconditional_chaining"
+  ],
+  "296": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "297": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "298": [
+    "cond.biconditional_elimination"
+  ],
+  "299": [
+    "cond.biconditional_elimination"
+  ],
+  "300": [
+    "cond.biconditional_commutation"
+  ],
+  "301": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "302": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "303": [
+    "cond.biconditional_chaining"
+  ],
+  "304": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "305": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "310": [
+    "cond.biconditional_chaining"
+  ],
+  "318": [
+    "cond.biconditional_chaining"
+  ],
+  "322": [
+    "cond.biconditional_elimination"
+  ],
+  "323": [
+    "cond.biconditional_elimination"
+  ],
+  "324": [
+    "cond.biconditional_commutation"
+  ],
+  "325": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "326": [
+    "cond.biconditional_chaining"
+  ],
+  "327": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "328": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "329": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "334": [
+    "cond.biconditional_chaining"
+  ],
+  "335": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "336": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "342": [
+    "cond.biconditional_chaining"
+  ],
+  "343": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "344": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "346": [
+    "cond.biconditional_elimination"
+  ],
+  "347": [
+    "cond.biconditional_elimination"
+  ],
+  "348": [
+    "cond.biconditional_commutation"
+  ],
+  "349": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "350": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "351": [
+    "cond.biconditional_chaining"
+  ],
+  "352": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "353": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "354": [
+    "cond.biconditional_elimination"
+  ],
+  "355": [
+    "cond.biconditional_elimination"
+  ],
+  "356": [
+    "cond.biconditional_commutation"
+  ],
+  "357": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "358": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "359": [
+    "cond.biconditional_chaining"
+  ],
+  "360": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "361": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "362": [
+    "cond.biconditional_elimination"
+  ],
+  "364": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "365": [
+    "cond.biconditional_chaining"
+  ],
+  "366": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "367": [
+    "cond.biconditional_elimination"
+  ],
+  "368": [
+    "cond.biconditional_elimination"
+  ],
+  "369": [
+    "cond.biconditional_commutation"
+  ],
+  "370": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "371": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "372": [
+    "cond.biconditional_chaining"
+  ],
+  "373": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "374": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "375": [
+    "cond.biconditional_elimination"
+  ],
+  "376": [
+    "cond.biconditional_elimination"
+  ],
+  "377": [
+    "cond.biconditional_commutation"
+  ],
+  "378": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "379": [
+    "cond.biconditional_chaining"
+  ],
+  "380": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "381": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "382": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "383": [
+    "cond.biconditional_elimination"
+  ],
+  "384": [
+    "cond.biconditional_elimination"
+  ],
+  "385": [
+    "cond.biconditional_commutation"
+  ],
+  "386": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "387": [
+    "cond.biconditional_chaining"
+  ],
+  "388": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "389": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "390": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "391": [
+    "cond.biconditional_elimination"
+  ],
+  "392": [
+    "cond.biconditional_elimination"
+  ],
+  "393": [
+    "cond.biconditional_commutation"
+  ],
+  "394": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "395": [
+    "cond.biconditional_chaining"
+  ],
+  "396": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "397": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "398": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "399": [
+    "cond.biconditional_elimination"
+  ],
+  "400": [
+    "cond.biconditional_elimination"
+  ],
+  "401": [
+    "cond.biconditional_commutation"
+  ],
+  "402": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "403": [
+    "cond.biconditional_chaining"
+  ],
+  "404": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "405": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "406": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "407": [
+    "cond.biconditional_elimination"
+  ],
+  "408": [
+    "cond.biconditional_elimination"
+  ],
+  "409": [
+    "cond.biconditional_commutation"
+  ],
+  "410": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "411": [
+    "cond.biconditional_chaining"
+  ],
+  "412": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "413": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "414": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "415": [
+    "cond.biconditional_elimination"
+  ],
+  "416": [
+    "cond.biconditional_elimination"
+  ],
+  "418": [
+    "cond.biconditional_commutation"
+  ],
+  "419": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "420": [
+    "cond.biconditional_chaining"
+  ],
+  "421": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "422": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "423": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "424": [
+    "cond.biconditional_elimination"
+  ],
+  "425": [
+    "cond.biconditional_elimination"
+  ],
+  "426": [
+    "cond.biconditional_commutation"
+  ],
+  "427": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "428": [
+    "cond.biconditional_chaining"
+  ],
+  "429": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "430": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "431": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "432": [
+    "cond.biconditional_elimination"
+  ],
+  "433": [
+    "cond.biconditional_elimination"
+  ],
+  "434": [
+    "cond.biconditional_commutation"
+  ],
+  "435": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "436": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "437": [
+    "cond.biconditional_chaining"
+  ],
+  "438": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "439": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "440": [
+    "cond.biconditional_elimination"
+  ],
+  "442": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "443": [
+    "cond.biconditional_chaining"
+  ],
+  "444": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "445": [
+    "cond.biconditional_elimination"
+  ],
+  "446": [
+    "cond.biconditional_elimination"
+  ],
+  "447": [
+    "cond.biconditional_commutation"
+  ],
+  "448": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "449": [
+    "cond.biconditional_chaining"
+  ],
+  "450": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "451": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "452": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "454": [
+    "cond.biconditional_elimination"
+  ],
+  "455": [
+    "cond.biconditional_commutation"
+  ],
+  "456": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "457": [
+    "cond.biconditional_chaining"
+  ],
+  "458": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "459": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "460": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "461": [
+    "cond.biconditional_elimination"
+  ],
+  "462": [
+    "cond.biconditional_elimination"
+  ],
+  "463": [
+    "cond.biconditional_commutation"
+  ],
+  "464": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "465": [
+    "cond.biconditional_chaining"
+  ],
+  "466": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "467": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "468": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "469": [
+    "cond.biconditional_elimination"
+  ],
+  "470": [
+    "cond.biconditional_elimination"
+  ],
+  "471": [
+    "cond.biconditional_commutation"
+  ],
+  "472": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "473": [
+    "cond.biconditional_chaining"
+  ],
+  "474": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "475": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "476": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "477": [
+    "cond.biconditional_elimination"
+  ],
+  "478": [
+    "cond.biconditional_elimination"
+  ],
+  "479": [
+    "cond.biconditional_commutation"
+  ],
+  "480": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "481": [
+    "cond.biconditional_chaining"
+  ],
+  "482": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "483": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "484": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "489": [
+    "cond.biconditional_chaining"
+  ],
+  "497": [
+    "cond.biconditional_chaining"
+  ],
+  "501": [
+    "cond.biconditional_elimination"
+  ],
+  "502": [
+    "cond.biconditional_elimination"
+  ],
+  "503": [
+    "cond.biconditional_commutation"
+  ],
+  "504": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "505": [
+    "cond.biconditional_chaining"
+  ],
+  "506": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "507": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "508": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "509": [
+    "cond.biconditional_elimination"
+  ],
+  "510": [
+    "cond.biconditional_elimination"
+  ],
+  "511": [
+    "cond.biconditional_commutation"
+  ],
+  "512": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "513": [
+    "cond.biconditional_chaining"
+  ],
+  "514": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "515": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "516": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "519": [
+    "cond.biconditional_chaining"
+  ],
+  "525": [
+    "cond.biconditional_chaining"
+  ],
+  "530": [
+    "cond.biconditional_elimination"
+  ],
+  "531": [
+    "cond.biconditional_elimination"
+  ],
+  "532": [
+    "cond.biconditional_commutation"
+  ],
+  "533": [
+    "cond.biconditional_chaining"
+  ],
+  "534": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "535": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "536": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "537": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "541": [
+    "cond.biconditional_chaining"
+  ],
+  "542": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "543": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "549": [
+    "cond.biconditional_chaining"
+  ],
+  "550": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "551": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "558": [
+    "cond.biconditional_chaining"
+  ],
+  "566": [
+    "cond.biconditional_chaining"
+  ],
+  "570": [
+    "cond.biconditional_elimination"
+  ],
+  "571": [
+    "cond.biconditional_elimination"
+  ],
+  "572": [
+    "cond.biconditional_commutation"
+  ],
+  "573": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "574": [
+    "cond.biconditional_chaining"
+  ],
+  "575": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "576": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "577": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "579": [
+    "cond.biconditional_elimination"
+  ],
+  "580": [
+    "cond.biconditional_commutation"
+  ],
+  "581": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "582": [
+    "cond.biconditional_chaining"
+  ],
+  "583": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "584": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "585": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "589": [
+    "cond.biconditional_chaining"
+  ],
+  "596": [
+    "cond.biconditional_chaining"
+  ],
+  "599": [
+    "cond.biconditional_elimination"
+  ],
+  "600": [
+    "cond.biconditional_elimination"
+  ],
+  "601": [
+    "cond.biconditional_commutation"
+  ],
+  "602": [
+    "cond.biconditional_chaining"
+  ],
+  "603": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "604": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "605": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "606": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "610": [
+    "cond.biconditional_chaining"
+  ],
+  "611": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "612": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "618": [
+    "cond.biconditional_chaining"
+  ],
+  "619": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "620": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "623": [
+    "cond.biconditional_elimination"
+  ],
+  "624": [
+    "cond.biconditional_elimination"
+  ],
+  "625": [
+    "cond.biconditional_commutation"
+  ],
+  "626": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "627": [
+    "cond.biconditional_chaining"
+  ],
+  "628": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "629": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "630": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "631": [
+    "cond.biconditional_elimination"
+  ],
+  "632": [
+    "cond.biconditional_elimination"
+  ],
+  "633": [
+    "cond.biconditional_commutation"
+  ],
+  "634": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "635": [
+    "cond.biconditional_chaining"
+  ],
+  "636": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "637": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "638": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "639": [
+    "cond.biconditional_elimination"
+  ],
+  "640": [
+    "cond.biconditional_elimination"
+  ],
+  "641": [
+    "cond.biconditional_commutation"
+  ],
+  "642": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "643": [
+    "cond.biconditional_chaining"
+  ],
+  "644": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "645": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "646": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "647": [
+    "cond.biconditional_elimination"
+  ],
+  "648": [
+    "cond.biconditional_elimination"
+  ],
+  "649": [
+    "cond.biconditional_commutation"
+  ],
+  "650": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "651": [
+    "cond.biconditional_chaining"
+  ],
+  "652": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "653": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "654": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "655": [
+    "cond.biconditional_elimination"
+  ],
+  "656": [
+    "cond.biconditional_elimination"
+  ],
+  "657": [
+    "cond.biconditional_commutation"
+  ],
+  "658": [
+    "cond.biconditional_chaining"
+  ],
+  "659": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "660": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "661": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "662": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "663": [
+    "cond.biconditional_elimination"
+  ],
+  "664": [
+    "cond.biconditional_elimination"
+  ],
+  "665": [
+    "cond.biconditional_commutation"
+  ],
+  "666": [
+    "cond.biconditional_chaining"
+  ],
+  "667": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "668": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "669": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "670": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "671": [
+    "cond.biconditional_elimination"
+  ],
+  "673": [
+    "cond.biconditional_chaining"
+  ],
+  "674": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "675": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "676": [
+    "cond.biconditional_elimination"
+  ],
+  "677": [
+    "cond.biconditional_elimination"
+  ],
+  "678": [
+    "cond.biconditional_commutation"
+  ],
+  "679": [
+    "cond.biconditional_chaining"
+  ],
+  "680": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "681": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "682": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "683": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "684": [
+    "cond.biconditional_elimination"
+  ],
+  "685": [
+    "cond.biconditional_elimination"
+  ],
+  "686": [
+    "cond.biconditional_commutation"
+  ],
+  "687": [
+    "cond.biconditional_chaining"
+  ],
+  "688": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "689": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "690": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "691": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "696": [
+    "cond.biconditional_chaining"
+  ],
+  "697": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "698": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "704": [
+    "cond.biconditional_chaining"
+  ],
+  "705": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "706": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "708": [
+    "cond.biconditional_elimination"
+  ],
+  "709": [
+    "cond.biconditional_elimination"
+  ],
+  "710": [
+    "cond.biconditional_commutation"
+  ],
+  "711": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "712": [
+    "cond.biconditional_chaining"
+  ],
+  "713": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "714": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "715": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "716": [
+    "cond.biconditional_elimination"
+  ],
+  "717": [
+    "cond.biconditional_elimination"
+  ],
+  "718": [
+    "cond.biconditional_commutation"
+  ],
+  "719": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "720": [
+    "cond.biconditional_chaining"
+  ],
+  "721": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "722": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "723": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "727": [
+    "cond.biconditional_chaining"
+  ],
+  "728": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "729": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "735": [
+    "cond.biconditional_chaining"
+  ],
+  "736": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "737": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "740": [
+    "cond.biconditional_elimination"
+  ],
+  "741": [
+    "cond.biconditional_elimination"
+  ],
+  "742": [
+    "cond.biconditional_commutation"
+  ],
+  "743": [
+    "cond.biconditional_chaining"
+  ],
+  "744": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "745": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "746": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "747": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "750": [
+    "cond.biconditional_chaining"
+  ],
+  "751": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "756": [
+    "cond.biconditional_chaining"
+  ],
+  "757": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "758": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "765": [
+    "cond.biconditional_chaining"
+  ],
+  "766": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "767": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "773": [
+    "cond.biconditional_chaining"
+  ],
+  "774": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "775": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "777": [
+    "cond.biconditional_elimination"
+  ],
+  "778": [
+    "cond.biconditional_elimination"
+  ],
+  "779": [
+    "cond.biconditional_commutation"
+  ],
+  "780": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "781": [
+    "cond.biconditional_chaining"
+  ],
+  "782": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "783": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "784": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "785": [
+    "cond.biconditional_elimination"
+  ],
+  "786": [
+    "cond.biconditional_elimination"
+  ],
+  "787": [
+    "cond.biconditional_commutation"
+  ],
+  "788": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "789": [
+    "cond.biconditional_chaining"
+  ],
+  "790": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "791": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "792": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "796": [
+    "cond.biconditional_chaining"
+  ],
+  "797": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "798": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "804": [
+    "cond.biconditional_chaining"
+  ],
+  "805": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "806": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "809": [
+    "cond.biconditional_elimination"
+  ],
+  "810": [
+    "cond.biconditional_elimination"
+  ],
+  "811": [
+    "cond.biconditional_commutation"
+  ],
+  "812": [
+    "cond.biconditional_chaining"
+  ],
+  "813": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "814": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "815": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "816": [
+    "cond.biconditional_modus_ponens"
+  ],
+  "820": [
+    "cond.biconditional_chaining"
+  ],
+  "821": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "822": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "827": [
+    "cond.biconditional_chaining"
+  ],
+  "828": [
+    "cond.biconditional_modus_tollens"
+  ],
+  "846": [
+    "cond.modal_distribution"
+  ],
+  "847": [
+    "cond.modal_distribution"
+  ],
+  "848": [
+    "cond.modal_distribution"
+  ],
+  "849": [
+    "cond.modal_distribution"
+  ],
+  "858": [
+    "cond.modal_distribution"
+  ],
+  "859": [
+    "cond.modal_distribution"
+  ],
+  "860": [
+    "cond.modal_distribution"
+  ],
+  "861": [
+    "cond.modal_distribution"
+  ],
+  "862": [
+    "cond.modus_ponens"
+  ],
+  "922": [
+    "cond.modus_ponens"
+  ],
+  "929": [
+    "cond.material_implication"
+  ],
+  "943": [
+    "cond.contraposition"
+  ],
+  "944": [
+    "cond.exportation"
+  ],
+  "945": [
+    "cond.exportation"
+  ],
+  "947": [
+    "cond.importation"
+  ],
+  "948": [
+    "cond.importation"
+  ],
+  "950": [
+    "cond.contraposition"
+  ],
+  "954": [
+    "cond.hypothetical_syllogism"
+  ],
+  "961": [
+    "cond.negated_conditional"
+  ],
+  "962": [
+    "cond.negated_conditional"
+  ],
+  "981": [
+    "cond.biconditional_chaining"
+  ],
+  "988": [
+    "cond.biconditional_chaining"
+  ],
+  "989": [
+    "cond.modal_distribution"
+  ],
+  "990": [
+    "cond.modal_distribution"
+  ]
+}

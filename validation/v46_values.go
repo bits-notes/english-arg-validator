@@ -16,7 +16,7 @@ func (p strictRules) pluralMassValue(value string) bool {
 		return false
 	}
 	for _, w := range words[:len(words)-1] {
-		if singularClosedWord(w) || !lexicon.IsAdjective(w) {
+		if singularClosedWord(w) || !p.isAdjective(w) {
 			return false
 		}
 	}

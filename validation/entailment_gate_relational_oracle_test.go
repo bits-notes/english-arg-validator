@@ -319,7 +319,7 @@ func TestEntailmentGateRelationalOracle(t *testing.T) {
 	accepted, rejected, notes := 0, 0, 0
 	cases := relOracleCases()
 	for _, tc := range cases {
-		report, result := CheckEntailmentGate(tc.argument)
+		report, result := checkInferenceGate(tc.argument)
 		ambiguity := false
 		for _, step := range report.Steps {
 			ambiguity = ambiguity || step.AmbiguityNote != ""

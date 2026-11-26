@@ -8,7 +8,7 @@ import (
 
 const mixedScopeHint = "use 'both … and' or 'either … or' to show the grouping"
 const clauseStartHint = "each inspected clause must start with a determiner, proper name, pronoun or numeral; move the operator into each clause, or state the claim as an explicit premise"
-const ingFrameHint = "move the frame into each clause, or state the framed claim as its own premise"
+const ingFrameHint = "move the frame into each clause, or state the framed claim as its own premise. " + initialIngHint
 const copulaHint = "repeat the subject and verb: 'or the men are fish'"
 const descriptionNegationHint = "add 'There is exactly one present king of France' and name it, or keep the wide negation"
 const lyExceptionHint = "move the adverb into each clause, or state the framed claim as its own premise"
@@ -26,7 +26,7 @@ var scopeExpletiveVerbs = wordSet("is are was were be must may might can could w
 // allowlist of finite verbs (harvested from v44 corpus refusals) that may follow a
 // capitalised subject. A finite verb after the subject is not a scope operator;
 // sentence adverbs, -ly and -ing words are still excluded before this check.
-var scopeNameVerbs = wordSet("requires require required makes make fails failed ranks rank ranked " +
+var scopeNameVerbs = wordSet("recommends requires require required makes make fails failed ranks rank ranked " +
 	"entails entail entailed shares share shared violates violate violated seems seem seemed " +
 	"exhibits exhibit exhibited represents represent represented implies imply implied holds hold held " +
 	"satisfies satisfy satisfied faces face faced lacks lack lacked assumes assume assumed " +
@@ -239,6 +239,7 @@ func (policy strictRules) scopeExpressionFailure(s string) string {
 
 func (policy strictRules) scopeOperandFailure(s string) string {
 	s = strings.TrimSpace(strings.Trim(s, ","))
+	grouped := stripGroupedClause(s) != s
 	if scopeLiteralAtom(strings.TrimSpace(stripGroupedClause(s))) {
 		return ""
 	}
@@ -252,6 +253,16 @@ func (policy strictRules) scopeOperandFailure(s string) string {
 		return ""
 	}
 	lower := strings.ToLower(s)
+	// A fronted PP confined to a parenthesized operand cannot scope over
+	// its sibling conjunct. Still check the clause after its comma normally.
+	if grouped {
+		if comma := strings.IndexByte(s, ','); comma > 0 {
+			front := strings.Fields(lower[:comma])
+			if len(front) > 1 && framePrepositions[front[0]] {
+				return policy.scopeOperandFailure(s[comma+1:])
+			}
+		}
+	}
 	// scopeExpressionFailure has already checked the antecedent and
 	// consequent separately. An explicit conditional is a complete operand,
 	// not a nominal clause whose first word must be a subject.
@@ -276,11 +287,18 @@ func (policy strictRules) scopeOperandFailure(s string) string {
 	first := strings.ToLower(words[0])
 	// The degree modifier belongs to an adjective in a visible nominal
 	// subject, not to the inspected clause as a whole.
-	if frameDegreeAdjectiveClause(words) {
+	if policy.frameDegreeAdjectiveClause(words) {
 		return ""
 	}
 	if scopeClauseWords[first] || unicode.IsDigit(firstRune(first)) {
 		return ""
+	}
+	// v48.1 loose (design review 11/24): a fronted veridical subordinate clause closed by a comma ("Because C, A")
+	// asserts its main clause on every reading; the main clause gets the ordinary clause-start check.
+	if policy.loose_veridical_frame && looseVeridicalFrameWords[first] {
+		if _, main, ok := strings.Cut(s, ", "); ok && strings.TrimSpace(main) != "" {
+			return policy.scopeOperandFailure(strings.TrimSpace(main))
+		}
 	}
 	// A possessive ("Birnbaum's proof", "society's norms") opens a noun
 	// phrase, never an adverb or frame. Verb contractions are a closed class.
@@ -300,7 +318,11 @@ func (policy strictRules) scopeOperandFailure(s string) string {
 		return ""
 	}
 	policy.hit("scope.clause_start")
-	return fmt.Sprintf("scope.clause_start: clause %q starts with token %q; %s", s, words[0], clauseStartHint)
+	hint := clauseStartHint
+	if first == "how" {
+		hint += ". " + howClauseHint
+	}
+	return fmt.Sprintf("scope.clause_start: clause %q starts with token %q; %s", s, words[0], hint)
 }
 
 // A closed atom literal declares an opaque proposition, not English whose

@@ -218,7 +218,9 @@ func propertyOracleCandidates() []propertyOracleCandidate {
 	add("property concretion", poAtom("identity", 0, 1, 0), poAtom("identity possession", 0, 1, 0))
 	// Descartes uses the same logical shape with arbitrary names and F.
 	identity, inclusion := poAtom("identity", 0, 1, 0), poAtom("inclusion", 0, 1, 0)
-	result = append(result, propertyOracleCandidate{name: "Descartes reductio", premises: []*propertyOracleFormula{poBin("if", identity, inclusion), poAtom("possession", 1, 0, 0), poNot(poAtom("possession", 0, 0, 0))}, conclusion: poNot(identity), argument: v20Descartes, wantForm: "modus tollens", mustAccept: true})
+	// Abstractly valid in this extensional model; the strict refusal map below
+	// rejects the concrete opaque predicate, independently of model validity.
+	result = append(result, propertyOracleCandidate{name: "Descartes reductio", premises: []*propertyOracleFormula{poBin("if", identity, inclusion), poAtom("possession", 1, 0, 0), poNot(poAtom("possession", 0, 0, 0))}, conclusion: poNot(identity), argument: v20Descartes, mustAccept: true})
 	return result
 }
 
@@ -336,16 +338,34 @@ func TestEntailmentGatePropertyOracle(t *testing.T) {
 	// v46.0: evidenced names reach the closed extensional predicate guard.
 	// Keep every independent model check, including target steps in a refused proof.
 	refused := map[string]strictRefusal{
+		v20Descartes: {"term.opaque_property", "Drop the property step"},
 		// v46.0: names are evidenced; the predicate still fails identity.extensional_context.
 		"1. Socrates is identical to Plato.\n| 2. Let P be an arbitrary property that Plato has.\n| 3. Therefore, Socrates has P. [1,2]\n4. Therefore, Socrates has every property that Plato has. [2-3]": {"identity.extensional_context", "state the substituted claim as a premise"},
 	}
 
 	candidates := append(propertyOracleCandidates(), propertyOracleCompositions()...)
+	// v47.9.6: just/calm are outside identity's closed predicate heads.
+	// Keep these generated cases and all independent model checks; pin the
+	// newly required refusal rather than changing the oracle's vocabulary.
+	for _, c := range candidates {
+		predicateText := c.text()
+		propertyStep := strings.Contains(c.name, "property")
+		lines := strings.Split(predicateText, "\n")
+		if strings.HasPrefix(c.name, "rewrite then ") {
+			predicateText, propertyStep = lines[len(lines)-2], true
+		} else if strings.HasSuffix(c.name, " then rewrite") {
+			predicateText, propertyStep = lines[len(lines)-1], true
+		}
+		unlisted := strings.Contains(predicateText, "property of being just") || strings.Contains(predicateText, "property of being calm") || strings.Contains(predicateText, " is just.") || strings.Contains(predicateText, " is calm.")
+		if c.mustAccept && propertyStep && unlisted {
+			refused[c.text()] = strictRefusal{"identity.extensional_context", "state the substituted claim as a premise"}
+		}
+	}
 	accepted := make([]bool, len(candidates))
 	counterexamples := make([]bool, len(candidates))
 	byForm := map[string]int{}
 	for i, c := range candidates {
-		report, result := CheckEntailmentGate(c.text())
+		report, result := checkInferenceGate(c.text())
 		accepted[i] = report.Passed
 		form := ""
 		if len(report.Steps) > 0 {

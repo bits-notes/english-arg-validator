@@ -1,0 +1,152 @@
+[
+  {
+    "number": 1,
+    "text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 2,
+    "text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 3,
+    "text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 4,
+    "text": "1. Every student was praised by them.\n2. Alice is a student.\n3. Therefore, Alice was praised by them. [1,2]\n",
+    "valid": false,
+    "modifier": false
+  },
+  {
+    "number": 5,
+    "text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 6,
+    "text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 7,
+    "text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 8,
+    "text": "1. Every student was praised by Monday.\n2. Alice is a student.\n3. Therefore, Alice was praised by Monday. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 9,
+    "text": "1. Every student was praised by accident.\n2. Alice is a student.\n3. Therefore, Alice was praised by accident. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 10,
+    "text": "1. Every student was praised by default.\n2. Alice is a student.\n3. Therefore, Alice was praised by default. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 11,
+    "text": "1. Every student was praised by the way.\n2. Alice is a student.\n3. Therefore, Alice was praised by the way. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 12,
+    "text": "1. Every student was praised by then.\n2. Alice is a student.\n3. Therefore, Alice was praised by then. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 13,
+    "text": "1. Every student was praised by 2030.\n2. Alice is a student.\n3. Therefore, Alice was praised by 2030. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 14,
+    "text": "1. Every student was praised by December.\n2. Alice is a student.\n3. Therefore, Alice was praised by December. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 15,
+    "text": "1. Every student was praised by and large.\n2. Alice is a student.\n3. Therefore, Alice was praised by and large. [1,2]\n",
+    "valid": false,
+    "modifier": false
+  },
+  {
+    "number": 16,
+    "text": "1. Every student was praised by far the best.\n2. Alice is a student.\n3. Therefore, Alice was praised by far the best. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 17,
+    "text": "1. Every student was praised by the deadline.\n2. Alice is a student.\n3. Therefore, Alice was praised by the deadline. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 18,
+    "text": "1. Every student was praised by the end of the day.\n2. Alice is a student.\n3. Therefore, Alice was praised by the end of the day. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 19,
+    "text": "1. Every student was praised by the hour.\n2. Alice is a student.\n3. Therefore, Alice was praised by the hour. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 20,
+    "text": "1. Every student was praised by the dozen.\n2. Alice is a student.\n3. Therefore, Alice was praised by the dozen. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 21,
+    "text": "1. Every student was praised by the book.\n2. Alice is a student.\n3. Therefore, Alice was praised by the book. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 22,
+    "text": "1. Every student was praised by the end of the week.\n2. Alice is a student.\n3. Therefore, Alice was praised by the end of the week. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  },
+  {
+    "number": 23,
+    "text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 24,
+    "text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "valid": true,
+    "modifier": false
+  },
+  {
+    "number": 25,
+    "text": "1. Every student was praised by all means.\n2. Alice is a student.\n3. Therefore, Alice was praised by all means. [1,2]\n",
+    "valid": false,
+    "modifier": true
+  }
+]

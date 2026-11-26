@@ -8,7 +8,7 @@ import (
 
 func v28Check(t *testing.T, text string, valid bool) {
 	t.Helper()
-	_, r := CheckEntailmentGate(text)
+	_, r := checkInferenceGate(text)
 	if r.Passed != valid {
 		t.Fatalf("want valid=%v: %s\n%s", valid, r.Message, text)
 	}
@@ -18,7 +18,7 @@ func TestCatalogV28Identity(t *testing.T) {
 	// Explicit v44 refusal list; original case texts remain in the table below.
 	refused := map[string]strictRefusal{
 		// identity.constant_sides: identity sides require evidenced names or bounded singular descriptions.
-		"TestCatalogV28Identity/predicate_and": {"identity.extensional_context", "state the substituted claim as a premise"},
+		"TestCatalogV28Identity/predicate_and": {"term.opaque_property", "Drop the property step"},
 		// identity.constant_sides: identity sides require evidenced names or bounded singular descriptions.
 		"TestCatalogV28Identity/gerund_subject": {"identity.constant_sides", "name the thing"},
 		// identity.constant_sides: identity sides require evidenced names or bounded singular descriptions.
@@ -103,7 +103,7 @@ func TestCatalogV28IdentityOracle(t *testing.T) {
 	refused := map[string]strictRefusal{
 		// v46.0: Ada is on the names allowlist, so the sides are evidenced; the
 		// coordinated modal predicate is still not a closed extensional one.
-		"TestCatalogV28IdentityOracle/predicate_and": {"identity.extensional_context", "state the substituted claim as a premise"},
+		"TestCatalogV28IdentityOracle/predicate_and": {"term.opaque_property", "Drop the property step"},
 		// identity.constant_sides: identity sides require evidenced names or bounded singular descriptions.
 		"TestCatalogV28IdentityOracle/negative_predicate": {"identity.constant_sides", "name the thing"},
 		// v46.0: identical_with now certifies (Ada is an allowlisted name; Ben
@@ -179,7 +179,7 @@ func TestCatalogV28SchematicOracle(t *testing.T) {
 
 func TestCatalogV28Diagnostics(t *testing.T) {
 	text := v28LongMP(6, "X", true)
-	report, _ := CheckEntailmentGate(text)
+	report, _ := checkInferenceGate(text)
 	mismatch := report.Steps[len(report.Steps)-1].Mismatch
 	// v46.0: Ada now binds X before the final mismatched conjunct is checked.
 	for _, want := range []string{"X satisfies condition5", `binding {X="ada"}`, "no matching"} {
@@ -187,7 +187,7 @@ func TestCatalogV28Diagnostics(t *testing.T) {
 			t.Errorf("missing %q in %q", want, mismatch)
 		}
 	}
-	report, _ = CheckEntailmentGate(v28LongMP(11, "X", false))
+	report, _ = checkInferenceGate(v28LongMP(11, "X", false))
 	mismatch = report.Steps[len(report.Steps)-1].Mismatch
 	if !strings.Contains(mismatch, "antecedent has 11 conjuncts; the limit is 10") {
 		t.Fatal(mismatch)
@@ -256,7 +256,7 @@ func TestCatalogV28LaterPremiseEigenname(t *testing.T) {
 
 func TestCatalogV28PartitionLimit(t *testing.T) {
 	text := strings.ReplaceAll(v28LongMP(10, "X", false), "condition9", "condition9 and alpha and beta and gamma and delta")
-	report, result := CheckEntailmentGate(text)
+	report, result := checkInferenceGate(text)
 	if result.Passed {
 		t.Fatal("expected bounded partition rejection")
 	}

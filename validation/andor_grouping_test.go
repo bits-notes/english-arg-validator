@@ -35,7 +35,7 @@ func TestAndOrGroupingSyntax(t *testing.T) {
 					line = 2
 				}
 				want := fmt.Sprintf("line %d sentence %q: %s; use either...or / both...and, or parentheses to group", line, tc.sentence+".", tc.reason)
-				_, result := CheckEntailmentGate(text)
+				_, result := checkInferenceGate(text)
 				if result.Passed || result.Message != want {
 					t.Fatalf("got %v %q; want %q", result.Passed, result.Message, want)
 				}
@@ -79,7 +79,7 @@ func TestAndOrGroupingEntailment(t *testing.T) {
 			if listedStrictRefusal(t, "1. "+tc.premise+".\n2. Therefore, "+tc.conclusion+". [1]", refused) {
 				return
 			}
-			_, result := CheckEntailmentGate("1. " + tc.premise + ".\n2. Therefore, " + tc.conclusion + ". [1]")
+			_, result := checkInferenceGate("1. " + tc.premise + ".\n2. Therefore, " + tc.conclusion + ". [1]")
 			if result.Passed != tc.valid {
 				t.Fatal(result.Message)
 			}
@@ -90,7 +90,7 @@ func TestAndOrGroupingEntailment(t *testing.T) {
 func TestAndOrGroupingDisjunctionElimination(t *testing.T) {
 	for _, premise := range []string{"(Ann sings and Bob dances) or Cal reads", "Either (Ann sings and Bob dances) or Cal reads", "Either (Ann sings and Bob dances), or Cal reads"} {
 		text := "1. " + premise + ".\n2. It is not the case that Ann sings and Bob dances.\n3. Therefore, Cal reads. [1,2]"
-		_, result := CheckEntailmentGate(text)
+		_, result := checkInferenceGate(text)
 		if !result.Passed {
 			t.Fatalf("%s: %s", premise, result.Message)
 		}
@@ -121,11 +121,11 @@ func TestAndOrGroupingOpaqueScopes(t *testing.T) {
 
 func TestAndOrGroupingEchoAndReferences(t *testing.T) {
 	text := "1. Cal reads.\n2. Therefore, (Ann sings and Bob dances) or Dan sleeps. [1]"
-	report, result := CheckEntailmentGate(text)
+	report, result := checkInferenceGate(text)
 	if result.Passed || !strings.Contains(strings.ToLower(fmt.Sprintf("%+v", report)), "(ann sings and bob dances)") {
 		t.Fatalf("lost grouping: %+v %s", report, result.Message)
 	}
-	_, result = CheckEntailmentGate("1. Ann sings.\n2. Bob dances.\n3. If [1] and [2], then Cal reads.\n4. Therefore, Cal reads. [1,2,3]")
+	_, result = checkInferenceGate("1. Ann sings.\n2. Bob dances.\n3. If [1] and [2], then Cal reads.\n4. Therefore, Cal reads. [1,2,3]")
 	if !result.Passed {
 		t.Fatal(result.Message)
 	}
@@ -136,7 +136,7 @@ func TestAndOrGroupingConditionalAndQuantified(t *testing.T) {
 		"1. If (Ann sings and Bob dances) or Cal reads, then Dan sleeps.\n2. (Ann sings and Bob dances) or Cal reads.\n3. Therefore, Dan sleeps. [1,2]",
 		"1. Every x is such that (x is red and (x is blue or x is green)).\n2. Therefore, Ann is red and (Ann is blue or Ann is green). [1]",
 	} {
-		_, result := CheckEntailmentGate(text)
+		_, result := checkInferenceGate(text)
 		if !result.Passed {
 			t.Fatal(result.Message)
 		}
@@ -157,7 +157,7 @@ func TestAndOrGroupingDilemmaBoundaries(t *testing.T) {
 func TestAndOrGroupingProofByCases(t *testing.T) {
 	for _, premise := range []string{"(Ann sings and Bob dances) or Cal reads", "Either (Ann sings and Bob dances) or Cal reads", "Either (Ann sings and Bob dances), or Cal reads"} {
 		text := "1. " + premise + ".\n2. If Ann sings and Bob dances, then Dan sleeps.\n3. If Cal reads, then Dan sleeps.\n4. Therefore, Dan sleeps. [1,2,3]"
-		_, result := CheckEntailmentGate(text)
+		_, result := checkInferenceGate(text)
 		if !result.Passed {
 			t.Fatalf("%s: %s", premise, result.Message)
 		}
@@ -199,7 +199,7 @@ func TestAndOrGroupingPhraseLevelCoordination(t *testing.T) {
 			if listedStrictRefusal(t, tc.text, refused) {
 				return
 			}
-			_, result := CheckEntailmentGate(tc.text)
+			_, result := checkInferenceGate(tc.text)
 			if result.Passed != tc.valid {
 				t.Fatalf("got %v: %s", result.Passed, result.Message)
 			}

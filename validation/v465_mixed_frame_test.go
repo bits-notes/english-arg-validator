@@ -20,7 +20,7 @@ func TestV465MixedFrames(t *testing.T) {
 		"nested":                 "1. Both the ground is wet and either the lamp is lit or the door is open and the bell rings.\n2. Therefore, the ground is wet. [1]",
 	} {
 		t.Run(name, func(t *testing.T) {
-			report, res := CheckEntailmentGate(text, notesOn)
+			report, res := checkInferenceGate(text, notesOn)
 			if report.Passed {
 				t.Fatal("certified ambiguous frame")
 			}
@@ -53,7 +53,7 @@ func TestV465AllowedFrames(t *testing.T) {
 		"1. Either the lamp is lit or the door is open.\n2. Therefore, either the door is open or the lamp is lit. [1]",
 		"1. It is the case both that the lamp is lit, and that the door is open.\n2. Therefore, the lamp is lit. [1]",
 	} {
-		if r, res := CheckEntailmentGate(text); !r.Passed {
+		if r, res := checkInferenceGate(text); !r.Passed {
 			t.Errorf("%s: %s", text, res.Message)
 		}
 	}
@@ -116,7 +116,7 @@ func TestV465MixedFrameFOL(t *testing.T) {
 	// The explicit-variable route already refuses this on v46.4. Keep its
 	// original mismatch rather than replacing it with the new frame hint.
 	text := "1. Every x is such that both x is red and x is blue or x is green.\n2. Therefore, both Ann is red and Ann is blue or Ann is green. [1]"
-	r, res := CheckEntailmentGate(text)
+	r, res := checkInferenceGate(text)
 	if r.Passed || res.Message != "step 2 failed entailment_gate: nearest form FOL universal instantiation; "+mixedScopeHint {
 		t.Fatal(res.Message)
 	}
@@ -137,16 +137,16 @@ func TestV465GroupedSchemas(t *testing.T) {
 	} {
 		t.Run(tc.form+"/"+tc.name, func(t *testing.T) {
 			argument := "1. " + tc.premise + ".\n2. Therefore, " + tc.conclusion + ". [1]"
-			report, res := CheckEntailmentGate(argument)
+			report, res := checkInferenceGate(argument)
 			if !report.Passed || report.Steps[0].Form != tc.form {
 				t.Fatalf("grouped: %s; %+v", res.Message, report.Steps)
 			}
 			scaffold := strings.ReplaceAll(strings.ReplaceAll(argument, "both ", "it is the case both that "), " and ", ", and that ")
-			if report, res := CheckEntailmentGate(scaffold); !report.Passed || report.Steps[0].Form != tc.form {
+			if report, res := checkInferenceGate(scaffold); !report.Passed || report.Steps[0].Form != tc.form {
 				t.Fatalf("scaffold: %s; %+v", res.Message, report.Steps)
 			}
 			unmarked := strings.ReplaceAll(strings.ReplaceAll(argument, "both ", ""), "either ", "")
-			if report, _ := CheckEntailmentGate(unmarked); report.Passed {
+			if report, _ := checkInferenceGate(unmarked); report.Passed {
 				t.Fatal("certified unmarked mixture", unmarked)
 			}
 		})

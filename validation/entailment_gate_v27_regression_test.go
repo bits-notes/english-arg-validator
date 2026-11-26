@@ -40,6 +40,17 @@ func TestCatalogV27CorpusRegression(t *testing.T) {
 	}
 	for i, s := range sentences {
 		t.Run(fmt.Sprint(i+1), func(t *testing.T) {
+			if i == 17 {
+				// v47.8 item 1: the corpus annotation contains U+25C0,
+				// outside the punctuation/logic-symbol allowlist.
+				for _, text := range []string{v26Argument([]string{"If p then " + s, "p"}, s), v26Argument([]string{"q"}, s)} {
+					_, syntax := ParseNumberedArgument(text, numberedArgumentOptions{})
+					if syntax.Passed || !strings.Contains(syntax.Message, "input.disallowed_character") || !strings.Contains(syntax.Message, "U+25C0") {
+						t.Fatalf("missing character refusal: %s", syntax.Message)
+					}
+				}
+				return
+			}
 			v27Parity(t, v26Argument([]string{"If p then " + s, "p"}, s))
 			v27Parity(t, v26Argument([]string{"q"}, s))
 		})

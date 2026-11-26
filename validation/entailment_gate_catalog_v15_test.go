@@ -68,6 +68,12 @@ func TestEntailmentGateCatalogV15(t *testing.T) {
 					return
 				}
 				report, result := CheckEntailmentGate(argument)
+				if tc.name == "K" || tc.name == "possibility monotonicity" {
+					if result.Passed || len(report.Steps) != 2 || report.Steps[1].Refusal == nil || report.Steps[1].Refusal.Rule != "cond.modal_distribution" {
+						t.Fatalf("expected ordinary-if modal refusal: %+v", report)
+					}
+					return
+				}
 				if !report.Passed || !result.Passed || len(report.Steps) != 1 || report.Steps[0].Form != tc.form {
 					t.Fatalf("want %q: %s %+v", tc.form, result.Message, report)
 				}

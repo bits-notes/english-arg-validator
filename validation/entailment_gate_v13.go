@@ -33,8 +33,12 @@ func v13Iff(p, q v13Pattern) v13Pattern { return v13Pattern{"biconditional", []v
 // of negation, a modal/report context, or a larger connective. Compound
 // clauses remain usable as opaque variables, or inside explicit scaffolds.
 func v13PlainClause(s string) bool {
+	return plainClauseMemo.get(s, v13PlainClauseUncached)
+}
+
+func v13PlainClauseUncached(s string) bool {
 	s = normalizeClause(s)
-	if s == "" || strings.ContainsAny(s, ",;:\"`()") || opaqueContextWords.MatchString(s) {
+	if s == "" || strings.ContainsAny(s, ",;:\"`()") || v4793LegacyContextWords.MatchString(s) {
 		return false
 	}
 	for _, word := range strings.Fields(s) {
@@ -295,7 +299,7 @@ func (policy strictRules) matchUniversalModusTollens(p []NumberedArgumentStep, c
 		}
 		for _, denied := range negationCandidates(p[1].Statement) {
 			for _, instance := range policy.groundInstanceCandidates(denied) {
-				if !v13ClassPair(instance) || quantifiedInstanceSubject(instance.left) {
+				if !v13ClassPair(instance) || quantifiedInstanceSubject(instance.left) || !policy.admissibleInstanceTerm(instance.left) {
 					continue
 				}
 				for _, resultNegated := range negationCandidates(c.Statement) {

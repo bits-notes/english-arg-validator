@@ -18,7 +18,7 @@ var v461ReadingShiftProbes = map[string]string{
 
 func assertV461SingularRefusal(t *testing.T, text string) {
 	t.Helper()
-	r, res := CheckEntailmentGate(text, notesOn)
+	r, res := checkInferenceGate(text, notesOn)
 	if r.Passed || res.Passed {
 		t.Fatalf("certified: %s", text)
 	}
@@ -47,10 +47,13 @@ func TestV461PluralMassFlagOptIn(t *testing.T) {
 		t.Fatal("loosening switch enabled by default")
 	}
 	p.slot_plural_mass_value = true
-	if r, res := p.CheckEntailmentGate(v461ReadingShiftProbes["p05b"]); !r.Passed {
+	// p05b contains negative location scope and bare plural ambiguity in v47.
+	// Use the mass-value counterpart and explicit denial to isolate this switch.
+	text := "1. If X is in the cup, then it is not the case that X is in the bottle.\n2. Water is in the cup.\n3. Therefore, it is not the case that water is in the bottle. [1,2]"
+	if r, res := p.CheckEntailmentGate(text); !r.Passed {
 		t.Fatal(res.Message)
 	}
-	if r, _ := p.without("slot.plural_mass_value").CheckEntailmentGate(v461ReadingShiftProbes["p05b"]); r.Passed {
+	if r, _ := p.without("slot.plural_mass_value").CheckEntailmentGate(text); r.Passed {
 		t.Fatal("rule-id switch did not disable bare values")
 	}
 }

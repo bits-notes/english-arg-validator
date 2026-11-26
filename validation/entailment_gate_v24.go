@@ -12,8 +12,10 @@ import (
 // No search or semantic equivalence is used by the production rule checker.
 type folFormula struct {
 	op, symbol string
-	terms      []string
-	children   []*folFormula
+	// materialGuard marks an internal categorical restrictor, never surface if.
+	materialGuard bool
+	terms         []string
+	children      []*folFormula
 }
 
 func fol(op string, fs ...*folFormula) *folFormula { return &folFormula{op: op, children: fs} }
@@ -545,6 +547,17 @@ func folInstance(q, instance *folFormula) string {
 	}
 	return ""
 }
+func (policy strictRules) folInstance(q, instance *folFormula) string {
+	name := folInstance(q, instance)
+	if name == "" {
+		return ""
+	}
+	// A vacuous quantifier substitutes no term; its dummy witness is internal.
+	if folSame(q.children[0], instance) || policy.admissibleInstanceTerm(name) {
+		return name
+	}
+	return ""
+}
 func folRule(ps []*folFormula, c *folFormula) string { return allStrictRules().folRule(ps, c) }
 
 func (policy strictRules) folRule(ps []*folFormula, c *folFormula) string {
@@ -578,10 +591,10 @@ func (policy strictRules) folRule(ps []*folFormula, c *folFormula) string {
 		if p.op == "bottom" {
 			return "contradiction elimination"
 		}
-		if p.op == "every" && folInstance(p, c) != "" {
+		if p.op == "every" && policy.folInstance(p, c) != "" {
 			return "universal instantiation"
 		}
-		if c.op == "some" && folInstance(c, p) != "" && policy.egFormulaSafe(p, folInstance(c, p)) {
+		if c.op == "some" && policy.folInstance(c, p) != "" && policy.egFormulaSafe(p, policy.folInstance(c, p)) {
 			return "existential introduction"
 		}
 		if c.op == "equal" && c.terms[0] == c.terms[1] {
@@ -623,6 +636,16 @@ func (policy strictRules) folRule(ps []*folFormula, c *folFormula) string {
 }
 
 func (policy strictRules) gateFOL(c NumberedArgumentStep, steps map[int]NumberedArgumentStep) EntailmentGateStepReport {
+	return policy.gateFOLWithParser(c, steps, nil, nil)
+}
+
+// A nil parser preserves all legacy parsing and surface guards. Strict callers
+// supply already-certified formulas and a structural rule checker.
+func (policy strictRules) gateFOLWithParser(c NumberedArgumentStep, steps map[int]NumberedArgumentStep, parseClosed func(string) (*folFormula, error), rule func([]*folFormula, *folFormula) string) EntailmentGateStepReport {
+	legacy := parseClosed == nil
+	if rule == nil {
+		rule = policy.folRule
+	}
 	r := EntailmentGateStepReport{Step: c.Number, Depth: c.Depth, Citations: c.Citations, Ranges: c.Ranges, NearestForm: "explicit-variable FOL", Mismatch: "no one-step FOL rule matches; bind variables inside is such that and parenthesize scopes"}
 	var readingTarget *folFormula
 	var readingPremises []*folFormula
@@ -636,29 +659,38 @@ func (policy strictRules) gateFOL(c NumberedArgumentStep, steps map[int]Numbered
 		r.Form = "FOL " + s
 		r.NearestForm = ""
 		r.Mismatch = ""
+		presentation := EntailmentGateReport{Steps: []EntailmentGateStepReport{r}}
+		arg := NumberedArgument{}
+		for _, line := range steps {
+			arg.Steps = append(arg.Steps, line)
+		}
+		populateStepReadings(&presentation, arg, nil)
+		r.Reading = presentation.Steps[0].Reading
 		return r
 	}
-	parseClosed := func(text string) (*folFormula, error) {
-		s := strings.ToLower(strings.TrimSuffix(strings.TrimSpace(text), "."))
-		f, err := policy.parseFOLScope(s, map[string]bool{}, true)
-		if err != nil || folExplicit(s) {
-			return f, err
-		}
-		// Extending the atom alphabet must not let the FOL fallback choose a
-		// connective reading that the historical gate deliberately rejected.
-		if _, oldErr := policy.parseFOLScopeMode(s, map[string]bool{}, true, false); oldErr != nil {
-			// The readable enumerator is not a precedence specification for
-			// unrestricted mixed connectives. New compound fallback inputs must
-			// use the renderer's explicit parentheses; old schemas handle prose.
-			if len(f.children) > 0 && s != policy.renderFOL(f) {
-				return nil, fmt.Errorf("parenthesize compound scopes for explicit FOL rules")
+	if legacy {
+		parseClosed = func(text string) (*folFormula, error) {
+			s := strings.ToLower(strings.TrimSuffix(strings.TrimSpace(text), "."))
+			f, err := policy.parseFOLScope(s, map[string]bool{}, true)
+			if err != nil || folExplicit(s) {
+				return f, err
 			}
-			readings, why := policy.legacyFOLReadings(s)
-			if why != "" || len(readings) != 1 || !folSame(f, readings[0]) {
-				return nil, fmt.Errorf("requires one matching readable FOL reading; parenthesize scopes or use is such that")
+			// Extending the atom alphabet must not let the FOL fallback choose a
+			// connective reading that the historical gate deliberately rejected.
+			if _, oldErr := policy.parseFOLScopeMode(s, map[string]bool{}, true, false); oldErr != nil {
+				// The readable enumerator is not a precedence specification for
+				// unrestricted mixed connectives. New compound fallback inputs must
+				// use the renderer's explicit parentheses; old schemas handle prose.
+				if len(f.children) > 0 && s != policy.renderFOL(f) {
+					return nil, fmt.Errorf("parenthesize compound scopes for explicit FOL rules")
+				}
+				readings, why := policy.legacyFOLReadings(s)
+				if why != "" || len(readings) != 1 || !folSame(f, readings[0]) {
+					return nil, fmt.Errorf("requires one matching readable FOL reading; parenthesize scopes or use is such that")
+				}
 			}
+			return f, nil
 		}
-		return f, nil
 	}
 	target, e := parseClosed(c.Statement)
 	if e != nil {
@@ -689,8 +721,12 @@ func (policy strictRules) gateFOL(c NumberedArgumentStep, steps map[int]Numbered
 		readingDischarges = append(readingDischarges, fmt.Sprintf("assume %s (steps %d-%d); so %s", readingFOL(parse(steps[span[0]])), span[0], span[1], readingFOL(parse(steps[span[1]]))))
 	}
 	if len(c.Ranges) == 0 {
-		if form := policy.folRule(ps, target); form != "" {
-			if form == "identity substitution" {
+		if form := rule(ps, target); form != "" {
+			if legacy && form == "reiteration" && len(c.Citations) == 1 && normalizeClause(steps[c.Citations[0]].Statement) != normalizeClause(c.Statement) &&
+				!policy.scopeConversionTerms(target, steps[c.Citations[0]].Statement, c.Statement) {
+				return r
+			}
+			if legacy && form == "identity substitution" {
 				var cited []string
 				for _, id := range c.Citations {
 					cited = append(cited, steps[id].Statement)
@@ -713,7 +749,7 @@ func (policy strictRules) gateFOL(c NumberedArgumentStep, steps map[int]Numbered
 		}
 		if len(ps) == 0 && first.Kind == numberedArgumentStepArbitrary {
 			m := arbitraryFOLPattern.FindStringSubmatch(first.Statement)
-			if m != nil && target.op == "every" && folSame(folSub(target.children[0], target.symbol, strings.ToLower(m[1])), end) && policy.fitchFreshName(m[1], first.Number, c, steps) == "" {
+			if m != nil && policy.admissibleInstanceTerm(m[1]) && target.op == "every" && folSame(folSub(target.children[0], target.symbol, strings.ToLower(m[1])), end) && policy.fitchFreshName(m[1], first.Number, c, steps) == "" {
 				return accept("universal generalization")
 			}
 		}
@@ -742,7 +778,7 @@ func (policy strictRules) gateFOL(c NumberedArgumentStep, steps map[int]Numbered
 					return accept("existential elimination")
 				}
 			}
-			name := folInstance(ps[0], start)
+			name := policy.folInstance(ps[0], start)
 			if name != "" && policy.fitchFreshName(name, first.Number, c, steps) == "" {
 				return accept("existential elimination")
 			}

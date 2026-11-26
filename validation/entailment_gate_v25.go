@@ -141,6 +141,16 @@ func (policy strictRules) legacyFOLReadingsUnchecked(text string) ([]*folFormula
 	unary := func(pred, term string) *folFormula {
 		return &folFormula{op: "atom", symbol: "is/" + policy.legacyFOLTerm(pred), terms: []string{term}}
 	}
+	// Ground predicates retain copula number: the fish is/are hungry are
+	// distinct atoms even though their subject and complement are identical.
+	groundUnary := func(c clausePair) *folFormula {
+		f := unary(c.right, policy.legacyFOLConstant(c.left))
+		if policy.term_verb_number && strings.HasPrefix(strings.TrimPrefix(s, c.left+" "), "are ") && policy.hit("term.verb_number") {
+			f.symbol = "are/" + policy.legacyFOLTerm(c.right)
+		}
+		return f
+	}
+
 	// Preserve candidate enumeration, including embedded-copula alternatives.
 	for _, family := range []struct {
 		kind string
@@ -159,6 +169,11 @@ func (policy strictRules) legacyFOLReadingsUnchecked(text string) ([]*folFormula
 		var out []*folFormula
 		for _, c := range family.cs {
 			b := unary(c.right, "$legacy")
+			// Quantifier schemas retain agreement conversion only for known,
+			// non-invariant class heads. Invariant/unknown heads keep are.
+			if policy.term_verb_number && !policy.unambiguousNumberHead(c.left) && strings.Contains(s, c.left+" are ") && policy.hit("term.verb_number") {
+				b.symbol = "are/" + policy.legacyFOLTerm(c.right)
+			}
 			kind := family.kind
 			if kind == "some-not" {
 				kind = "some"
@@ -196,14 +211,14 @@ func (policy strictRules) legacyFOLReadingsUnchecked(text string) ([]*folFormula
 	if cs := negativeInstanceCandidates(s); len(cs) > 0 {
 		var out []*folFormula
 		for _, c := range cs {
-			out = append(out, fol("not", unary(c.right, policy.legacyFOLConstant(c.left))))
+			out = append(out, fol("not", groundUnary(c)))
 		}
 		return unique(out), ""
 	}
 	if cs := policy.groundInstanceCandidates(s); len(cs) > 0 {
 		var out []*folFormula
 		for _, c := range cs {
-			out = append(out, unary(c.right, policy.legacyFOLConstant(c.left)))
+			out = append(out, groundUnary(c))
 		}
 		return unique(out), ""
 	}
@@ -273,6 +288,7 @@ func legacyFOLQuant(kind, v string, guard, body *folFormula) *folFormula {
 	}
 	if kind == "every" {
 		body = fol("implies", guard, body)
+		body.materialGuard = true
 	} else {
 		body = fol("and", guard, body)
 	}
@@ -382,6 +398,10 @@ func (policy strictRules) notationEquivalence(c NumberedArgumentStep, steps map[
 		return r
 	}
 	if folSame(a[0], b[0]) {
+		if !policy.scopeConversionTerms(a[0], steps[c.Citations[0]].Statement, c.Statement) {
+			r.Mismatch = instanceTermMessage()
+			return r
+		}
 		r.Passed = true
 		r.Form = "notation equivalence"
 		r.Paraphrase = readingFOLRule(a, b[0])
@@ -404,4 +424,36 @@ var identityQuantifierWords = map[string]bool{
 func quantifiedIdentitySide(term string) bool {
 	words := strings.Fields(normalizeClause(term))
 	return len(words) > 0 && identityQuantifierWords[strings.Trim(words[0], "'’")]
+}
+
+// Notation conversion substitutes no individual. Only a quantified relation
+// surface needs the relational scope policy: otherwise notation/FOL fallback
+// could bypass its instance slots. Inspect surface terms before normalization
+// loses definite articles; counting binders and literal AST constants are not
+// English instance terms.
+func (policy strictRules) scopeConversionTerms(f *folFormula, surfaces ...string) bool {
+	constants := map[string]bool{}
+	for _, name := range folNames(f) {
+		// Escaped reserved symbols are literal FOL constants, not English.
+		if !strings.HasPrefix(name, "\x00") {
+			constants[name] = true
+		}
+	}
+	for _, surface := range surfaces {
+		for _, relation := range policy.relationCandidates(surface) {
+			quantified := false
+			for _, term := range relation.terms {
+				quantified = quantified || term.quant != ""
+			}
+			if !quantified {
+				continue
+			}
+			for _, term := range relation.terms {
+				if term.quant == "" && constants[policy.legacyFOLTerm(term.text)] && !policy.admissibleInstanceTerm(term.text) {
+					return false
+				}
+			}
+		}
+	}
+	return true
 }

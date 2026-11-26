@@ -21,6 +21,10 @@ import (
 func TestEntailmentGateV16AcceptedCompatibility(t *testing.T) {
 	// v44 by-design refusals: retained separately from the accepted controls.
 	refused := map[string]strictRefusal{
+		// v47.2.1: plural subjects are not individual UI witnesses.
+		"TestEntailmentGateV16AcceptedCompatibility/case_20":  {"term.inflection_verbatim", "singular 'every N'"},
+		"TestEntailmentGateV16AcceptedCompatibility/case_21":  {"term.inflection_verbatim", "singular 'every N'"},
+		"TestEntailmentGateV16AcceptedCompatibility/case_923": {"slot.value_singular", "Name the thing"},
 		// scope.elided_copula: elision requires a predicate from the closed vocabulary.
 		"TestEntailmentGateV16AcceptedCompatibility/case_39": {"scope.elided_copula", "repeat the subject and verb"},
 		// scope.elided_copula: elision requires a predicate from the closed vocabulary.
@@ -207,6 +211,8 @@ func TestEntailmentGateV16AcceptedCompatibility(t *testing.T) {
 	if golden.Baseline != "37ba4d4" || len(golden.Cases) != 999 {
 		t.Fatalf("unexpected baseline %s, %d cases", golden.Baseline, len(golden.Cases))
 	}
+	v47Refusals := loadV47V16Refusals(t)
+	v471Refusals := loadV471V16Refusals(t)
 	for i, tc := range golden.Cases {
 		t.Run(fmt.Sprintf("case_%d", i), func(t *testing.T) {
 			// Round 2 retains the valid monotone inference, but no longer
@@ -234,10 +240,18 @@ func TestEntailmentGateV16AcceptedCompatibility(t *testing.T) {
 			if listedStrictASTRefusal(t, tc.Argument, refused) {
 				return
 			}
+			if expected, ok := v47Refusals[i]; ok {
+				assertV47V16Refusal(t, tc.Argument, tc.Forms, expected)
+				return
+			}
+			if expected, ok := v471Refusals[i]; ok {
+				assertV471V16Refusal(t, tc.Argument, tc.Forms, expected)
+				return
+			}
 			assertAcceptedStepParity(t, tc.Argument, tc.Forms)
 		})
 	}
-	t.Logf("all %d accepted v16 arguments retain their per-step form names", len(golden.Cases))
+	t.Logf("%d v16 arguments checked: %d explicit v47 refusals; remaining controls retain their per-step forms", len(golden.Cases), len(v47Refusals))
 }
 
 var v35ObjectSubstitution = map[int]bool{14: true, 15: true, 906: true, 907: true}

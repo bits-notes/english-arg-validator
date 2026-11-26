@@ -64,7 +64,7 @@ func TestArgcheckForms(t *testing.T) {
 		t.Fatalf("exit %d, output:\n%s", code, out)
 	}
 	for _, name := range []string{
-		"entailment gate catalog v46.5", "modus tollens", "destructive dilemma",
+		"entailment gate catalog v48.8", "modus tollens", "destructive dilemma",
 		"contraposition", "De Morgan", "commutation", "exportation", "importation",
 		"material implication", "distribution", "absorption", "double negation introduction",
 		"biconditional modus tollens", "biconditional chaining", "biconditional commutation",
@@ -134,7 +134,7 @@ func TestArgcheckConsistentClauseScope(t *testing.T) {
 	} {
 		for _, args := range [][]string{nil, {"--json"}} {
 			code, out := runArgcheck(t, input, args...)
-			if code != exitValid || strings.Contains(out, "ambiguity_note") {
+			if code != exitValid || !strings.Contains(out, "note.every_wide_scope") {
 				t.Fatalf("%d %s", code, out)
 			}
 		}
@@ -176,7 +176,7 @@ func TestArgcheckVersion(t *testing.T) {
 	t.Cleanup(func() { commit = old })
 	commit = "v28-test-commit"
 	code, out := runArgcheck(t, "", "--version")
-	if code != exitValid || !strings.Contains(out, "catalog v46.5") || !strings.Contains(out, "english-arg-validator@v28-test-commit") {
+	if code != exitValid || !strings.Contains(out, "catalog v48.8") || !strings.Contains(out, "english-arg-validator@v28-test-commit") {
 		t.Fatalf("%d: %s", code, out)
 	}
 	if code, _ := runArgcheck(t, "", "--version-typo"); code != exitError {
@@ -308,7 +308,7 @@ func TestParaphraseCLI(t *testing.T) {
 	if code != exitValid {
 		t.Fatal(plain)
 	}
-	want := "VALID  (gate catalog v46.5; local " + localVersion() + ")\nsyntax: ok\nstep 3 [1,2]: ok: modus ponens\n"
+	want := "VALID  (gate catalog v48.8; local " + localVersion() + ")\nsyntax: ok\nstep 3 [1,2]: ok: modus ponens\n"
 	if plain != want {
 		t.Fatalf("default output changed: %q; want %q", plain, want)
 	}

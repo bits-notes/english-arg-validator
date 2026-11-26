@@ -1,0 +1,13 @@
+# Reviewed sentence/modal/frequency/focus/evidential readings. Intersect WordNet.
+only just even merely simply purely also too likewise especially particularly
+always never often sometimes usually frequently occasionally rarely seldom
+regularly generally normally constantly continually repeatedly daily weekly
+monthly yearly annually hourly ever again already still yet once twice
+certainly surely probably possibly perhaps maybe apparently evidently obviously
+reportedly allegedly supposedly ostensibly presumably presumably seemingly
+necessarily conceivably potentially plausibly arguably undoubtedly admittedly
+actually indeed really truly literally virtually almost nearly approximately
+roughly exactly precisely substantially essentially fundamentally basically
+officially technically legally theoretically hypothetically nominally
+fortunately unfortunately luckily unluckily sadly regrettably surprisingly
+frankly honestly seriously personally frankly clearly

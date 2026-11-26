@@ -41,7 +41,7 @@ func TestIdentitySubstitutionSafePositions(t *testing.T) {
 			if listedStrictRefusal(t, text, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(text)
+			report, result := checkInferenceGate(text)
 			if result.Passed != tc.valid {
 				t.Fatalf("got %v: %s", result.Passed, result.Message)
 			}
@@ -65,7 +65,7 @@ func TestIdentitySubstitutionChainsAndUnicorn(t *testing.T) {
 		"1. Lois is looking for a unicorn.\n2. Therefore, there is a unicorn that Lois is looking for. [1]",
 		"1. Lois is looking for a unicorn.\n2. Therefore, something is a unicorn. [1]",
 	} {
-		if _, result := CheckEntailmentGate(text); result.Passed {
+		if _, result := checkInferenceGate(text); result.Passed {
 			t.Fatalf("unicorn existence certified: %s", text)
 		}
 	}
@@ -89,7 +89,7 @@ func TestIndefiniteSchematicBindingStrictSlots(t *testing.T) {
 		"1. If Lois admires X, then X is admirable.\n2. Lois admires a hero.\n3. Therefore, a hero is admirable. [1,2]",
 	}
 	for _, text := range refused {
-		report, result := CheckEntailmentGate(text)
+		report, result := checkInferenceGate(text)
 		if result.Passed {
 			t.Fatalf("certified an object-slot indefinite binding:\n%s", text)
 		}
@@ -116,7 +116,7 @@ func TestIndefiniteSchematicBindingStrictSlots(t *testing.T) {
 		"1. There is a unicorn that Lois is looking for.\n2. If there is a unicorn that Lois is looking for, then a unicorn exists.\n3. Therefore, a unicorn exists. [1,2]",
 	}
 	for _, text := range certified {
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Fatalf("should stay certified (%s):\n%s", result.Message, text)
 		}
 	}
@@ -140,7 +140,7 @@ func TestWrittenIndefiniteBeforeVariable(t *testing.T) {
 		"1. If Rex is a X, then Fido is a X.\n2. Rex is a dog.\n3. Therefore, Fido is a dog. [1,2]",
 	}
 	for _, text := range refused {
-		report, result := CheckEntailmentGate(text)
+		report, result := checkInferenceGate(text)
 		if result.Passed {
 			t.Fatalf("certified a variable written after an indefinite:\n%s", text)
 		}
@@ -155,7 +155,7 @@ func TestWrittenIndefiniteBeforeVariable(t *testing.T) {
 		}
 	}
 	// Refused already before v43.0 by another check; must stay refused.
-	if _, result := CheckEntailmentGate("1. If Bob greets a X, then Bob greets someone who is a X.\n2. Bob greets a couple of neighbours.\n3. Therefore, Bob greets someone who is a couple of neighbours. [1,2]"); result.Passed {
+	if _, result := checkInferenceGate("1. If Bob greets a X, then Bob greets someone who is a X.\n2. Bob greets a couple of neighbours.\n3. Therefore, Bob greets someone who is a couple of neighbours. [1,2]"); result.Passed {
 		t.Fatal("certified \"a couple of neighbours\" after a written indefinite")
 	}
 	certified := []string{
@@ -166,7 +166,7 @@ func TestWrittenIndefiniteBeforeVariable(t *testing.T) {
 		"1. If Rex is X, then Fido is X.\n2. Rex is the dog.\n3. Therefore, Fido is the dog. [1,2]",
 	}
 	for _, text := range certified {
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Fatalf("should stay certified (%s):\n%s", result.Message, text)
 		}
 	}
@@ -193,7 +193,7 @@ func TestIndefiniteValueShape(t *testing.T) {
 		refused = append(refused, "1. If X arrived, then X is someone who arrived.\n2. "+strings.ToUpper(value[:1])+value[1:]+" arrived.\n3. Therefore, "+strings.ToLower(value)+" is someone who arrived. [1,2]")
 	}
 	for _, text := range refused {
-		report, result := CheckEntailmentGate(text)
+		report, result := checkInferenceGate(text)
 		if result.Passed {
 			t.Fatalf("certified a quantity or complement value:\n%s", text)
 		}
@@ -216,7 +216,7 @@ func TestIndefiniteValueShape(t *testing.T) {
 		"1. If a lot of people arrived, then a lot of people is someone who arrived.\n2. A lot of people arrived.\n3. Therefore, a lot of people is someone who arrived. [1,2]",
 	}
 	for _, text := range certified {
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Fatalf("should stay certified (%s):\n%s", result.Message, text)
 		}
 	}
@@ -225,7 +225,7 @@ func TestIndefiniteValueShape(t *testing.T) {
 func TestSingularValueAllowlist(t *testing.T) {
 	for _, value := range []string{"Rex", "The dog", "the dog", "the red dog", "Bob's dog", "The committee", "the committee"} {
 		text := "1. If X arrived, then X was seen.\n2. " + value + " arrived.\n3. Carol saw Rex and Bob.\n4. Therefore, " + value + " was seen. [1,2]"
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Errorf("%s: %s", value, result.Message)
 		}
 	}
@@ -234,7 +234,7 @@ func TestSingularValueAllowlist(t *testing.T) {
 		"1. If X arrived, then X was seen.\n2. The Bank of England arrived.\n3. Therefore, the Bank of England was seen. [1,2]",
 		"1. If Rex is X, then X arrived.\n2. Rex is happy.\n3. Therefore, happy arrived. [1,2]",
 	} {
-		if _, result := CheckEntailmentGate(text); result.Passed {
+		if _, result := checkInferenceGate(text); result.Passed {
 			t.Errorf("certified: %s", text)
 		}
 	}
@@ -244,12 +244,12 @@ func TestSingularValueAllowlist(t *testing.T) {
 		// Internal capitals are name evidence even at sentence start.
 		"1. If X arrived, then X was seen.\n2. AIXI arrived.\n3. Therefore, AIXI was seen. [1,2]",
 	} {
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Errorf("%s\n%s", result.Message, text)
 		}
 	}
 	// Ordinary initial capitals are not.
-	if _, result := CheckEntailmentGate("1. If X arrived, then X is someone who arrived.\n2. Lots arrived.\n3. Therefore, Lots is someone who arrived. [1,2]"); result.Passed {
+	if _, result := checkInferenceGate("1. If X arrived, then X is someone who arrived.\n2. Lots arrived.\n3. Therefore, Lots is someone who arrived. [1,2]"); result.Passed {
 		t.Error("certified 'Lots' as a name")
 	}
 }
@@ -265,7 +265,7 @@ func TestSingularValuePositions(t *testing.T) {
 			if pattern == "Rex is X" {
 				want = value != "Bob and Carol"
 			}
-			if _, result := CheckEntailmentGate(text); result.Passed != want {
+			if _, result := checkInferenceGate(text); result.Passed != want {
 				t.Errorf("pattern=%q value=%q want=%v: %s", pattern, value, want, result.Message)
 			}
 		}
@@ -273,19 +273,19 @@ func TestSingularValuePositions(t *testing.T) {
 	// Each capitalized token needs evidence outside a sentence/conclusion start.
 	for _, lead := range []string{"Therefore,", "So,", "Thus,", "Hence,"} {
 		text := "1. If X arrived, then X was seen.\n2. Rex arrived.\n3. " + lead + " Rex was seen. [1,2]"
-		if _, result := CheckEntailmentGate(text); result.Passed {
+		if _, result := checkInferenceGate(text); result.Passed {
 			t.Errorf("initial capitalization counted: %s", lead)
 		}
 	}
 	for _, value := range []string{"Alice Smith", "Bob's dog", "Bob’s dog"} {
 		text := "1. If X arrived, then X was seen.\n2. " + value + " arrived.\n3. Carol saw " + value + ".\n4. Therefore, " + value + " was seen. [1,2]"
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Errorf("%s: %s", value, result.Message)
 		}
 	}
 	// A whole clause retains its previous propositional interpretation.
 	text := "1. If the bell rings when X, then the lamp glows when X.\n2. The bell rings when the dogs are happy.\n3. Therefore, the lamp glows when the dogs are happy. [1,2]"
-	if _, result := CheckEntailmentGate(text); !result.Passed {
+	if _, result := checkInferenceGate(text); !result.Passed {
 		t.Fatal(result.Message)
 	}
 }
@@ -293,7 +293,7 @@ func TestSingularValuePositions(t *testing.T) {
 func TestSingularUnknownCopularPredicates(t *testing.T) {
 	for _, value := range []string{"bob", "people", "water", "euphoric"} {
 		text := "1. If Rex is X, then Fido is X.\n2. Rex is " + value + ".\n3. Therefore, Fido is " + value + ". [1,2]"
-		if _, result := CheckEntailmentGate(text); !result.Passed {
+		if _, result := checkInferenceGate(text); !result.Passed {
 			t.Errorf("predicate-only copular value %s refused: %s", value, result.Message)
 		}
 	}
@@ -304,13 +304,13 @@ func TestSingularUnknownCopularPredicates(t *testing.T) {
 func TestSingularValueOfComplement(t *testing.T) {
 	for _, value := range []string{"the death of the child", "the author of Waverley", "the capital of France"} {
 		text := "1. If X is bad, then X should be prevented.\n2. " + strings.ToUpper(value[:1]) + value[1:] + " is bad.\n3. Bob saw Waverley and France.\n4. Therefore, " + value + " should be prevented. [1,2]"
-		if _, r := CheckEntailmentGate(text); !r.Passed {
+		if _, r := checkInferenceGate(text); !r.Passed {
 			t.Errorf("%s: %s", value, r.Message)
 		}
 	}
 	for _, value := range []string{"the majority of voters", "the majority of the voters", "the rest of them", "the friend of a friend", "the death of many children", "the death of the child of the king", "the fear of the observer dreamt Alpha"} {
 		text := "1. If X is bad, then X should be prevented.\n2. " + strings.ToUpper(value[:1]) + value[1:] + " is bad.\n3. Therefore, " + value + " should be prevented. [1,2]"
-		if _, r := CheckEntailmentGate(text); r.Passed {
+		if _, r := checkInferenceGate(text); r.Passed {
 			t.Errorf("certified %q", value)
 		}
 	}

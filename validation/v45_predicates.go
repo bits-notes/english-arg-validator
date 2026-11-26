@@ -33,7 +33,7 @@ func (policy strictRules) coordinatedPredicate(s string) bool {
 			if len(part) == 2 && coordinatedAdverbs[part[0]] {
 				part = part[1:]
 			}
-			return len(part) == 1 && !policy.hasSlotName(part[0]) && coordinatedAdjective(part[0])
+			return len(part) == 1 && !policy.hasSlotName(part[0]) && policy.isAdjective(part[0])
 		}
 		for j, v := range tail {
 			if v != "and" && v != "or" {

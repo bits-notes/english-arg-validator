@@ -31,7 +31,7 @@ func v26AssertLegacyParity(t *testing.T, text string, accepted bool) {
 		}
 	}
 	if accepted {
-		_, report := CheckEntailmentGate(text)
+		_, report := checkInferenceGate(text)
 		if !report.Passed {
 			t.Fatal(report.Message)
 		}
@@ -107,7 +107,7 @@ func TestCatalogV26B1English(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, report := CheckEntailmentGate(string(data))
+	_, report := checkInferenceGate(string(data))
 	if !report.Passed {
 		t.Fatal(report.Message)
 	}
@@ -116,7 +116,7 @@ func TestCatalogV26B1English(t *testing.T) {
 	v26Check(t, ps, c, true, 4)
 	v26Check(t, ps[:2], c, false, 2)
 	v26Check(t, []string{ps[0], ps[1], "Ada is a person"}, c, false, 2)
-	_, report = CheckEntailmentGate(v26Argument(append(ps, "Ada is red"), c))
+	_, report = checkInferenceGate(v26Argument(append(ps, "Ada is red"), c))
 	if report.Passed {
 		t.Fatal("unrelated extra citation accepted")
 	}

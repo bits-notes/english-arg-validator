@@ -69,7 +69,7 @@ func TestEntailmentGateCatalogV14(t *testing.T) {
 			if listedStrictRefusal(t, tc.text, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tc.text)
+			report, result := checkInferenceGate(tc.text)
 			if !result.Passed {
 				t.Fatalf("%s: %+v", result.Message, report)
 			}
@@ -98,7 +98,7 @@ func TestEntailmentGateV14NearMisses(t *testing.T) {
 		{"range cannot be ignored", fitchCP + "\n7. Therefore, if the rain falls, then the cars slow. [6,3-5]"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if report, result := CheckEntailmentGate(tc.text); report.Passed || result.Passed {
+			if report, result := checkInferenceGate(tc.text); report.Passed || result.Passed {
 				t.Fatalf("accepted: %s", tc.text)
 			}
 		})
@@ -151,7 +151,7 @@ func TestFitchNaryCasesAndNestedScopes(t *testing.T) {
 | 9. Suppose the sun shines.
 | 10. Therefore, the street is wet. [4,9]
 11. Therefore, the street is wet. [9-10,5-6,1,7-8]`
-	if report, r := CheckEntailmentGate(text); !r.Passed || report.Steps[len(report.Steps)-1].Form != "proof by cases" {
+	if report, r := checkInferenceGate(text); !r.Passed || report.Steps[len(report.Steps)-1].Form != "proof by cases" {
 		t.Fatal(r)
 	}
 	// A nested branch may cite outer assumptions and may discharge its sibling
@@ -187,7 +187,7 @@ func TestFitchFreshNamesAndScopeControls(t *testing.T) {
 | 5. Therefore, something is mortal. [4]
 6. Therefore, something is mortal. [1,3-5]`,
 	} {
-		report, r := CheckEntailmentGate(text)
+		report, r := checkInferenceGate(text)
 		if strings.Contains(text, "Suppose a is a man and a is mortal.") {
 			// eg.name_witness: v44 strict: lowercase constant / letter eigenvariable is not name evidence (B limit).
 			// Still refused; the refusal now precedes the freshness check, so the mismatch is the witness-shape rewrite.

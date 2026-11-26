@@ -196,7 +196,7 @@ func TestCatalogV13Forms(t *testing.T) {
 			if !syntax.Passed {
 				t.Fatalf("bad fixture: %s", syntax.Message)
 			}
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if report.Passed != tc.accepted || result.Passed != tc.accepted {
 				t.Fatalf("want accepted=%v: %s\n%s", tc.accepted, result.Message, tc.argument)
 			}

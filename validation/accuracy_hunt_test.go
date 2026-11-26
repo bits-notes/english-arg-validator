@@ -229,7 +229,7 @@ func TestAccuracyHunt(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.id, func(t *testing.T) {
-			_, r := CheckEntailmentGate(tc.argument)
+			_, r := checkInferenceGate(tc.argument)
 			if r.Passed != tc.valid {
 				t.Fatalf("want valid=%v: %s", tc.valid, r.Message)
 			}
@@ -257,7 +257,7 @@ func TestAccuracyBindingClasses(t *testing.T) {
 				argument = "1. Every red thing is warm.\n2. " + subject + " is a red thing.\n3. Therefore, " + subject + " is warm. [1,2]"
 			}
 			t.Run(mode+"/"+subject, func(t *testing.T) {
-				_, r := CheckEntailmentGate(argument)
+				_, r := checkInferenceGate(argument)
 				if r.Passed {
 					t.Fatal("embedded extraction accepted")
 				}
@@ -316,7 +316,7 @@ func TestAccuracyNearbyControls(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			_, r := CheckEntailmentGate(tc.argument)
+			_, r := checkInferenceGate(tc.argument)
 			if r.Passed != tc.valid {
 				t.Fatal(r.Message)
 			}

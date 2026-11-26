@@ -25,6 +25,7 @@ func internalCapital(w string) bool {
 // Quantities/closed words never supply either route. Internal capitals retain
 // their separate historical evidence rule, including at sentence start.
 func schematicNameEvidence(steps map[int]NumberedArgumentStep) *map[string]bool {
+	vocabulary := vocabularyOf(steps)
 	names := map[string]bool{}
 	lowercase := map[string]bool{}
 	baseWord := func(raw string) string {
@@ -48,7 +49,7 @@ func schematicNameEvidence(steps map[int]NumberedArgumentStep) *map[string]bool 
 			if base != w && unicode.IsUpper(firstRune(base)) && !scopeContractions[lower] {
 				names["possessive:"+lower] = true
 			}
-			if internalCapital(w) {
+			if internalCapital(w) && !vocabulary.has(3, lower) {
 				names[strings.ToLower(w)] = true
 				names[lower] = true
 				continue
@@ -60,10 +61,10 @@ func schematicNameEvidence(steps map[int]NumberedArgumentStep) *map[string]bool 
 			if unicode.IsUpper(firstRune(base)) && i > 0 && !strings.ContainsAny(words[i-1], ".!?") {
 				names["cap:"+lower] = true
 			}
-			if !unicode.IsUpper(firstRune(base)) || singularClosedWord(lower) || lexicon.IsNameForbidden(lower) {
+			if vocabulary.has(3, lower) || !unicode.IsUpper(firstRune(base)) || singularClosedWord(lower) || lexicon.IsNameForbidden(lower) {
 				continue
 			}
-			evidence := lexicon.IsName(lower)
+			evidence := lexicon.IsName(lower) || vocabulary.has(0, lower)
 			if !evidence && !lowercase[lower] && i > 0 && !strings.ContainsAny(words[i-1], ".!?") {
 				prev := strings.ToLower(strings.Trim(words[i-1], ",:"))
 				if prev != "therefore" && prev != "so" && prev != "thus" && prev != "hence" {
@@ -90,17 +91,25 @@ var singularClosedWords = wordSet("half enough plenty little fewer less more muc
 // refused too.
 var singularPartitiveWords = wordSet("majority minority rest remainder bulk most half third quarter fraction part portion share percentage percent proportion number amount quantity lot lots bunch plenty couple handful dozen score plurality pair few several many all some none any each both either neither whole balance residue")
 
+// Shared value-class exclusions, independent of proper-name evidence.
+func singularQuantityWord(w string) bool {
+	if singularPartitiveWords[w] || quantityNumerals[w] {
+		return true
+	}
+	for _, r := range w {
+		if unicode.IsDigit(r) {
+			return true
+		}
+	}
+	return false
+}
+
 func singularClosedWord(w string) bool {
-	if singularPartitiveWords[w] || termDeterminers[w] || nonReferringTermWords[w] || indefiniteHeads[w] || quantityNumerals[w] || singularClosedWords[w] {
+	if singularQuantityWord(w) || termDeterminers[w] || nonReferringTermWords[w] || indefiniteHeads[w] || singularClosedWords[w] {
 		return true
 	}
 	for _, p := range []string{"every", "some", "any", "no"} {
 		if strings.HasPrefix(w, p) {
-			return true
-		}
-	}
-	for _, r := range w {
-		if unicode.IsDigit(r) {
 			return true
 		}
 	}
@@ -112,11 +121,14 @@ func singularPluralHead(w string) bool {
 }
 
 func (policy strictRules) singularName(words []string) bool {
+	if policy.vocabulary.has(0, strings.Join(words, " ")) {
+		return true
+	}
 	if len(words) < 1 || len(words) > 4 {
 		return false
 	}
 	for _, w := range words {
-		if singularClosedWord(w) || indefiniteValueStoppers[w] || framePrepositions[w] || strings.ContainsAny(w, ",;:") || !policy.hasSlotName(w) {
+		if policy.vocabulary.has(3, w) || singularClosedWord(w) || indefiniteValueStoppers[w] || framePrepositions[w] || strings.ContainsAny(w, ",;:") || !policy.hasSlotName(w) {
 			return false
 		}
 	}
@@ -140,6 +152,9 @@ func (policy strictRules) singularOnlyValue(value string) bool {
 		return false
 	}
 	if policy.singularName(words) {
+		return true
+	}
+	if policy.v4794DefinitePP(words) {
 		return true
 	}
 	// One of-complement only. Bare plural complements are limited to the
@@ -311,7 +326,7 @@ func (policy strictRules) descriptionWords(words []string, plural bool) bool {
 			// v44.0 accepted one unrestricted modifier ("the hard-takeoff concept");
 			// Preserve that modifier behavior; the allowlist and the verb-head
 			// check apply only to descriptions with two or more modifiers.
-			if len(words) > 2 && i < len(words)-1 && !ordinal && !lexicon.IsAdjective(w) {
+			if len(words) > 2 && i < len(words)-1 && !ordinal && !policy.isAdjective(w) {
 				policy.hit("slot.description_shape")
 				return false
 			}
@@ -325,5 +340,73 @@ func (policy strictRules) descriptionWords(words []string, plural bool) bool {
 	if plural {
 		return lexicon.IsPluralMassNoun(head)
 	}
-	return lexicon.IsSingularNoun(head) && !singularPluralHead(head)
+	return policy.isSingularNoun(head) && !singularPluralHead(head)
+}
+
+// singularInstanceValueClass checks quantity and number, without demanding
+// name evidence. Legacy UI/UG and FOL permit arbitrary and lowercase names.
+// Schematic slots and identity sides still use singularOnlyValue in full.
+func (policy strictRules) singularInstanceValueClass(value string) bool {
+	value = strings.Trim(strings.TrimSpace(strings.ToLower(value)), ".;:!?\"()")
+	if policy.vocabulary.has(0, value) {
+		return true
+	}
+	words := strings.Fields(value)
+	if len(words) == 0 {
+		return false
+	}
+	// A lone a is an arbitrary-name variable, not an indefinite description.
+	if policy.indefiniteTermRefused(value) || (len(words) > 1 && words[0] == "some") {
+		return false
+	}
+	if len(words) == 1 && termDeterminers[words[0]] && words[0] != "a" {
+		return false
+	}
+	for i, w := range words {
+		// Preserve ordinal modifiers of definite descriptions.
+		ordinal := words[0] == "the" && i < len(words)-1 && descriptionModifiers[w]
+		if singularQuantityWord(w) && !ordinal {
+			return false
+		}
+	}
+	// The full checker already handles singular descriptions with an of
+	// complement (including the group/set exceptions) and evidenced names.
+	if policy.singularOnlyValue(value) {
+		return true
+	}
+	head := words[len(words)-1]
+	// Lexical singulars/names beat suffix guesses (Atlas, Socrates). A
+	// definite singular head may also have an invariant plural reading (corps).
+	if (lexicon.IsName(head) && !policy.isPluralMassNoun(head)) ||
+		(policy.isSingularNoun(head) && (!policy.isPluralMassNoun(head) || (words[0] == "the" && lexicon.IsNumberInvariantNoun(head)))) {
+		return true
+	}
+	return !policy.isPluralMassNoun(head) && !singularPluralHead(head)
+}
+
+// The new instantiation routes enforce only value class, sharing exclusions
+// with the full schematic/identity gate rather than requiring name evidence.
+func (policy strictRules) admissibleInstanceTerm(value string) bool {
+	return memoStrict(policy, "instance term", value, strictRules.admissibleInstanceTermUncached)
+}
+
+func (policy strictRules) admissibleInstanceTermUncached(value string) bool {
+	// Preserve the older numeral rule's ownership, including its one-rule-off
+	// diagnostic retry. This does not admit numerals under the default policy.
+	if numeralTerm(value) {
+		return !policy.term_numeral || !policy.hit("term.numeral")
+	}
+	if !policy.slot_value_singular || policy.singularInstanceValueClass(value) {
+		return true
+	}
+	return !policy.hit("slot.value_singular")
+}
+
+func instanceTermMessage() string {
+	for _, note := range strictNotes {
+		if note.ID == "slot.value_singular" {
+			return note.ID + ": " + note.Why + " " + strings.Join(note.Fix, " ")
+		}
+	}
+	panic("missing slot.value_singular note")
 }

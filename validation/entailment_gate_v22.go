@@ -10,6 +10,13 @@ func nplaceCandidates(statement string) []relationClause {
 }
 
 func (policy strictRules) nplaceCandidates(statement string) []relationClause {
+	return memoStrict(policy, "nplace", statement, strictRules.nplaceCandidatesUncached)
+}
+
+func (policy strictRules) nplaceCandidatesUncached(statement string) []relationClause {
+	if policy.counting_terms_refused && relationCountingClause(statement) {
+		return nil // v48.3: counting phrases are quantifiers, never relational terms (loose)
+	}
 	// Most historical clauses cannot contain a new argument boundary. Avoid
 	// running the new parser at all on that hot path.
 	possible := false
@@ -33,7 +40,7 @@ func (policy strictRules) nplaceCandidates(statement string) []relationClause {
 	inner := false
 	for strings.Contains(s, " is such that ") {
 		head, body, _ := strings.Cut(s, " is such that ")
-		t, ok := relationTermCandidate(head)
+		t, ok := policy.relationTerm(head)
 		if !ok || t.quant == "" {
 			return nil
 		}
@@ -92,7 +99,7 @@ func (policy strictRules) nplaceCandidates(statement string) []relationClause {
 				break
 			}
 		}
-		t, ok := relationTermCandidate(piece)
+		t, ok := policy.relationTerm(piece)
 		for _, w := range strings.Fields(t.text) {
 			if prep(w) || w == "a" || w == "an" {
 				ok = false
@@ -259,7 +266,7 @@ func (policy strictRules) matchNplaceInstantiation(p []NumberedArgumentStep, c N
 				for i, m := range p {
 					if i != source {
 						ms := policy.relationMembership(m.Statement)
-						if len(ms) != 1 {
+						if len(ms) != 1 || !policy.admissibleInstanceTerm(ms[0].left) {
 							good = false
 							break
 						}
@@ -291,6 +298,9 @@ func (policy strictRules) matchNplaceInstantiation(p []NumberedArgumentStep, c N
 					}
 				}
 				if all {
+					if out, refused := policy.universalAgreementRefusal(step.Statement); refused {
+						return out
+					}
 					return schemaMatchOutcome{matched: true}
 				}
 			}

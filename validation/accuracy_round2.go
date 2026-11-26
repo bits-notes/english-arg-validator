@@ -224,6 +224,13 @@ func (policy strictRules) bareNegativeSubjectAllowed(statement string) bool {
 // Diagnostic only: called after all certification routes failed. It must never
 // veto a valid alternative proof using the same premises.
 func (policy strictRules) accuracyRound2Failure(premises []NumberedArgumentStep, conclusion NumberedArgumentStep) (string, string) {
+	steps := map[int]NumberedArgumentStep{}
+	for _, premise := range premises {
+		steps[premise.Number] = premise
+	}
+	if why := policy.v4793CoreferenceFailure(conclusion, steps, "identity substitution"); why != "" {
+		return "identity substitution", why
+	}
 	for _, p := range premises {
 		s := normalizeClause(p.Statement)
 		if identityOpaqueExtra.MatchString(s) && len(premises) > 1 {

@@ -18,11 +18,11 @@ func TestRound2ScopeProbes(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.file, func(t *testing.T) {
 			b := scopeAuditProbes[tc.file]
-			r, result := CheckEntailmentGate(string(b))
+			r, result := checkInferenceGate(string(b))
 			if r.Passed || !strings.Contains(result.Message, tc.hint) {
 				t.Fatalf("probe: %+v / %s", r, result.Message)
 			}
-			r, result = CheckEntailmentGate(tc.control)
+			r, result = checkInferenceGate(tc.control)
 			if !r.Passed {
 				t.Fatalf("control: %+v / %s", r, result.Message)
 			}
@@ -36,7 +36,7 @@ func TestRound2ScopeNestedAndReverse(t *testing.T) {
 		"1. It is not the case that daily the lamp is lit and the door is open.\n2. Therefore, either it is not the case that daily the lamp is lit or it is not the case that the door is open. [1]",
 		"1. Following the script Alice is happy and Bob is sad.\n2. Therefore, Bob is sad and following the script Alice is happy. [1]",
 	} {
-		r, _ := CheckEntailmentGate(input)
+		r, _ := checkInferenceGate(input)
 		if r.Passed {
 			t.Errorf("unsafe conversion passed: %s", input)
 		}
@@ -45,7 +45,7 @@ func TestRound2ScopeNestedAndReverse(t *testing.T) {
 		"1. Either the men are happy or red.\n2. Therefore, either the men are happy or the men are red. [1]",
 		"1. It is not the case that perhaps the lamp is lit and the door is open.\n2. Therefore, it is not the case that perhaps the lamp is lit and the door is open. [1]",
 	} {
-		r, result := CheckEntailmentGate(input)
+		r, result := checkInferenceGate(input)
 		if !r.Passed {
 			t.Errorf("control failed: %s: %s", input, result.Message)
 		}
@@ -91,7 +91,7 @@ func TestRound2ScopeCompoundOperands(t *testing.T) {
 		"1. There must be a dog.\n2. Therefore, either there must be a dog or the door is open. [1]",
 		"1. Birnbaum's proof is valid and the door is open.\n2. Therefore, Birnbaum's proof is valid. [1]",
 	} {
-		if _, r := CheckEntailmentGate(text); !r.Passed {
+		if _, r := checkInferenceGate(text); !r.Passed {
 			t.Errorf("should certify: %s\n%s", r.Message, text)
 		}
 	}
@@ -100,7 +100,7 @@ func TestRound2ScopeCompoundOperands(t *testing.T) {
 		"1. There the lamp is lit and the door is open.\n2. Therefore, the door is open. [1]",
 		"1. Here's the lamp and the door is open.\n2. Therefore, the door is open. [1]",
 	} {
-		if _, r := CheckEntailmentGate(text); r.Passed {
+		if _, r := checkInferenceGate(text); r.Passed {
 			t.Errorf("certified: %s", text)
 		}
 	}
@@ -114,7 +114,7 @@ func TestRound2ScopeConditionalParts(t *testing.T) {
 		"1. The lamp is lit and the door is open.\n2. If the lamp is lit and the door is open, then the room is bright.\n3. Therefore, the room is bright. [1,2]",
 		"1. If Alice runs and Bob jumps, then Carol cheers.\n2. Alice runs.\n3. Bob jumps.\n4. Therefore, Carol cheers. [1,2,3]",
 	} {
-		if _, r := CheckEntailmentGate(text); !r.Passed {
+		if _, r := checkInferenceGate(text); !r.Passed {
 			t.Errorf("should certify: %s\n%s", r.Message, text)
 		}
 	}
@@ -122,7 +122,7 @@ func TestRound2ScopeConditionalParts(t *testing.T) {
 		"1. If perhaps the lamp is lit and the door is open, then the room is bright.\n2. Perhaps the lamp is lit.\n3. The door is open.\n4. Therefore, the room is bright. [1,2,3]",
 		"1. If the lamp is lit and the door is open or the bell rings, then the room is bright.\n2. The lamp is lit.\n3. The door is open.\n4. Therefore, the room is bright. [1,2,3]",
 	} {
-		if _, r := CheckEntailmentGate(text); r.Passed {
+		if _, r := checkInferenceGate(text); r.Passed {
 			t.Errorf("certified: %s", text)
 		}
 	}

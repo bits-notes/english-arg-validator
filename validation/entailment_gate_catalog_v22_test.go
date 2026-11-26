@@ -151,7 +151,7 @@ func TestCatalogV22(t *testing.T) {
 		"TestCatalogV22/4-place_Fitch_EE": {"scope.clause_start", "move the operator into each clause"},
 	}
 
-	if EntailmentGateCatalogVersion != "v46.5" {
+	if EntailmentGateCatalogVersion != "v48.8" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 	for _, tc := range nplaceExercises() {
@@ -159,7 +159,7 @@ func TestCatalogV22(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if result.Passed != tc.valid {
 				t.Fatalf("want valid=%v\n%s\n%+v\n%s", tc.valid, tc.argument, report, result.Message)
 			}
@@ -168,7 +168,7 @@ func TestCatalogV22(t *testing.T) {
 }
 func TestCatalogV22QuantifierCap(t *testing.T) {
 	arg := relationArgument([]string{"Every courier sends every package to every recipient from every station with some vehicle"}, "Every courier sends every package to every recipient from every station with some vehicle")
-	report, result := CheckEntailmentGate(arg)
+	report, result := checkInferenceGate(arg)
 	if result.Passed || !strings.Contains(report.Steps[0].Mismatch, "at most four quantifiers") {
 		t.Fatalf("%+v", report)
 	}

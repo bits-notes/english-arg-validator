@@ -25,6 +25,7 @@ import (
 func TestEntailmentGateGapLedger(t *testing.T) {
 	// v44 by-design refusals: retained separately from the accepted controls.
 	refused := map[string]strictRefusal{
+		"TestEntailmentGateGapLedger/v20_Descartes": {"term.opaque_property", "Drop the property step"},
 		// eg.subject_only: the existential witness is outside the admitted subject/identity position.
 		"TestEntailmentGateGapLedger/relational_EG": {"eg.subject_only", "state the existential claim as its own premise"},
 		// eg.subject_only: the existential witness is outside the admitted subject/identity position.
@@ -284,7 +285,7 @@ func TestEntailmentGateGapLedger(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if len(report.Steps) < 1 {
 				t.Fatalf("want at least one gated step: %s %+v", result.Message, report)
 			}
@@ -323,7 +324,7 @@ func TestEntailmentGateV19GapLedger(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if len(report.Steps) == 0 {
 				t.Fatal(result.Message)
 			}
@@ -343,7 +344,7 @@ func TestEntailmentGateV19GapLedger(t *testing.T) {
 | 3. Therefore, the match lit and the room warmed. [1,2]
 | 4. Therefore, the room warmed. [3]
 5. Therefore, if the match had been struck, then the room would have warmed. [2-4]`
-		if report, _ := CheckEntailmentGate(argument); report.Passed {
+		if report, _ := checkInferenceGate(argument); report.Passed {
 			t.Fatal("v2 subproof gap silently closed")
 		}
 	})
@@ -360,7 +361,7 @@ func TestEntailmentGateV21PropertyGapLedger(t *testing.T) {
 		{"distinguishing property", v21Differ, "distinguishing property", 3},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if !report.Passed {
 				t.Fatalf("expected accepted gap: %s", result.Message)
 			}

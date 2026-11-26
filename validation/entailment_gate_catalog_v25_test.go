@@ -67,7 +67,7 @@ func TestCatalogV25UnboundedVariables(t *testing.T) {
 		"every x1 is such that (x1 is red) and (y12 is blue)",
 		"every x1 is such that x1 is identical to x2",
 	} {
-		_, r := CheckEntailmentGate("1. " + s + ".\n2. Therefore, " + s + ". [1]")
+		_, r := checkInferenceGate("1. " + s + ".\n2. Therefore, " + s + ". [1]")
 		if r.Passed || !strings.Contains(r.Message, "nearest form") {
 			t.Fatal(s, r.Message)
 		}
@@ -157,7 +157,7 @@ func TestCatalogV25NotationEquivalence(t *testing.T) {
 		}
 		for _, f := range fs {
 			for _, pair := range [][2]string{{s, f.Render()}, {f.Render(), s}} {
-				_, r := CheckEntailmentGate("1. " + pair[0] + ".\n2. Therefore, " + pair[1] + ". [1]")
+				_, r := checkInferenceGate("1. " + pair[0] + ".\n2. Therefore, " + pair[1] + ". [1]")
 				if r.Passed || !strings.Contains(r.Message, "use is such that") {
 					t.Fatal(s, r.Message)
 				}
@@ -195,7 +195,7 @@ func TestCatalogV25MixedScopeRejection(t *testing.T) {
 	}
 	for _, f := range []*folFormula{wide, narrow} {
 		for _, pair := range [][2]string{{readable, f.Render()}, {f.Render(), readable}} {
-			_, r := CheckEntailmentGate("1. " + pair[0] + ".\n2. Therefore, " + pair[1] + ". [1]")
+			_, r := checkInferenceGate("1. " + pair[0] + ".\n2. Therefore, " + pair[1] + ". [1]")
 			if r.Passed || !strings.Contains(r.Message, "use is such that") {
 				t.Fatal(r.Message)
 			}

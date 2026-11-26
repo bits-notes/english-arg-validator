@@ -104,6 +104,8 @@ func TestUniversalNegativeSyllogism(t *testing.T) {
 
 func TestNecessitationWrapper(t *testing.T) {
 	refused := map[string]strictRefusal{
+		// v47.1: modalized conditional commitments need separate semantics.
+		"TestNecessitationWrapper/modus_ponens_under_necessitation": {"cond.modus_ponens", "cond.modus_ponens"},
 		// term.inflection_verbatim: plural and singular class spellings must match verbatim.
 		"TestNecessitationWrapper/universal_negative_syllogism_under_necessitation": {"term.inflection_verbatim", "singular 'every N'"},
 	}
@@ -113,6 +115,12 @@ func TestNecessitationWrapper(t *testing.T) {
 		argument string
 		form     string
 	}{
+		{
+			name: "double negation under necessitation",
+			argument: `1. Necessarily, it is not the case that it is not the case that the rain falls.
+2. Therefore, necessarily, the rain falls. [1]`,
+			form: "double negation (necessitation)",
+		},
 		{
 			name: "modus ponens under necessitation",
 			argument: `1. Necessarily, if rain falls, then streets get wet.
@@ -217,7 +225,7 @@ func TestBridgeCompression(t *testing.T) {
 	if len(entries) != 1 || entries[0].Removable || !strings.Contains(entries[0].Mismatch, "singular 'every N'") {
 		t.Fatalf("expected a strict inflection refusal when removing the bridge, got %#v", entries)
 	}
-	if entries[0].BridgeStep != 3 || entries[0].Conclusion != 4 || entries[0].Form != "universal negative syllogism" {
+	if entries[0].BridgeStep != 3 || entries[0].Conclusion != 4 || entries[0].Form != "non-copular universal instantiation" {
 		t.Fatalf("unexpected compression entry: %#v", entries[0])
 	}
 

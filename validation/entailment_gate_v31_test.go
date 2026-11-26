@@ -26,7 +26,7 @@ func TestV31Fixtures(t *testing.T) {
 			if listedStrictRefusal(t, string(data), refused) {
 				return
 			}
-			_, result := CheckEntailmentGate(string(data))
+			_, result := checkInferenceGate(string(data))
 			if !result.Passed {
 				t.Fatal(result.Message)
 			}
@@ -54,7 +54,7 @@ func TestV31OpaqueModalAtoms(t *testing.T) {
 			{"no necessity", []string{atom}, "Necessarily, the system seeks power", false},
 		} {
 			t.Run(modal+"/"+tc.name, func(t *testing.T) {
-				_, result := CheckEntailmentGate(v26Argument(tc.premises, tc.conclusion))
+				_, result := checkInferenceGate(v26Argument(tc.premises, tc.conclusion))
 				if result.Passed != tc.valid {
 					t.Fatal(result.Message)
 				}
@@ -80,7 +80,7 @@ func TestV31OpaqueModalAtoms(t *testing.T) {
 		{"explicit modal on opaque atom", []string{"Necessarily, the system might seek power"}, "The system might seek power", true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, result := CheckEntailmentGate(v26Argument(tc.premises, tc.conclusion))
+			_, result := checkInferenceGate(v26Argument(tc.premises, tc.conclusion))
 			if result.Passed != tc.valid {
 				t.Fatal(result.Message)
 			}

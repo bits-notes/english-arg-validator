@@ -99,7 +99,7 @@ func TestEntailmentGateRealDiagnosticFixtures(t *testing.T) {
 			if listedStrictRefusal(t, test.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if report.Passed != test.passed || result.Passed != test.passed {
 				t.Fatalf("passed = (%v, %v), want %v; result=%#v report=%#v", report.Passed, result.Passed, test.passed, result, report)
 			}
@@ -185,7 +185,7 @@ func TestConjunctiveModusPonensThroughBridgeExpansion(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if report.Passed != test.passed || result.Passed != test.passed {
 				t.Fatalf("passed = (%v, %v), want %v; result=%#v report=%#v", report.Passed, result.Passed, test.passed, result, report)
 			}
@@ -253,7 +253,7 @@ func TestEntailmentGateOpaqueAndInvalidInvariants(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if result.Passed || report.Passed {
 				t.Fatalf("gold invalid fixture unexpectedly passed: result=%#v report=%#v", result, report)
 			}

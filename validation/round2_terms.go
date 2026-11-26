@@ -195,6 +195,9 @@ func letterNearName(statement string) bool {
 // counting and description catalogs. It runs before any successful result is
 // exposed; it does not rely on which matcher won the schema search.
 func (p strictRules) round2TermFailure(c NumberedArgumentStep, steps map[int]NumberedArgumentStep, report EntailmentGateStepReport) string {
+	if why := p.v4793CoreferenceFailure(c, steps, report.Form); why != "" {
+		return why
+	}
 	if p.slot_one_type {
 		for _, id := range c.Citations {
 			text, _ := replaceSchematicAlphabet(steps[id].Statement, true)
@@ -222,6 +225,27 @@ func (p strictRules) round2TermFailure(c NumberedArgumentStep, steps map[int]Num
 		return ""
 	}
 	form := strings.ToLower(report.Form)
+	if strings.Contains(form, "instantiation") || strings.Contains(form, "distribution") || form == "relational scope conversion" || form == "relative clause inference" {
+		statements := []string{c.Statement}
+		for _, id := range c.Citations {
+			statements = append(statements, steps[id].Statement)
+		}
+		for _, statement := range statements {
+			if p.term_inflection_verbatim && p.v477PluralSubject(statement) && p.hit("term.inflection_verbatim") {
+				return "term.inflection_verbatim: " + pluralUniversalHint
+			}
+		}
+	}
+
+	// Scope expansion can replace the original every/each subject with a
+	// copular scaffold. Check the original premise as well as the matcher.
+	if strings.Contains(form, "instantiation") || strings.Contains(form, "counting") || form == "relational scope conversion" {
+		for _, id := range c.Citations {
+			if out, refused := p.universalAgreementRefusal(steps[id].Statement); refused {
+				return out.mismatch
+			}
+		}
+	}
 	if strings.Contains(form, "identity") || strings.Contains(form, "substitution") || strings.Contains(form, "description") || strings.Contains(form, "counting") {
 		statements := []string{c.Statement}
 		for _, id := range c.Citations {

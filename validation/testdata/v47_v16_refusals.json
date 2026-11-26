@@ -1,0 +1,180 @@
+{
+  "20": {
+    "rules": [
+      "amb.bare-plural",
+      "amb.collective-plural"
+    ],
+    "reason": "Whales are mammals has a bare plural subject: generic/existential force and group/member predication are unstated."
+  },
+  "21": {
+    "rules": [
+      "amb.bare-plural",
+      "amb.collective-plural"
+    ],
+    "reason": "Whales are mammals has a bare plural subject: generic/existential force and group/member predication are unstated."
+  },
+  "56": {
+    "rules": [
+      "amb.negative-indefinite",
+      "amb.quantifier-negation"
+    ],
+    "reason": "Every physical thing is not aware of something leaves universal/negation and indefinite-object/negation scope unstated."
+  },
+  "57": {
+    "rules": [
+      "amb.negative-indefinite",
+      "amb.quantifier-order"
+    ],
+    "reason": "No physical thing is aware of something leaves no/something binder order and the indefinite object under negation unstated."
+  },
+  "58": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Can/cannot/can't agree leaves the kind of possibility unstated, regardless of contraction spelling."
+  },
+  "59": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Can/cannot/can't agree leaves the kind of possibility unstated, regardless of contraction spelling."
+  },
+  "60": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Can/cannot/can't agree leaves the kind of possibility unstated, regardless of contraction spelling."
+  },
+  "61": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Can/cannot/can't agree leaves the kind of possibility unstated, regardless of contraction spelling."
+  },
+  "62": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Can/cannot/can't agree leaves the kind of possibility unstated, regardless of contraction spelling."
+  },
+  "63": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Can/cannot/can't agree leaves the kind of possibility unstated, regardless of contraction spelling."
+  },
+  "76": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Must not/mustn't agree leaves the kind of necessity unstated."
+  },
+  "77": {
+    "rules": [
+      "amb.modal-flavour"
+    ],
+    "reason": "Must not/mustn't agree leaves the kind of necessity unstated."
+  },
+  "172": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students are/were not ready has a definite plural subject without each/individually; the explicit-count-only adjective exemption does not apply."
+  },
+  "173": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students are/were not ready has a definite plural subject without each/individually; the explicit-count-only adjective exemption does not apply."
+  },
+  "174": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students do not/have not agree/agreed leaves group versus member predication unstated."
+  },
+  "175": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students do not/have not agree/agreed leaves group versus member predication unstated."
+  },
+  "176": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students do not/have not agree/agreed leaves group versus member predication unstated."
+  },
+  "177": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students do not/have not agree/agreed leaves group versus member predication unstated."
+  },
+  "178": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students are/were not ready has a definite plural subject without each/individually; the explicit-count-only adjective exemption does not apply."
+  },
+  "179": {
+    "rules": [
+      "amb.collective-plural"
+    ],
+    "reason": "The students are/were not ready has a definite plural subject without each/individually; the explicit-count-only adjective exemption does not apply."
+  },
+  "893": {
+    "rules": [
+      "amb.quantifier-negation"
+    ],
+    "reason": "Some cat is not lazy leaves existential versus negation scope unstated."
+  },
+  "894": {
+    "rules": [
+      "amb.quantifier-negation"
+    ],
+    "reason": "Some cat is not a lazy thing leaves existential versus negation scope unstated; the predicate nominal itself is not an indefinite object."
+  },
+  "895": {
+    "rules": [
+      "amb.collective-plural",
+      "amb.some-plural"
+    ],
+    "reason": "Some cats are hunters / some cats are alert leave plural-some cardinality and group/member predication unstated."
+  },
+  "896": {
+    "rules": [
+      "amb.collective-plural",
+      "amb.quantifier-negation",
+      "amb.some-plural"
+    ],
+    "reason": "Some cats are hunters / some cats are not lazy leave plural-some cardinality, group/member predication, and existential/negation scope unstated."
+  },
+  "898": {
+    "rules": [
+      "amb.quantifier-negation"
+    ],
+    "reason": "Some claim that the store is nearby is not retracted leaves existential versus negation scope unstated; claim-that is a complement, not a relative."
+  },
+  "910": {
+    "rules": [
+      "amb.negative-adjunct",
+      "amb.pp-attachment"
+    ],
+    "reason": "The firm has no employee, no manager, and no building in common with the founder leaves the attachment and negative scope of in common with the founder unstated."
+  },
+  "923": {
+    "rules": [
+      "amb.bare-plural",
+      "amb.collective-plural",
+      "amb.negative-indefinite"
+    ],
+    "reason": "Physical things are not aware of something and these minds are not physical things have bare/definite plural predication and an indefinite object under negation without explicit scope."
+  },
+  "960": {
+    "rules": [
+      "amb.quantifier-negation"
+    ],
+    "reason": "Some man is not mortal leaves existential versus negation scope unstated."
+  }
+}

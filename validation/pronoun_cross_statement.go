@@ -45,8 +45,14 @@ func crossStatementScaffold(s string) bool {
 			break
 		}
 	}
-	return crossStatementItPattern.MatchString(s)
+	return crossStatementItPattern.MatchString(s) || crossStatementPrettyClear.MatchString(s)
 }
+
+// This exemption recognizes expletive syntax only; it does not unwrap the
+// hedge or add any factive inference.
+// design review (v47.9.5 D9): "it is/seems [pretty] clear/obvious/evident/plain/apparent/certain/likely/true that P".
+// The frame stays verbatim-only; nothing here makes it transparent to P.
+var crossStatementPrettyClear = regexp.MustCompile(`^it (is|seems) (pretty )?(clear|obvious|evident|plain|apparent|certain|likely|true) that($|[ ,(])`)
 
 // isolateStatementPronouns gives each (statement number, token) a private
 // spelling. Repeated tokens within ONE statement retain their identity. No

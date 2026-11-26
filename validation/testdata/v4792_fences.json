@@ -1,0 +1,146 @@
+[
+  {
+    "number": 1,
+    "text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Carol has the property of being believed to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being believed to be a spy. [3,4]\n6. Therefore, Alice is believed to be a spy. [5]\n",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 2,
+    "text": "1. Alice is identical to Carol.\n2. Carol is sought.\n3. Therefore, Carol has the property of being sought. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being sought. [3,4]\n6. Therefore, Alice is sought. [5]\n",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 3,
+    "text": "1. Alice is identical to Carol.\n2. Carol is known to be a spy.\n3. Therefore, Carol has the property of being known to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being known to be a spy. [3,4]\n6. Therefore, Alice is known to be a spy. [5]\n",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 4,
+    "text": "1. Alice is identical to Carol.\n2. Carol is expected to win.\n3. Therefore, Carol has the property of being expected to win. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being expected to win. [3,4]\n6. Therefore, Alice is expected to win. [5]\n",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 5,
+    "text": "1. Alice is identical to Carol.\n2. Carol is necessarily happy.\n3. Therefore, Carol has the property of being necessarily happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being necessarily happy. [3,4]\n6. Therefore, Alice is necessarily happy. [5]\n",
+    "valid": false,
+    "rule": "term.opaque_property"
+  },
+  {
+    "number": 6,
+    "text": "1. Alice is identical to the winner.\n2. Alice is necessarily happy.\n3. Therefore, the winner is necessarily happy. [1,2]\n",
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "number": 7,
+    "text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Alice is believed to be a spy. [1,2]\n",
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "number": 8,
+    "text": "1. Alice is identical to Carol.\n2. Carol is a spy.\n3. Therefore, Carol has the property of being a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being a spy. [3,4]\n6. Therefore, Alice is a spy. [5]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 9,
+    "text": "1. Alice is identical to Carol.\n2. Carol is happy.\n3. Therefore, Carol has the property of being happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being happy. [3,4]\n6. Therefore, Alice is happy. [5]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 10,
+    "text": "1. Every student was admitted by the report.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the report. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 11,
+    "text": "1. Every student was admitted by the same token.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same token. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 12,
+    "text": "1. Every student was greeted by the river.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the river. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 13,
+    "text": "1. Every student was admitted by this method.\n2. Alice is a student.\n3. Therefore, Alice was admitted by this method. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 14,
+    "text": "1. Every student was stopped by the door.\n2. Alice is a student.\n3. Therefore, Alice was stopped by the door. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 15,
+    "text": "1. Every student was fed by the sea.\n2. Alice is a student.\n3. Therefore, Alice was fed by the sea. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 16,
+    "text": "1. Every student was admitted by the fire.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the fire. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 17,
+    "text": "1. Every student was admitted by the same teacher.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same teacher. [1,2]\n",
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "number": 18,
+    "text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 19,
+    "text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 20,
+    "text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 21,
+    "text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 22,
+    "text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 23,
+    "text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "number": 24,
+    "text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]\n",
+    "valid": true,
+    "rule": ""
+  }
+]

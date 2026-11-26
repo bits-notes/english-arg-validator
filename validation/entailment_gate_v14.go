@@ -93,6 +93,10 @@ func (policy strictRules) gateFitchConclusion(c NumberedArgumentStep, steps map[
 			}
 			report.NearestForm = "universal generalization"
 			m := arbitraryNamePattern.FindStringSubmatch(first.Statement)
+			if m != nil && !policy.admissibleInstanceTerm(m[1]) {
+				report.Mismatch = instanceTermMessage()
+				return report
+			}
 			if m != nil && relativeMarker(normalizeClause(m[2])) {
 				if q, ok := relativeQuant(c.Statement); ok && q.kind == "every" {
 					guards, good := relativeNP(normalizeClause(m[2]), relativeHole)

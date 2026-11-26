@@ -63,7 +63,7 @@ func TestCatalogV24RoundTrip(t *testing.T) {
 }
 func v24Check(t *testing.T, argument string) {
 	t.Helper()
-	_, result := CheckEntailmentGate(argument)
+	_, result := checkInferenceGate(argument)
 	if !result.Passed {
 		t.Fatalf("%s\n%s", argument, result.Message)
 	}
@@ -77,7 +77,7 @@ var v24StrictRefusals int
 
 func v24CheckV44(t *testing.T, argument string) {
 	t.Helper()
-	_, result := CheckEntailmentGate(argument)
+	_, result := checkInferenceGate(argument)
 	if result.Passed {
 		return
 	}
@@ -277,7 +277,7 @@ func TestCatalogV24Exercises(t *testing.T) {
 			fmt.Fprintf(&b, "%d. Therefore, %s. [%s]", len(tc.p)+1, tc.c, strings.Join(refs, ","))
 			if _, listed := refused[t.Name()]; listed {
 				listedStrictRefusal(t, b.String(), refused)
-			} else if _, result := CheckEntailmentGate(b.String()); result.Passed != tc.valid {
+			} else if _, result := checkInferenceGate(b.String()); result.Passed != tc.valid {
 				t.Fatal(result.Message)
 			}
 			if finiteCountermodel(ps, c, 3) == tc.valid {
@@ -297,7 +297,7 @@ func TestCatalogV24Malformed(t *testing.T) {
 		if _, e := parseFOL(s); e == nil {
 			t.Fatal(s)
 		}
-		_, r := CheckEntailmentGate("1. " + s + ".\n2. Therefore, " + s + ". [1]")
+		_, r := checkInferenceGate("1. " + s + ".\n2. Therefore, " + s + ". [1]")
 		if r.Passed || !strings.Contains(r.Message, "nearest form") {
 			t.Fatal(r.Message)
 		}
@@ -314,7 +314,7 @@ func TestCatalogV24ScopeAndIdentityGuards(t *testing.T) {
 		"1. some x is such that x is red.\n| 2. Suppose (witness is red) and (witness is blue).\n| 3. Therefore, some x is such that x is blue. [2]\n4. Therefore, some x is such that x is blue. [1,2-3]",
 	}
 	for _, s := range invalid {
-		_, r := CheckEntailmentGate(s)
+		_, r := checkInferenceGate(s)
 		if r.Passed {
 			t.Fatal(s)
 		}
@@ -324,7 +324,7 @@ func TestCatalogV24ScopeAndIdentityGuards(t *testing.T) {
 	c := v24Q("every", "$y", &folFormula{op: "atom", symbol: "sends/to", terms: []string{"$y", "blair", "alice"}})
 	// v38.0: the replaced name is an object, which the safe-position rule
 	// refuses; the formula is still valid, so no countermodel exists.
-	if _, r := CheckEntailmentGate(v24Flat(ps, c)); r.Passed {
+	if _, r := checkInferenceGate(v24Flat(ps, c)); r.Passed {
 		t.Fatal("object-position identity substitution certified")
 	}
 	if finiteCountermodel(ps, c, 3) {

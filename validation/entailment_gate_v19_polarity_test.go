@@ -87,7 +87,7 @@ func TestCounterfactualMixedMaterialRules(t *testing.T) {
 			if listedStrictRefusal(t, tc.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if len(report.Steps) == 0 {
 				t.Fatal(result.Message)
 			}

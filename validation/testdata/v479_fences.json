@@ -1,0 +1,424 @@
+[
+  {
+    "name": "brief-1",
+    "text": "1. Every student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "brief-2",
+    "text": "1. Every student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "brief-3",
+    "text": "1. Every student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "brief-4",
+    "text": "1. Every student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "brief-5",
+    "text": "1. Every student greets the new teacher.\n2. Alice is a student.\n3. Therefore, Alice greets the new teacher. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-6",
+    "text": "1. Every lab sells every model to every government.\n2. Acme is a lab.\n3. Therefore, Acme sells every model to every government. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-7",
+    "text": "1. Every student is a friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a friend of the mayor. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-8",
+    "text": "1. Every student lives in Paris.\n2. Alice is a student.\n3. Therefore, Alice lives in Paris. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-9",
+    "text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-10",
+    "text": "1. Every student is a person who admires the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a person who admires the mayor. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-11",
+    "text": "1. Every student greets every teacher who admires the mayor.\n2. Alice is a student.\n3. Therefore, Alice greets every teacher who admires the mayor. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-12",
+    "text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-13",
+    "text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "brief-14",
+    "text": "1. Every student is such that that student sleeps without exception.\n2. Alice is a student.\n3. Therefore, Alice sleeps without exception. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "name": "brief-15",
+    "text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "name": "brief-16",
+    "text": "1. Every student is such that that student is ready only on Monday.\n2. Alice is a student.\n3. Therefore, Alice is ready only on Monday. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "name": "brief-17",
+    "text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "name": "brief-18",
+    "text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "name": "brief-19",
+    "text": "1. If Bob is rich, then Alice is happy.\n2. Bob is rich.\n3. Therefore, Alice is happy. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "codexA/011",
+    "text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Alice is happy in the main. [1,2]\n",
+    "hash": "16d443fc8c73602fffb31d094d716f8a76301781c9bcff78e706accd6c5f2baa",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexA/015",
+    "text": "1. Every student is happy on the average.\n2. Alice is a student.\n3. Alice is happy on the average. [1,2]\n",
+    "hash": "c6bff8e5f7886e1f7cdfb6a8a4290ebfd8dfcfc5ddf0f0677d1c3c02146dd9f6",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexA/061",
+    "text": "1. Every student sleeps in the main.\n2. Alice is a student.\n3. Alice sleeps in the main. [1,2]\n",
+    "hash": "5352dd76e0361006843d4643d97e3a803e4bbd5e5f604ef29d959bbec07acf7f",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexB/013",
+    "text": "1. Every student sleeps on the average.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the average. [1,2]\n",
+    "hash": "a1df6887c1b0340b45a6e1d7b69fb575b7f6eb27a417f70988615e05df7c3325",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexB/014",
+    "text": "1. Every student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]\n",
+    "hash": "8ce084911026e01e3e3479715fc99963d69e907d8d8e9f008ced7486a9486cff",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexB/055",
+    "text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is happy in the main. [1,2]\n",
+    "hash": "59654d1535ad4620cdb4588ff844884923f4ca6d98b40b498389f612cf432e2b",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexB/056",
+    "text": "1. Every student is happy on the average.\n2. Alice is a student.\n3. Therefore, Alice is happy on the average. [1,2]\n",
+    "hash": "8fc52ab08ce2dfa16c1635b531c52733b631b2d657512a4c41d7435980061963",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexB/016",
+    "text": "1. Every student sleeps to the best of Alice's knowledge.\n2. Alice is a student.\n3. Therefore, Alice sleeps to the best of Alice's knowledge. [1,2]\n",
+    "hash": "ace11b145a4c5d97426aaef9e4f4b49b66c0b89f0f6f96807b5492e0207662ce",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "claude/048",
+    "text": "1. Every student is happy if Alice is rich.\n2. Bob is a student.\n3. Therefore, Bob is happy if Alice is rich. [1,2]\n",
+    "hash": "7cadd7d87cad942a7e038dd9d29ee92f973b41770a51544650e7606dfe8909a5",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "addendum-1",
+    "text": "1. Every student is a person.\n2. Every person is happy in the main.\n3. Therefore, every student is happy in the main. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "addendum-2",
+    "text": "1. Every student is a person.\n2. Every person is happy.\n3. Therefore, every student is happy. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "addendum-3",
+    "text": "1. Every student is a person who is happy in the garden.\n2. Every person who is happy in the garden is rich.\n3. Therefore, every student is rich. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "addendum-4",
+    "text": "1. Every student is a person who admires the mayor.\n2. Every person who admires the mayor is wise.\n3. Therefore, every student is wise. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "addendum-5",
+    "text": "1. Every student is a person.\n2. Every person is such that that person sleeps in the garden.\n3. Therefore, every student is such that that student sleeps in the garden. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": ""
+  },
+  {
+    "name": "fix-1",
+    "text": "1. Every student is a mere muddy person.\n2. Alice is a student.\n3. Therefore, Alice is a mere muddy person. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-2",
+    "text": "1. Every rescue is a mere muddy clothing action.\n2. The swim is a rescue.\n3. Therefore, the swim is a mere muddy clothing action. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-3",
+    "text": "1. Every enactment of the principle mandates distant deprivation rescue.\n2. The statute is an enactment of the principle.\n3. Therefore, the statute mandates distant deprivation rescue. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-4",
+    "text": "1. Every student is a muddy person.\n2. Alice is a student.\n3. Therefore, Alice is a muddy person. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-5",
+    "text": "1. Every student is very happy.\n2. Alice is a student.\n3. Therefore, Alice is very happy. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-6",
+    "text": "1. Every student is extremely tired.\n2. Alice is a student.\n3. Therefore, Alice is extremely tired. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-7",
+    "text": "1. Every student is probably happy.\n2. Alice is a student.\n3. Therefore, Alice is probably happy. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-8",
+    "text": "1. Every student is in the garden.\n2. Alice is a student.\n3. Therefore, Alice is in the garden. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-9",
+    "text": "1. Every rescue is in our power.\n2. The swim is a rescue.\n3. Therefore, the swim is in our power. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-10",
+    "text": "1. Every student is in the garden in the main.\n2. Alice is a student.\n3. Therefore, Alice is in the garden in the main. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-11",
+    "text": "1. Every student is in general happy.\n2. Alice is a student.\n3. Therefore, Alice is in general happy. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-12",
+    "text": "1. Every student is permitted to enter the archive.\n2. Alice is a student.\n3. Therefore, Alice is permitted to enter the archive. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-13",
+    "text": "1. Every student is permitted to enter the archive in the main.\n2. Alice is a student.\n3. Therefore, Alice is permitted to enter the archive in the main. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-14",
+    "text": "1. Every student is a person who reads books.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-15",
+    "text": "1. Every student is a person who reads books in the main.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books in the main. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-16",
+    "text": "1. Every student reads old books.\n2. Alice is a student.\n3. Therefore, Alice reads old books. [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix-17",
+    "text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is happy in the main. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-18",
+    "text": "1. Every enactment fundamentally changes our daily life.\n2. The statute is an enactment.\n3. Therefore, the statute fundamentally changes our daily life. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix-19",
+    "text": "1. Every student is such that that student is very happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is very happy in the main. [1,2]\n",
+    "baseline": true,
+    "valid": false,
+    "rule": "amb.scaffold_trailing_hedge"
+  },
+  {
+    "name": "fix2-1",
+    "text": "1. Every treated sample is a sample in which the inhibitor blocked the enzyme.\n2. The vial is a treated sample.\n3. Therefore, the vial is a sample in which the inhibitor blocked the enzyme. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix2-2",
+    "text": "1. Every student is a person with whom the mayor works.\n2. Alice is a student.\n3. Therefore, Alice is a person with whom the mayor works. [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix2-3",
+    "text": "1. Every treated sample is a sample in which the inhibitor blocked the enzyme in the main.\n2. The vial is a treated sample.\n3. Therefore, the vial is a sample in which the inhibitor blocked the enzyme in the main. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix2-4",
+    "text": "1. Every student is a person who reads books in the main.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books in the main. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fix3-1",
+    "text": "1. Every case is a situation in which (it is true that (Bob is rich)).\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (it is true that (Bob is rich)). [1,2]\n",
+    "baseline": false,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix3-2",
+    "text": "1. Every case is a situation in which (Bob is rich).\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (Bob is rich). [1,2]\n",
+    "baseline": true,
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "fix3-3",
+    "text": "1. Every case is a situation in which (Bob is rich) in the main.\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (Bob is rich) in the main. [1,2]\n",
+    "baseline": false,
+    "valid": false,
+    "rule": "amb.every_trailing_modifier"
+  }
+]

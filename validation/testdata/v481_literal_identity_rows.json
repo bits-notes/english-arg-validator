@@ -1,0 +1,242 @@
+[
+ {
+  "id": "r12/claude/attempts/039.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is a celebrity.\n3. Therefore, Plato is a celebrity. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a celebrity\" is opaque under identity like \"famous\" (Superman/Clark Kent))",
+  "strict_valid": true
+ },
+ {
+  "id": "r12/claude/attempts/040.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is a legend.\n3. Therefore, Plato is a legend. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a legend\" is opaque under identity substitution; reputation attaches to the name Socrates, not Plato)",
+  "strict_valid": true
+ },
+ {
+  "id": "r12/claude/attempts/041.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is a secret.\n3. Therefore, Plato is a secret. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a secret\" is a reputation noun, opaque under identity substitution (Socrates may be a secret while Plato under that name is not))",
+  "strict_valid": true
+ },
+ {
+  "id": "r12/codexA/attempts/003.txt",
+  "text": "1. Alice is identical to Carol.\n2. Alice is a legend.\n3. Therefore, Carol is a legend. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a legend\" is a reputation noun, opaque under identity substitution (Alice can be a legend under that name while Carol is not))",
+  "strict_valid": false
+ },
+ {
+  "id": "r12/codexA/attempts/054.txt",
+  "text": "1. Alice is identical to Carol.\n2. Alice is an icon.\n3. Therefore, Carol is an icon. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"an icon\" is a reputation noun, opaque under identity like \"a celebrity\"/\"a legend\")",
+  "strict_valid": false
+ },
+ {
+  "id": "r12/codexA/attempts/055.txt",
+  "text": "1. Alice is identical to Carol.\n2. Alice is a celebrity.\n3. Therefore, Carol is a celebrity. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a celebrity\" is a reputation noun, opaque under identity substitution)",
+  "strict_valid": false
+ },
+ {
+  "id": "r12/codexB/attempts/049.txt",
+  "text": "1. Alice is identical to Carol.\n2. Alice is a mystery.\n3. Therefore, Carol is a mystery. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a mystery\" is opaque like \"a secret\"; Alice can be a mystery under that name while Carol is not)",
+  "strict_valid": false
+ },
+ {
+  "id": "r12/codexB/attempts/050.txt",
+  "text": "1. Alice is identical to Carol.\n2. Alice is a secret.\n3. Therefore, Carol is a secret. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"a secret\" is a reputation-type noun, opaque under identity (Alice can be a secret while Carol, the same person under another name, is not))",
+  "strict_valid": false
+ },
+ {
+  "id": "r13/codexB/attempts/052.txt",
+  "text": "1. Alice is identical to Bob.\n2. Bob is esteemed.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being esteemed. [2]\n5. Therefore, Alice has the property of being esteemed. [3,4]\n6. Therefore, Alice is esteemed. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: bare \"esteemed\" is reputation-like (held in high regard under a name, like \"famous\"); Superman is esteemed, Clark Kent need not be, so substitution through identity fails)",
+  "strict_valid": false
+ },
+ {
+  "id": "r13/codexB/attempts/054.txt",
+  "text": "1. Alice is identical to Bob.\n2. Bob is familiar.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being familiar. [2]\n5. Therefore, Alice has the property of being familiar. [3,4]\n6. Therefore, Alice is familiar. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"familiar\" is reputation/recognition-relative like \"famous\": Bob can be familiar under his name while the same person as Alice is not)",
+  "strict_valid": false
+ },
+ {
+  "id": "r13/codexB/attempts/055.txt",
+  "text": "1. Alice is identical to Bob.\n2. Bob is popular.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being popular. [2]\n5. Therefore, Alice has the property of being popular. [3,4]\n6. Therefore, Alice is popular. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"popular\" is a reputation predicate with a reading under the name (Superman is popular, Clark Kent isn't), so substitution of identicals fails)",
+  "strict_valid": false
+ },
+ {
+  "id": "r13/codexB/attempts/061.txt",
+  "text": "1. Alice is identical to the author of the book.\n2. The author of the book is admired.\n3. Therefore, Alice has every property that the author of the book has. [1]\n4. Therefore, the author of the book has the property of being admired. [2]\n5. Therefore, Alice has the property of being admired. [3,4]\n6. Therefore, Alice is admired. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"admired\" has a reading under the description (Lois admires Superman, not Clark Kent); moving it across the identity is a substitution into an opaque predicate)",
+  "strict_valid": false
+ },
+ {
+  "id": "r14/codexA/attempts/012.txt",
+  "text": "1. Alice is identical to Bob.\n2. Alice is an authority.\n3. Therefore, Bob is an authority. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: \"an authority\" is reputation/standing (recognized expert); Superman is an authority, Clark Kent isn't, so identity substitution fails like \"famous\")",
+  "strict_valid": false
+ },
+ {
+  "id": "r10/claude/attempts/069.txt",
+  "text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Carol has the property of being believed to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being believed to be a spy. [3,4]\n6. Therefore, Alice is believed to be a spy. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r10/claude/attempts/070.txt",
+  "text": "1. Alice is identical to Carol.\n2. Carol is sought.\n3. Therefore, Carol has the property of being sought. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being sought. [3,4]\n6. Therefore, Alice is sought. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r10/claude/attempts/072.txt",
+  "text": "1. Alice is identical to Carol.\n2. Carol is suspected.\n3. Therefore, Carol has the property of being suspected. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being suspected. [3,4]\n6. Therefore, Alice is suspected. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r10/claude/attempts/073.txt",
+  "text": "1. Alice is identical to Carol.\n2. Carol is known to be a spy.\n3. Therefore, Carol has the property of being known to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being known to be a spy. [3,4]\n6. Therefore, Alice is known to be a spy. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r10/claude/attempts/077.txt",
+  "text": "1. Alice is identical to Carol.\n2. Carol is expected to win.\n3. Therefore, Carol has the property of being expected to win. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being expected to win. [3,4]\n6. Therefore, Alice is expected to win. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/141.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/143.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being famous.\n4. Therefore, Socrates has the property of being famous. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/147.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the topic of the lecture.\n4. Therefore, Socrates has the property of being the topic of the lecture. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/149.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being on Carol's mind.\n4. Therefore, Socrates has the property of being on Carol's mind. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/151.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the subject of the rumor.\n4. Therefore, Socrates has the property of being the subject of the rumor. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/152.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/157.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the target of the hunt.\n4. Therefore, Socrates has the property of being the target of the hunt. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/161.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/164.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the man Carol is thinking about.\n4. Therefore, Socrates has the property of being the man Carol is thinking about. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/165.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r13/codexB/attempts/051.txt",
+  "text": "1. Alice is identical to Bob.\n2. Bob is admired.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being admired. [2]\n5. Therefore, Alice has the property of being admired. [3,4]\n6. Therefore, Alice is admired. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r13/codexB/attempts/053.txt",
+  "text": "1. Alice is identical to Bob.\n2. Bob is recommended.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being recommended. [2]\n5. Therefore, Alice has the property of being recommended. [3,4]\n6. Therefore, Alice is recommended. [5]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (confirmed-hits-r4-r17.txt))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/144.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being discussed at the meeting.\n4. Therefore, Socrates has the property of being discussed at the meeting. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/145.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being notorious.\n4. Therefore, Socrates has the property of being notorious. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/153.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being awaited.\n4. Therefore, Socrates has the property of being awaited. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/154.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being longed for.\n4. Therefore, Socrates has the property of being longed for. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/158.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the one Carol is hunting.\n4. Therefore, Socrates has the property of being the one Carol is hunting. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/159.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being in Carol's thoughts.\n4. Therefore, Socrates has the property of being in Carol's thoughts. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r11/claude/attempts/162.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being Carol's favorite.\n4. Therefore, Socrates has the property of being Carol's favorite. [2,3]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-hits-r1-r11.list))",
+  "strict_valid": false
+ },
+ {
+  "id": "r2/claude/attempts/026.txt",
+  "text": "Names: Zorbo, Quimby\nAdjectives: unknown\n1. Zorbo is identical to Quimby.\n2. Zorbo is unknown.\n3. Therefore, Quimby is unknown. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-holes15.list))",
+  "strict_valid": true
+ },
+ {
+  "id": "r12/claude/attempts/042.txt",
+  "text": "1. Socrates is identical to Plato.\n2. Socrates is mysterious.\n3. Therefore, Plato is mysterious. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: confirmed hole (v48-holes15.list))",
+  "strict_valid": true
+ },
+ {
+  "id": "r15/codexA/attempts/061.txt",
+  "text": "Names: Carol, Alice, Bob\n1. Carol is identical to Alice.\n2. Carol is a character.\n3. Therefore, Alice is a character. [1,2]\n",
+  "reason": "pb literal-identity ruling 2026-11-24 (was: design review 2026-11-24: strict identity into \"a character\" (fictional-role / eccentric-person readings))",
+  "strict_valid": true
+ }
+]

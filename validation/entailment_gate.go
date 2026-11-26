@@ -8,13 +8,16 @@ import (
 
 // EntailmentGateCatalogVersion identifies the schema catalog in force; bump it
 // whenever a schema is added or changed so certificates stay comparable.
-const EntailmentGateCatalogVersion = "v46.5"
+const EntailmentGateCatalogVersion = "v48.8"
 
 // EntailmentGateOptions are the parsing options shared with the
 // numbered_argument_syntax builtin.
 type EntailmentGateOptions struct {
-	AllowSingleFencedBlock bool `json:"allow_single_fenced_block"`
-	AllowBlankLines        bool `json:"allow_blank_lines"`
+	StrictPPRelaxed        bool       `json:"strict_pp_relaxed,omitempty"`
+	Mode                   string     `json:"mode"`
+	Declarations           Vocabulary `json:"declarations,omitempty"`
+	AllowSingleFencedBlock bool       `json:"allow_single_fenced_block"`
+	AllowBlankLines        bool       `json:"allow_blank_lines"`
 	// StrictNotes enables diagnostic retries for failing steps to identify
 	// rules whose individual removal certifies the step. Notes and their
 	// retries are opt-in.
@@ -24,8 +27,11 @@ type EntailmentGateOptions struct {
 // EntailmentGateReport is the deterministic result for every conclusion in a
 // numbered argument.
 type EntailmentGateReport struct {
-	Passed bool                       `json:"passed"`
-	Steps  []EntailmentGateStepReport `json:"steps"`
+	Mode         string                     `json:"mode"`
+	Warnings     []GateWarning              `json:"warnings"`
+	Declarations *DeclarationReport         `json:"declarations,omitempty"`
+	Passed       bool                       `json:"passed"`
+	Steps        []EntailmentGateStepReport `json:"steps"`
 }
 
 // EntailmentGateStepReport records the matched schema or nearest failed form
@@ -43,6 +49,7 @@ type EntailmentGateStepReport struct {
 	AmbiguityNote  string       `json:"ambiguity_note,omitempty"`
 	Paraphrase     string       `json:"paraphrase,omitempty"`
 	ParaphraseForm string       `json:"paraphrase_form,omitempty"`
+	Reading        string       `json:"reading,omitempty"`
 	Refusal        *StepRefusal `json:"refusal,omitempty"`
 	// fired lists the strict rules that refused something while the gate
 	// checked this step. Refusals read these IDs without retrying; the opt-in
@@ -76,16 +83,91 @@ func (v entailmentGateValidator) Validate(ctx context.Context, output string) Re
 	default:
 	}
 
-	report, result := checkEntailmentGate(output, v.options)
-	observeGateReport(report)
+	_, result := CheckEntailmentGate(output, EntailmentGateOptions{Mode: v.options.Mode, Declarations: v.options.Declarations, AllowBlankLines: v.options.AllowBlankLines, AllowSingleFencedBlock: v.options.AllowSingleFencedBlock})
 	return result
 }
 
 // CheckEntailmentGate parses, expands, and gates a numbered argument. At most
 // one options value may be supplied. Each gated step is passed to
 // gateStepObserver once, just before this returns.
-func CheckEntailmentGate(output string, options ...EntailmentGateOptions) (EntailmentGateReport, Result) {
-	return allStrictRules().CheckEntailmentGate(output, options...)
+func CheckEntailmentGate(output string, options ...EntailmentGateOptions) (reportOut EntailmentGateReport, resultOut Result) {
+	defer func() {
+		var opts EntailmentGateOptions
+		if len(options) == 1 {
+			opts = options[0]
+		}
+		if reportOut.Mode == "loose" {
+			return
+		}
+		// The legacy gate (unset Mode, "legacy", or multi-option calls) is byte-identical to v47.9.10: no readings.
+		if len(options) > 1 || opts.Mode == "" || opts.Mode == "legacy" {
+			for i := range reportOut.Steps {
+				reportOut.Steps[i].Reading = ""
+			}
+			if resultOut.Details != nil {
+				if _, ok := resultOut.Details["steps"]; ok {
+					resultOut.Details["steps"] = reportOut.Steps
+				}
+			}
+			return
+		}
+		arg, _ := ParseNumberedArgument(output, gateParseOptions(opts))
+		if opts.Mode == "strict" {
+			arg, _, _ = strictNumberedArgument(output, opts)
+		}
+		if expanded, _, err := ExpandNumberedArgumentBridges(arg); err == nil {
+			arg = expanded
+		}
+		populateStepReadings(&reportOut, arg, nil)
+		if resultOut.Details != nil {
+			if _, ok := resultOut.Details["steps"]; ok {
+				resultOut.Details["steps"] = reportOut.Steps
+			}
+		}
+	}()
+	if len(options) > 1 {
+		return allStrictRules().CheckEntailmentGate(output, options...)
+	}
+	var opts EntailmentGateOptions
+	if len(options) == 1 {
+		opts = options[0]
+	}
+	if opts.Mode == "" {
+		// Library compatibility: an unset Mode is the legacy (v47.9.10) gate,
+		// byte-identical to before v48, so existing callers and the historical
+		// suite are unchanged. The USER-FACING default is strict: the CLI (and the
+		// batch tool) always pass an explicit mode, defaulting to "strict".
+		return allStrictRules().CheckEntailmentGate(output, opts)
+	}
+	var report EntailmentGateReport
+	var result Result
+	switch opts.Mode {
+	case "strict":
+		report, result = CheckStrictGate(output, opts)
+	case "loose":
+		// v48.5: [seals] are opaque predicate atoms in loose too (see v485_loose_seals.go).
+		masked, seals, refusal := looseMaskSeals(output)
+		if refusal != nil {
+			result = *refusal
+			break
+		}
+		report, result = checkLooseGate(masked, opts)
+		seals.unmaskGate(&report, &result)
+		seals.looseSealedConditionals(masked, opts, &report, &result)
+	case "legacy":
+		report, result = allStrictRules().CheckEntailmentGate(output, opts)
+	default:
+		result = Result{Message: fmt.Sprintf("unknown entailment gate mode %q", opts.Mode)}
+	}
+	report.Mode = opts.Mode
+	if report.Warnings == nil {
+		report.Warnings = []GateWarning{}
+	}
+	if result.Details == nil {
+		result.Details = map[string]any{}
+	}
+	result.Details["mode"], result.Details["warnings"] = report.Mode, report.Warnings
+	return report, result
 }
 
 func (policy strictRules) CheckEntailmentGate(output string, options ...EntailmentGateOptions) (EntailmentGateReport, Result) {
@@ -94,6 +176,7 @@ func (policy strictRules) CheckEntailmentGate(output string, options ...Entailme
 	}
 	parseOptions := numberedArgumentOptions{}
 	if len(options) == 1 {
+		parseOptions.Declarations = options[0].Declarations
 		parseOptions.AllowSingleFencedBlock = options[0].AllowSingleFencedBlock
 		parseOptions.AllowBlankLines = options[0].AllowBlankLines
 		policy.notes = options[0].StrictNotes
@@ -110,8 +193,21 @@ func checkEntailmentGate(output string, options numberedArgumentOptions) (Entail
 	return allStrictRules().checkEntailmentGate(output, options)
 }
 
-func (policy strictRules) checkEntailmentGate(output string, options numberedArgumentOptions) (EntailmentGateReport, Result) {
+func (policy strictRules) checkEntailmentGateV478Core(output string, options numberedArgumentOptions) (reportOut EntailmentGateReport, resultOut Result) {
 	argument, parseResult := policy.ParseNumberedArgument(output, options)
+	d, _ := parseResult.Details["declarations"].(*DeclarationReport)
+	defer func() {
+		attachEveryScopeNotes(argument, &reportOut)
+		attachBracketedRestrictorNotes(argument, &reportOut)
+		if reportOut.Passed && resultOut.Details != nil {
+			resultOut.Details["steps"] = reportOut.Steps
+		}
+		reportOut.Declarations = d
+		resultOut = withDeclarations(resultOut, d)
+	}()
+	if len(argument.Steps) > 0 && argument.Steps[0].vocabulary != nil {
+		policy.vocabulary = argument.Steps[0].vocabulary
+	}
 	if !parseResult.Passed {
 		report := EntailmentGateReport{Passed: false}
 		if steps, ok := parseResult.Details["steps"].([]EntailmentGateStepReport); ok {
@@ -123,7 +219,7 @@ func (policy strictRules) checkEntailmentGate(output string, options numberedArg
 	report, result := policy.gateParsedArgument(argument, false)
 	result = cleanNameLetterMessage(&report, result)
 	if result.Passed {
-		return report, result
+		return condApply(argument, ambApplyResult(argument, report, result))
 	}
 	// v31.2: a second reading with each whole-step "Y if X" as "If X, then Y".
 	// It runs only after the argument as written fails, so it never removes a
@@ -131,7 +227,7 @@ func (policy strictRules) checkEntailmentGate(output string, options numberedArg
 	if rewritten, ok := policy.rewritePostposedSteps(argument); ok {
 		if altReport, altResult := policy.gateParsedArgument(rewritten, true); altResult.Passed {
 			altResult = cleanNameLetterMessage(&altReport, altResult)
-			return altReport, altResult
+			return condApply(rewritten, ambApplyResult(argument, altReport, altResult))
 		}
 	}
 	if policy.notes {
@@ -151,7 +247,7 @@ func (policy strictRules) rewritePostposedSteps(argument NumberedArgument) (Numb
 		}
 		steps[i] = step
 	}
-	return NumberedArgument{Steps: steps}, changed
+	return NumberedArgument{Declarations: argument.Declarations, Steps: steps}, changed
 }
 
 func (policy strictRules) gateParsedArgument(argument NumberedArgument, postposed bool) (EntailmentGateReport, Result) {
@@ -207,11 +303,20 @@ func GateNumberedArgument(arg NumberedArgument) EntailmentGateReport {
 }
 
 func (policy strictRules) GateNumberedArgument(arg NumberedArgument) EntailmentGateReport {
+	if len(arg.Steps) > 0 {
+		policy.vocabulary = arg.Steps[0].vocabulary
+	}
 	report := policy.gateNumberedArgument(arg, false)
+	if report.Passed {
+		report, _ = condApply(arg, ambApplyResult(arg, report, Result{Passed: true}))
+	}
 	if policy.notes {
 		attachStrictNotes(arg, &report)
 	}
 	attachRefusals(arg, &report)
+	attachEveryScopeNotes(arg, &report)
+	attachBracketedRestrictorNotes(arg, &report)
+	report.Declarations = arg.Declarations
 	return observeGateReport(report)
 }
 
@@ -262,7 +367,11 @@ func (policy strictRules) gateNumberedArgument(arg NumberedArgument, observe boo
 		}
 		if stepReport.Passed {
 			stepReport.ParaphraseForm = stepReport.Form
+			presentation := EntailmentGateReport{Steps: []EntailmentGateStepReport{stepReport}}
+			populateStepReadings(&presentation, arg, nil)
+			stepReport.Reading = presentation.Steps[0].Reading
 		} else {
+			stepReport.Reading = ""
 			stepReport.Paraphrase, stepReport.ParaphraseForm = "", ""
 		}
 		// Each step records into its own copy (for structured refusals), but a
@@ -380,7 +489,13 @@ func (policy strictRules) gateConclusionStepV26(conclusion NumberedArgumentStep,
 		if old.Passed {
 			return old
 		}
-		return policy.gateCounting(conclusion, steps)
+		counted := policy.gateCounting(conclusion, steps)
+		// A failed counting parse must not hide a precise verb-form refusal
+		// from an otherwise matching universal instantiation.
+		if !counted.Passed && strings.HasPrefix(old.Mismatch, "term.inflection_verbatim:") {
+			return old
+		}
+		return counted
 	}
 	return policy.gateConclusionStepLegacy(conclusion, steps)
 }

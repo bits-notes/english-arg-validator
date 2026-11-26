@@ -88,12 +88,12 @@ func relativeExercises() []nplaceExercise {
 	return out
 }
 func TestCatalogV23Exercises(t *testing.T) {
-	if EntailmentGateCatalogVersion != "v46.5" {
+	if EntailmentGateCatalogVersion != "v48.8" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 	for _, tc := range relativeExercises() {
 		t.Run(tc.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if result.Passed != tc.valid {
 				t.Fatalf("want %v: %+v\n%+v\n%s", tc.valid, result, report, tc.argument)
 			}
@@ -137,7 +137,7 @@ func TestCatalogV23Fitch(t *testing.T) {
 	// scope.clause_start: v44 strict: lowercase constant / letter eigenvariable is not name evidence (B limit).
 	assertStrictRefusal(t, v23FitchEE, "scope.clause_start", "move the operator into each clause")
 	for _, argument := range []string{v23FitchUG} {
-		report, result := CheckEntailmentGate(argument)
+		report, result := checkInferenceGate(argument)
 		if !result.Passed {
 			t.Fatalf("%+v\n%+v", result, report)
 		}
@@ -182,7 +182,7 @@ func TestCatalogV23UnusedCitation(t *testing.T) {
 2. Anthropic funds the FTC.
 3. The FTC is a regulator.
 4. Therefore, the FTC is a regulator that Anthropic funds. [1,2,3]`
-	if _, r := CheckEntailmentGate(argument); r.Passed {
+	if _, r := checkInferenceGate(argument); r.Passed {
 		t.Fatal("unused universal citation accepted")
 	}
 	// This is logically VALID; only the citation discipline rejects it. There
@@ -197,7 +197,7 @@ func TestCatalogV23NestingDiagnostic(t *testing.T) {
 	argument := `1. Pat admires every reader who visits a hero that Sam admires.
 2. Robin is a reader.
 3. Therefore, Pat admires Robin. [1,2]`
-	report, result := CheckEntailmentGate(argument)
+	report, result := checkInferenceGate(argument)
 	if result.Passed || len(report.Steps) != 1 || report.Steps[0].NearestForm != "relative clause inference" {
 		t.Fatalf("%+v", report)
 	}
@@ -230,7 +230,7 @@ func TestCatalogV23FitchInvalid(t *testing.T) {
 			rcBind("some", foAnd(foAtom("hero", "$x"), foAtom("admires", "s", "$x")), foAtom("active", "$x")), rcBind("some", foAtom("reader", "$x"), foAtom("visits", "$x", "p"))},
 	}
 	for _, tc := range cases {
-		if _, r := CheckEntailmentGate(tc.argument); r.Passed {
+		if _, r := checkInferenceGate(tc.argument); r.Passed {
 			t.Fatal("invalid witness accepted")
 		}
 		if !finiteCountermodel([]*finiteFormula{tc.p}, tc.c, 3) {

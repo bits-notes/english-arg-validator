@@ -271,6 +271,9 @@ func (policy strictRules) matchRelativeClauses(p []NumberedArgumentStep, c Numbe
 		}
 		if q, ok := relativeQuant(c.Statement); ok && q.kind == "some" {
 			for _, name := range relativeNames(facts) {
+				if !policy.admissibleInstanceTerm(name) {
+					continue
+				}
 				wants := []string{}
 				for _, g := range q.guards {
 					wants = append(wants, relativeFill(g, name))
@@ -293,6 +296,9 @@ func (policy strictRules) matchRelativeClauses(p []NumberedArgumentStep, c Numbe
 			continue
 		}
 		for _, name := range relativeNames(facts) {
+			if !policy.admissibleInstanceTerm(name) {
+				continue
+			}
 			wants := []string{}
 			for _, g := range q.guards {
 				wants = append(wants, relativeFill(g, name))
@@ -347,6 +353,9 @@ func (policy strictRules) relativeEEName(first, existential NumberedArgumentStep
 		return ""
 	}
 	for _, name := range relativeNames(facts) {
+		if !policy.admissibleInstanceTerm(name) {
+			continue
+		}
 		wants := []string{}
 		for _, g := range q.guards {
 			wants = append(wants, relativeFill(g, name))

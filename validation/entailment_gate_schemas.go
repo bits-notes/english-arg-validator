@@ -76,7 +76,7 @@ var strictCatalogs sync.Map // map[strictRules][]entailmentSchema
 func (policy strictRules) schemas() []entailmentSchema {
 	// A recording pass binds its own recorder, and argument-specific case
 	// evidence must never enter the global cache.
-	if policy.fired != nil || policy.slotNames != nil {
+	if policy.fired != nil || policy.slotNames != nil || policy.vocabulary != nil || policy.memo != nil {
 		return policy.buildSchemas()
 	}
 	if cached, ok := strictCatalogs.Load(policy); ok {
@@ -178,6 +178,7 @@ func (policy strictRules) buildSchemas() []entailmentSchema {
 	schemas = append(schemas,
 		entailmentSchema{name: "unless elimination", arity: 2, match: policy.matchUnlessElimination},
 		entailmentSchema{name: "unless conversion", arity: 1, match: policy.matchUnlessConversion},
+		entailmentSchema{name: "schematic instantiation of a premise", arity: 1, match: policy.matchSchematicPremiseInstantiation},
 	)
 	return schemas
 }
@@ -192,21 +193,30 @@ func normalizeClause(value string) string {
 		return cached.(string)
 	}
 	normalized := normalizeClauseUncached(value)
-	if normalizedClauseCount.Load() < normalizedClauseCacheLimit {
-		if _, loaded := normalizedClauseCache.LoadOrStore(value, normalized); !loaded {
-			normalizedClauseCount.Add(1)
+	// Serialize admission and rollover, but keep cache hits lock-free. A full
+	// cache must admit later workloads rather than permanently recomputing them.
+	normalizedClauseAdmission.Lock()
+	if _, loaded := normalizedClauseCache.Load(value); !loaded {
+		if normalizedClauseCount.Load() >= normalizedClauseCacheLimit {
+			normalizedClauseCache.Clear()
+			normalizedClauseCount.Store(0)
 		}
+		normalizedClauseCache.Store(value, normalized)
+		normalizedClauseCount.Add(1)
 	}
+	normalizedClauseAdmission.Unlock()
 	return normalized
 }
 
 // normalizeClause depends only on its input, and the schema search asks for the
 // same clauses many times (every permutation, reading and binding), so results
-// are cached. The limit bounds the cache in long-running servers; past it,
-// clauses are normalized without caching.
+// are cached. On saturation, discard the old generation so long-running
+// servers can cache later workloads too. Eviction only repeats the same pure
+// computation; it never changes a normalized value.
 var (
-	normalizedClauseCache sync.Map
-	normalizedClauseCount atomic.Int64
+	normalizedClauseCache     sync.Map
+	normalizedClauseCount     atomic.Int64
+	normalizedClauseAdmission sync.Mutex
 )
 
 const normalizedClauseCacheLimit = 50000
@@ -304,6 +314,10 @@ func biconditionalCandidates(statement string) []clausePair {
 }
 
 func normalizeClausePreservingCase(value string) string {
+	return preservingCaseMemo.get(value, normalizeClausePreservingCaseUncached)
+}
+
+func normalizeClausePreservingCaseUncached(value string) string {
 	value = expandGateContractions(value)
 	value = strings.Join(strings.Fields(value), " ")
 	value = strings.TrimSpace(value)
@@ -501,6 +515,22 @@ func disjunctionCandidates(statement string) []clausePair {
 }
 
 func universalCandidates(statement string) []clausePair {
+	if strings.HasPrefix(normalizeClause(statement), "each ") || strings.HasPrefix(normalizeClause(statement), "all ") {
+		policy := allStrictRules()
+		policy.slotNames = schematicNameEvidence(map[int]NumberedArgumentStep{1: {Number: 1, Statement: statement}})
+		if boundary := policy.v4794NarrowRestrictorEnd(statement); boundary > 0 {
+			// Only this ruled shape gains each/every and plural-head spelling
+			// normalization. The PP object and predicate remain verbatim.
+			words, end, _ := policy.v477Subject(statement)
+			s := normalizeClause(statement)
+			if words[0] == "each" {
+				statement = "every" + s[len("each"):]
+			} else if words[boundary] == "are" {
+				loc := v477Words.FindAllStringIndex(s, -1)
+				statement = "every" + s[loc[0][1]:loc[end-1][0]] + round2Singular(words[end-1]) + s[loc[end-1][1]:loc[boundary][0]] + "is" + s[loc[boundary][1]:]
+			}
+		}
+	}
 	statement = normalizeClause(statement)
 	result := make([]clausePair, 0)
 	if strings.HasPrefix(statement, "every ") {
@@ -613,6 +643,11 @@ func (policy strictRules) termCandidates(value string) []string {
 	value = strings.Join(strings.Fields(value), " ")
 	for _, copula := range []string{"is ", "am ", "are "} {
 		if strings.HasPrefix(value, copula) {
+			// A predicate fragment has no subject whose number could justify
+			// changing are to is. Subject-aware schemas own any conversion.
+			if copula == "are " && policy.term_verb_number && policy.hit("term.verb_number") {
+				break
+			}
 			value = strings.TrimPrefix(value, copula)
 			break
 		}
@@ -1553,6 +1588,9 @@ func (policy strictRules) matchIdentityTransitivity(premises []NumberedArgumentS
 // coordinated/conditional predicates. Predicate agreement is exact: no verb
 // inflection or termCandidates tolerance is applied to the verb phrase.
 func (policy strictRules) matchNonCopularUniversalInstantiation(premises []NumberedArgumentStep, conclusion NumberedArgumentStep) schemaMatchOutcome {
+	if out, refused := policy.universalAgreementRefusal(premises[0].Statement); refused {
+		return out
+	}
 	if outcome := policy.matchRelationalUniversalInstantiation(premises, conclusion); outcome.matched {
 		return outcome
 	}
@@ -1586,6 +1624,9 @@ func (policy strictRules) matchNonCopularUniversalInstantiation(premises []Numbe
 	}
 	best := schemaMatchOutcome{}
 	for _, instance := range policy.groundInstanceCandidates(premises[1].Statement) {
+		if !policy.admissibleInstanceTerm(instance.left) {
+			continue
+		}
 		// A complex subject could hide an attitude report ("Ada believes whales
 		// are mammals"); substituting inside it would not be instantiation.
 		if len(strings.Fields(instance.left)) != 1 {
@@ -1599,16 +1640,20 @@ func (policy strictRules) matchNonCopularUniversalInstantiation(premises []Numbe
 		candidate := policy.evaluateTermIdentities(clauseIdentity{"universal class", class, "membership class", instance.right})
 		appendOutcome(&candidate, policy.evaluateIdentities(clauseIdentity{"instantiated predicate", instance.left + " " + predicate, "conclusion", conclusion.Statement}))
 		candidate.matched = candidate.score == 2
-		// v29.1: a singular instance ("Rex is a square") may take the
-		// third-person-singular verb ("Rex has four sides"); the verbatim plural
-		// form stays accepted so no earlier certificate changes.
-		if !candidate.matched && strings.HasPrefix(membership, instance.left+" is ") {
+		// Retain the old agreement fallback only for diagnostic replay. Even
+		// singular every-N subjects must preserve the verb: cut -> cuts can
+		// change past tense to present, not merely grammatical number.
+		if !candidate.matched && strings.HasPrefix(membership, instance.left+" is ") && (!policy.term_verb_number || (policy.unambiguousNumberHead(class) && policy.unambiguousNumberHead(instance.left))) {
 			if singular, ok := thirdPersonSingularPredicate(predicate); ok {
 				agreed := policy.evaluateTermIdentities(clauseIdentity{"universal class", class, "membership class", instance.right})
 				appendOutcome(&agreed, policy.evaluateIdentities(clauseIdentity{"instantiated predicate", instance.left + " " + singular, "conclusion", conclusion.Statement}))
 				agreed.matched = agreed.score == 2
 				if agreed.matched {
 					candidate = agreed
+					if policy.term_inflection_verbatim && policy.hit("term.inflection_verbatim") {
+						candidate.matched = false
+						candidate.mismatch = "term.inflection_verbatim: keep the verb exactly as in the premise (Alice cut the paper)"
+					}
 				}
 			}
 		}
@@ -1624,7 +1669,7 @@ func (policy strictRules) matchUniversalInstantiation(premises []NumberedArgumen
 	best := schemaMatchOutcome{}
 	for _, universal := range universalCandidates(premises[0].Statement) {
 		for _, instance := range policy.uiInstanceCandidates(premises[1].Statement) {
-			if quantifiedInstanceSubject(instance.left) || !policy.schematicBindingAllowed(instance.left) {
+			if quantifiedInstanceSubject(instance.left) || !policy.schematicBindingAllowed(instance.left) || !policy.admissibleInstanceTerm(instance.left) {
 				continue
 			}
 			for _, result := range policy.uiInstanceCandidates(conclusion.Statement) {
@@ -1724,6 +1769,9 @@ func (policy strictRules) matchUniversalNegativeInstantiation(premises []Numbere
 	best := schemaMatchOutcome{}
 	for _, negated := range negationCandidates(conclusion.Statement) {
 		for _, instance := range policy.groundInstanceCandidates(premises[0].Statement) {
+			if !policy.admissibleInstanceTerm(instance.left) {
+				continue
+			}
 			for _, result := range policy.groundInstanceCandidates(negated) {
 				for _, negative := range policy.universalNegativeCandidates(premises[1].Statement) {
 					for _, direction := range []clausePair{negative, {left: negative.right, right: negative.left}} {
@@ -1738,7 +1786,7 @@ func (policy strictRules) matchUniversalNegativeInstantiation(premises []Numbere
 		}
 	}
 	for _, instance := range instanceCandidates(premises[0].Statement) {
-		if quantifiedInstanceSubject(instance.left) || !policy.schematicBindingAllowed(instance.left) {
+		if quantifiedInstanceSubject(instance.left) || !policy.schematicBindingAllowed(instance.left) || !policy.admissibleInstanceTerm(instance.left) {
 			continue
 		}
 		for _, negative := range policy.universalNegativeCandidates(premises[1].Statement) {
@@ -1870,6 +1918,9 @@ func (policy strictRules) matchSchematicInstantiationAlphabet(premises []Numbere
 func (policy strictRules) matchExistentialGeneralization(premises []NumberedArgumentStep, conclusion NumberedArgumentStep) schemaMatchOutcome {
 	best := schemaMatchOutcome{}
 	for _, instance := range policy.groundInstanceCandidates(premises[0].Statement) {
+		if !policy.admissibleInstanceTerm(instance.left) {
+			continue
+		}
 		if !policy.egWitnessSafe(premises[0].Statement, instance.left) {
 			continue
 		}
@@ -1892,6 +1943,9 @@ func (policy strictRules) matchExistentialIntroduction(premises []NumberedArgume
 	for _, existential := range existentialIntroductionConclusionCandidates(conclusion.Statement) {
 		for witnessIndex, witnessPremise := range premises {
 			for _, witness := range policy.groundInstanceCandidates(witnessPremise.Statement) {
+				if !policy.admissibleInstanceTerm(witness.left) {
+					continue
+				}
 				if !policy.egWitnessSafe(witnessPremise.Statement, witness.left) {
 					continue
 				}
@@ -2184,6 +2238,20 @@ func (policy strictRules) matchNaryConjunctionIntroduction(premises []NumberedAr
 		oxford := strings.Join(order[:last], ", ") + ", and " + order[last]
 		chained := strings.Join(order, " and ")
 		matched = target == policy.comparisonClause(listed) || target == policy.comparisonClause(oxford) || target == policy.comparisonClause(chained)
+		// Parentheses group whole cited clauses; they do not license a new
+		// quantifier grammar. Keep most/exactly outside this extension.
+		grouped := make([]string, len(order))
+		safe := true
+		for i, clause := range order {
+			first := strings.Fields(strings.ToLower(stripGroupedClause(clause)))
+			if len(first) > 0 && (first[0] == "most" || first[0] == "exactly") {
+				safe = false
+			}
+			grouped[i] = "(" + clause + ")"
+		}
+		if safe && target == policy.comparisonClause("both "+strings.Join(grouped, " and ")) {
+			matched = true
+		}
 		return matched
 	})
 	if matched {
@@ -2213,7 +2281,7 @@ func permuteClauses(parts []string, from int, visit func([]string) bool) bool {
 func EntailmentGateForms() []string {
 	names := make([]string, 0, len(entailmentSchemas))
 	for _, schema := range entailmentSchemas {
-		if !v20PropertyForm(schema.name) && !v21PropertyForm(schema.name) && schema.name != "relative clause inference" && !v29UnlessForm(schema.name) {
+		if !v20PropertyForm(schema.name) && !v21PropertyForm(schema.name) && schema.name != "relative clause inference" && !v29UnlessForm(schema.name) && schema.name != "schematic instantiation of a premise" {
 			names = append(names, schema.name)
 		}
 	}
@@ -2237,6 +2305,7 @@ func EntailmentGateForms() []string {
 	names = append(names, "counting definition", "counting introduction", "counting elimination", "counting contradiction", "counting uniqueness", "counting subset")
 	names = append(names, "description definition", "description substitution", "description introduction", "description elimination", "description uniqueness", "description negation")
 	names = append(names, v29UnlessForms...)
+	names = append(names, "schematic instantiation of a premise")
 	return names
 }
 

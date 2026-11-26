@@ -18,7 +18,7 @@ func v26Argument(ps []string, c string) string {
 func v26Check(t *testing.T, ps []string, c string, valid bool, domain int) {
 	t.Helper()
 	arg := v26Argument(ps, c)
-	_, r := CheckEntailmentGate(arg)
+	_, r := checkInferenceGate(arg)
 	if r.Passed != valid {
 		t.Fatalf("%s\n%s", arg, r.Message)
 	}
@@ -232,12 +232,12 @@ func TestCatalogV26Fitch(t *testing.T) {
 }
 func TestCatalogV26Bound(t *testing.T) {
 	for _, n := range []string{"6", "six", "10", "zero", "0"} {
-		_, r := CheckEntailmentGate(v26Argument([]string{"Exactly " + n + " labs are red"}, "At least "+n+" labs are red"))
+		_, r := checkInferenceGate(v26Argument([]string{"Exactly " + n + " labs are red"}, "At least "+n+" labs are red"))
 		if r.Passed || !strings.Contains(r.Message, "bound is 5") {
 			t.Fatal(r.Message)
 		}
 	}
-	if EntailmentGateCatalogVersion != "v46.5" {
+	if EntailmentGateCatalogVersion != "v48.8" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 }

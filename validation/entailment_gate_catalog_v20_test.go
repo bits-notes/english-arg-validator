@@ -9,7 +9,8 @@ import (
 
 type v20GateCase struct{ name, argument, wantForm string }
 
-const v20Descartes = `1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.
+const v20Descartes = `Adjectives: doubtable
+1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.
 2. The body of Descartes has the property of being doubtable by Descartes.
 3. It is not the case that Descartes has the property of being doubtable by Descartes.
 | 4. Suppose Descartes has every property that the body of Descartes has.
@@ -68,7 +69,7 @@ func checkV20Case(t *testing.T, tc v20GateCase) {
 	if _, parsed := ParseNumberedArgument(tc.argument, numberedArgumentOptions{}); !parsed.Passed {
 		t.Fatalf("bad fixture: %s", parsed.Message)
 	}
-	report, result := CheckEntailmentGate(tc.argument)
+	report, result := checkInferenceGate(tc.argument)
 	if len(report.Steps) == 0 {
 		t.Fatalf("no gated steps: %s", result.Message)
 	}
@@ -85,6 +86,13 @@ func checkV20Case(t *testing.T, tc v20GateCase) {
 func TestCatalogV20(t *testing.T) {
 	// v46.0: evidenced names reach the closed extensional predicate guard.
 	refused := map[string]strictRefusal{
+		// v47.9.6: false is outside the shared identity predicate grammar.
+		"TestCatalogV20/embedded_copula_subject":          {"identity.extensional_context", "state the substituted claim as a premise"},
+		"TestCatalogV20/embedded_copula_concretion":       {"identity.extensional_context", "state the substituted claim as a premise"},
+		"TestCatalogV20/Descartes":                        {"term.opaque_property", "Drop the property step"},
+		"TestCatalogV20/opaque_predicate_named_whole":     {"term.opaque_property", "Drop the property step"},
+		"TestCatalogV20/opaque_predicate_concreted_whole": {"term.opaque_property", "Drop the property step"},
+		"TestCatalogV20/opaque_property_instantiation":    {"term.opaque_property", "Drop the property step"},
 		// v46.2: possessive pronouns cannot be matched across statements.
 		"TestCatalogV20/possessive_bearer": {"term.possessive_cross_statement", "replace"},
 		// v46.2: reflexive pronouns cannot be matched across statements.
@@ -94,7 +102,7 @@ func TestCatalogV20(t *testing.T) {
 		"TestCatalogV20/nested_UG":   {"identity.extensional_context", "state the substituted claim as a premise"},
 	}
 
-	if EntailmentGateCatalogVersion != "v46.5" {
+	if EntailmentGateCatalogVersion != "v48.8" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 	for _, tc := range append(append([]v20GateCase{}, v20AcceptedCases...), v20KeptGaps...) {
@@ -207,7 +215,7 @@ func TestCatalogV20ScopeFailures(t *testing.T) {
 		strings.Replace(v20UG, "[2-3]", "[3-3]", 1),
 		"| 1. Let P be an arbitrary property that Plato has.\n| 2. Therefore, Plato has P. [1]\n| 3. Let Q be an arbitrary property that Socrates has.\n| 4. Therefore, Plato has P. [2]\n5. Therefore, Socrates has every property that Plato has. [3-4]",
 	} {
-		if report, _ := CheckEntailmentGate(argument); report.Passed {
+		if report, _ := checkInferenceGate(argument); report.Passed {
 			t.Fatalf("scope escape: %s", argument)
 		}
 	}
@@ -218,10 +226,9 @@ func TestCatalogV20WorkedProofSteps(t *testing.T) {
 		argument string
 		forms    []string
 	}{
-		{v20Descartes, []string{"property instantiation", "contradiction introduction", "reductio", "modus tollens"}},
 		{v20IdentityOfIndiscernibles, []string{"identity reflexivity", "property abstraction", "property instantiation", "property concretion"}},
 	} {
-		report, result := CheckEntailmentGate(tc.argument)
+		report, result := checkInferenceGate(tc.argument)
 		if !report.Passed || len(report.Steps) != len(tc.forms) {
 			t.Fatal(result.Message)
 		}

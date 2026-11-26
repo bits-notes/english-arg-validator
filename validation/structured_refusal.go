@@ -13,10 +13,12 @@ type RefusalSpan struct {
 	End   int    `json:"end"`
 }
 type StepRefusal struct {
-	Span       RefusalSpan `json:"span"`
-	Rule       string      `json:"rule"`
-	Hint       string      `json:"hint"`
-	RuleSource string      `json:"rule_source"`
+	Why         string      `json:"why,omitempty"`
+	AlsoRefuses []string    `json:"also_refuses,omitempty"`
+	Span        RefusalSpan `json:"span"`
+	Rule        string      `json:"rule"`
+	Hint        string      `json:"hint"`
+	RuleSource  string      `json:"rule_source"`
 }
 
 func wholeRefusalSpan(step NumberedArgumentStep) RefusalSpan {
@@ -133,6 +135,15 @@ func refusalFor(failed EntailmentGateStepReport, steps map[int]NumberedArgumentS
 			break
 		}
 	}
+	if r.Rule == "slot.value_singular" && allStrictRules().coordinatedAdjectives(r.Span.Text) {
+		r.Hint = coordinatedAdjectiveHint
+	}
+	if r.Rule == "scope.clause_start" && strings.Contains(failed.Mismatch, `starts with token "how"`) {
+		r.Hint += " " + howClauseHint
+	}
+	if failed.NearestForm == "hypothetical syllogism" && strings.Contains(failed.Mismatch, "counterfactual") {
+		r.Hint = wouldChainHint
+	}
 	return r
 }
 
@@ -156,6 +167,8 @@ func attachRefusals(argument NumberedArgument, report *EntailmentGateReport) {
 			continue
 		}
 		failed.Paraphrase, failed.ParaphraseForm = "", ""
-		failed.Refusal = refusalFor(*failed, steps)
+		if failed.Refusal == nil {
+			failed.Refusal = refusalFor(*failed, steps)
+		}
 	}
 }

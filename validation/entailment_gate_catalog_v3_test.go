@@ -3,6 +3,9 @@ package validation
 import "testing"
 
 func TestUniversalNegativeInstantiation(t *testing.T) {
+	t.Run("plural instance and bare generic E form", func(t *testing.T) {
+		assertStrictRefusal(t, "1. These minds are aware of something.\n2. Physical things are not aware of something.\n3. Therefore, these minds are not physical things. [1,2]", "slot.value_singular", "Name the thing")
+	})
 	positives := []struct {
 		name     string
 		argument string
@@ -20,15 +23,15 @@ func TestUniversalNegativeInstantiation(t *testing.T) {
 3. Therefore, I am not physical thing. [1,2]`,
 		},
 		{
-			name: "plural instance and bare generic E form",
-			argument: `1. These minds are aware of something.
+			name: "singular instance and bare generic E form",
+			argument: `1. This mind is aware of something.
 2. Physical things are not aware of something.
-3. Therefore, these minds are not physical things. [1,2]`,
+3. Therefore, this mind is not physical things. [1,2]`,
 		},
 	}
 	for _, test := range positives {
 		t.Run(test.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if !result.Passed || !report.Passed {
 				t.Fatalf("gate failed: result=%#v report=%#v", result, report)
 			}
@@ -63,7 +66,7 @@ func TestUniversalNegativeInstantiation(t *testing.T) {
 	}
 	for _, test := range negatives {
 		t.Run(test.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if result.Passed || report.Passed {
 				t.Fatalf("invalid form unexpectedly passed: result=%#v report=%#v", result, report)
 			}
@@ -108,7 +111,7 @@ func TestSchematicInstantiation(t *testing.T) {
 			if listedStrictRefusal(t, test.argument, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if !result.Passed || !report.Passed {
 				t.Fatalf("gate failed: result=%#v report=%#v", result, report)
 			}
@@ -149,7 +152,7 @@ func TestSchematicInstantiation(t *testing.T) {
 	}
 	for _, test := range negatives {
 		t.Run(test.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(test.argument)
+			report, result := checkInferenceGate(test.argument)
 			if result.Passed || report.Passed {
 				t.Fatalf("invalid form unexpectedly passed: result=%#v report=%#v", result, report)
 			}

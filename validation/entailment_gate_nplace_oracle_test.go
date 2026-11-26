@@ -378,19 +378,22 @@ func TestCatalogV22FiniteOracle(t *testing.T) {
 	start := time.Now()
 	valid, invalid := 0, 0
 	for _, tc := range nplaceExercises() {
+		if tc.valid {
+			valid++
+		} else {
+			invalid++
+		}
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			bad := nOracleInvalid(tc.p, tc.c)
 			if bad == tc.valid {
 				t.Fatalf("countermodel=%v, expected valid=%v", bad, tc.valid)
 			}
-			if tc.valid {
-				valid++
-			} else {
-				invalid++
-			}
 		})
 	}
-	t.Logf("domains 1–3, %d valid and %d invalid exercises, exhaustive finite grounding and binary model search; elapsed %s", valid, invalid, time.Since(start))
+	t.Cleanup(func() {
+		t.Logf("domains 1–3, %d valid and %d invalid exercises, exhaustive finite grounding and binary model search; elapsed %s", valid, invalid, time.Since(start))
+	})
 }
 func TestFiniteOracleSanity(t *testing.T) {
 	p := foAtom("R", "a", "b", "c", "d")

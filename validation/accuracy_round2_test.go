@@ -49,10 +49,10 @@ func TestAccuracyRound2Cases(t *testing.T) {
 3. Therefore, just one senator is mortal. [1,2]`, "quantifier phrase"},
 		{"c7_14", `1. All princes are male.
 2. Diana is a princess.
-3. Therefore, Diana is male. [1,2]`, "does not match"},
+3. Therefore, Diana is male. [1,2]`, "term.inflection_verbatim"},
 		{"c7_15", `1. All corpses are dead.
 2. The Marine Corps is a corps.
-3. Therefore, the Marine Corps is dead. [1,2]`, "does not match"},
+3. Therefore, the Marine Corps is dead. [1,2]`, "term.inflection_verbatim"},
 		{"r02_almostno", `1. Almost no philosopher is wise.
 2. If X is wise, then X is happy.
 3. Therefore, almost no philosopher is happy. [1,2]`, "quantifier phrase"},
@@ -87,10 +87,13 @@ func TestAccuracyRound2Cases(t *testing.T) {
 }
 
 func TestAccuracyRound2ValidControls(t *testing.T) {
+	if _, r := CheckEntailmentGate("1. Red things are not blue things.\n2. The balls are red things.\n3. Therefore, it is not the case that the balls are blue things. [1,2]"); r.Passed {
+		t.Fatal("v47 collective plural guard accepted modified bare generic")
+	}
+
 	cases := map[string]string{
 		// v46.0: Socrates is now evidenced (names allowlist); valid.
-		"schema":                "1. If X is a man, then X is mortal.\n2. Socrates is a man.\n3. Therefore, Socrates is mortal. [1,2]",
-		"modified bare generic": "1. Red things are not blue things.\n2. The balls are red things.\n3. Therefore, it is not the case that the balls are blue things. [1,2]",
+		"schema": "1. If X is a man, then X is mortal.\n2. Socrates is a man.\n3. Therefore, Socrates is mortal. [1,2]",
 
 		"named UI":    "1. Every poet is mortal.\n2. Sam is a poet.\n3. Therefore, Sam is mortal. [1,2]",
 		"definite UI": "1. Every poet is mortal.\n2. The senator is a poet.\n3. Therefore, the senator is mortal. [1,2]",

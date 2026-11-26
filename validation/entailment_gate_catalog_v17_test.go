@@ -76,7 +76,7 @@ func TestEntailmentGateCatalogV17(t *testing.T) {
 			if listedStrictRefusal(t, arg, refused) {
 				return
 			}
-			report, result := CheckEntailmentGate(arg)
+			report, result := checkInferenceGate(arg)
 			if !result.Passed {
 				t.Fatalf("%s\n%s\n%+v", arg, result.Message, report)
 			}
@@ -85,7 +85,7 @@ func TestEntailmentGateCatalogV17(t *testing.T) {
 	// scope.clause_start: v44 strict: lowercase constant / letter eigenvariable is not name evidence (B limit).
 	assertStrictRefusal(t, relationFitchEE, "scope.clause_start", "move the operator into each clause")
 	for _, arg := range []string{relationFitchUG} {
-		if _, r := CheckEntailmentGate(arg); !r.Passed {
+		if _, r := checkInferenceGate(arg); !r.Passed {
 			t.Fatalf("%s\n%s", arg, r.Message)
 		}
 	}
@@ -125,7 +125,7 @@ func TestEntailmentGateV17NearMisses(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			arg := relationArgument(tc.p, tc.c)
-			if _, r := CheckEntailmentGate(arg); r.Passed {
+			if _, r := checkInferenceGate(arg); r.Passed {
 				t.Fatalf("accepted %s", arg)
 			}
 		})
@@ -138,25 +138,25 @@ func TestEntailmentGateV17NearMisses(t *testing.T) {
 		strings.Replace(relationFitchEE, "6. Therefore, Some student greets Bob.", "6. Therefore, c greets Bob.", 1),
 		strings.ReplaceAll(relationFitchEE, "c ", "Bob "),
 	} {
-		if _, r := CheckEntailmentGate(arg); r.Passed {
+		if _, r := checkInferenceGate(arg); r.Passed {
 			t.Fatalf("accepted %s", arg)
 		}
 	}
 }
 func TestEntailmentGateV17AmbiguityNote(t *testing.T) {
-	report, r := CheckEntailmentGate("1. Every student admires some teacher.\n2. Therefore, Some teacher is such that every student admires that teacher. [1]")
+	report, r := checkInferenceGate("1. Every student admires some teacher.\n2. Therefore, Some teacher is such that every student admires that teacher. [1]")
 	want := `step 2: "every student admires some teacher" has two scope readings; this step follows only if some teacher is admired by every student. To mean that, write "Some teacher is such that every student admires that teacher."`
 	if r.Passed || len(report.Steps) != 1 || report.Steps[0].AmbiguityNote != want || !strings.Contains(r.Message, want) {
 		t.Fatalf("%+v %s", report, r.Message)
 	}
-	_, r = CheckEntailmentGate(relationArgument([]string{"Every student of some school admires Bob", "Alice is a student of some school"}, "Alice admires Bob"))
+	_, r = checkInferenceGate(relationArgument([]string{"Every student of some school admires Bob", "Alice is a student of some school"}, "Alice admires Bob"))
 	if !strings.Contains(r.Message, "noun phrases containing nested quantifiers") {
 		t.Fatal(r.Message)
 	}
 }
 
 func TestEntailmentGateV17ConsistentScopeOccurrences(t *testing.T) {
-	report, r := CheckEntailmentGate(relationArgument([]string{"Every student admires some teacher"}, "Every student admires some teacher"))
+	report, r := checkInferenceGate(relationArgument([]string{"Every student admires some teacher"}, "Every student admires some teacher"))
 	if !r.Passed || len(report.Steps) != 1 || report.Steps[0].Form != "self-entailment" || report.Steps[0].AmbiguityNote != "" {
 		t.Fatalf("%+v %s", report, r.Message)
 	}
@@ -201,7 +201,7 @@ func TestEntailmentGateV17OpaqueClauseCertificates(t *testing.T) {
 	} {
 		t.Run(tc.form+"/"+tc.c, func(t *testing.T) {
 			argument := relationArgument(tc.p, tc.c)
-			report, result := CheckEntailmentGate(argument)
+			report, result := checkInferenceGate(argument)
 			if !result.Passed || report.Steps[len(report.Steps)-1].Form != tc.form {
 				t.Fatalf("%s\n%+v %s", argument, report, result.Message)
 			}
@@ -213,7 +213,7 @@ func TestEntailmentGateV17OpaqueClauseCertificates(t *testing.T) {
 		{"1. Either every student admires some teacher or the bell rings.\n2. If every student admires some teacher, then the school thrives.\n3. If the bell rings, then the school thrives.\n| 4. Suppose every student admires some teacher.\n| 5. Therefore, the school thrives. [2,4]\n| 6. Suppose the bell rings.\n| 7. Therefore, the school thrives. [3,6]\n8. Therefore, the school thrives. [1,4-5,6-7]", "proof by cases"},
 	} {
 		t.Run(tc.form, func(t *testing.T) {
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			if !result.Passed || report.Steps[len(report.Steps)-1].Form != tc.form {
 				t.Fatalf("%s\n%+v %s", tc.argument, report, result.Message)
 			}
@@ -226,7 +226,7 @@ func TestEntailmentGateV17DistinctClausesStayDistinct(t *testing.T) {
 		"If every student greets some teacher, then the school thrives",
 		"Every student greets some teacher of mathematics",
 	}, "The school thrives")
-	if _, result := CheckEntailmentGate(argument); result.Passed {
+	if _, result := checkInferenceGate(argument); result.Passed {
 		t.Fatal("a longer distinct clause must not be replaced as an occurrence of its prefix")
 	}
 }
@@ -236,13 +236,13 @@ func TestEntailmentGateV17UGScopeWeakening(t *testing.T) {
 | 2. Let b be an arbitrary student.
 | 3. Therefore, b greets no student. [1,2]
 4. Therefore, Every student greets no student. [2-3]`
-	if report, result := CheckEntailmentGate(argument); !result.Passed || report.Steps[len(report.Steps)-1].Form != "relational universal generalization" {
+	if report, result := checkInferenceGate(argument); !result.Passed || report.Steps[len(report.Steps)-1].Form != "relational universal generalization" {
 		t.Fatalf("%+v %s", report, result.Message)
 	}
 	// With a different inner class, an empty student class blocks the
 	// existential weakening in the object-wide reading of the conclusion.
 	wrongClass := strings.ReplaceAll(argument, "no student", "no teacher")
-	if _, result := CheckEntailmentGate(wrongClass); result.Passed {
+	if _, result := checkInferenceGate(wrongClass); result.Passed {
 		t.Fatal("universal classes must not import existence")
 	}
 }

@@ -20,7 +20,7 @@ type BridgeExpansion struct {
 // ExpandNumberedArgumentBridges replaces bracket-bridge statements with
 // canonical text assembled verbatim from the referenced earlier steps.
 func ExpandNumberedArgumentBridges(arg NumberedArgument) (NumberedArgument, []BridgeExpansion, error) {
-	expanded := NumberedArgument{Steps: append([]NumberedArgumentStep(nil), arg.Steps...)}
+	expanded := NumberedArgument{Declarations: arg.Declarations, Steps: append([]NumberedArgumentStep(nil), arg.Steps...)}
 	order := make([]int, len(expanded.Steps))
 	for index := range expanded.Steps {
 		order[index] = index

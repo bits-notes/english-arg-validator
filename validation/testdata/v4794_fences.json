@@ -1,0 +1,87 @@
+[
+  {
+    "Number": 1,
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 2,
+    "Text": "Names: EWL1\n1. Every principle is defensible.\n2. EWL1 is a principle.\n3. Therefore, EWL1 is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 3,
+    "Text": "1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 4,
+    "Text": "Names: C\n1. Every principle is defensible.\n2. C is a principle.\n3. Therefore, C is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 5,
+    "Text": "Names: 3\n1. Every principle is defensible.\n2. 3 is a principle.\n3. Therefore, 3 is defensible. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 6,
+    "Text": "Names: Local Expectations\n1. Every principle is defensible.\n2. Local Expectations is a principle.\n3. Therefore, Local Expectations is defensible. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 7,
+    "Text": "Names: Equal-and-Risky\n1. Every policy is risky.\n2. Equal-and-Risky is a policy.\n3. Therefore, Equal-and-Risky is risky. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 8,
+    "Text": "Names: Action B\n1. Every action is good.\n2. Action B is an action.\n3. Therefore, Action B is good. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 9,
+    "Text": "1. Every policy is risky.\n2. Alice and Bob is a policy.\n3. Therefore, Alice and Bob is risky. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 10,
+    "Text": "1. Every sequence is finite.\n2. The sequence of the devil's deals is a sequence.\n3. Therefore, the sequence of the devil's deals is finite. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 11,
+    "Text": "1. If HR recommends the City adopt X and X is identical to Y, then HR recommends the City adopt Y.\n2. HR recommends the City adopt the pilot.\n3. The pilot is identical to the six-month pilot of the four-day work week.\n4. Therefore, HR recommends the City adopt the six-month pilot of the four-day work week. [1,2,3]",
+    "Valid": true
+  },
+  {
+    "Number": 12,
+    "Text": "1. Every sequence is finite.\n2. A sequence of deals is a sequence.\n3. Therefore, a sequence of deals is finite. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 13,
+    "Text": "1. Every sequence is finite.\n2. The sequences of the deals are a sequence.\n3. Therefore, the sequences of the deals are finite. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 14,
+    "Text": "1. If the probability is non-zero, then Alice wins.\n2. The probability is non-zero.\n3. Therefore, Alice wins. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 15,
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Valid": true
+  },
+  {
+    "Number": 16,
+    "Text": "1. Every interval of time is not bounded.\n2. The day is an interval of time.\n3. Therefore, the day is not bounded. [1,2]",
+    "Valid": false
+  },
+  {
+    "Number": 17,
+    "Text": "1. If X is a pilot, then X is trained.\n2. The pilot with the badge is a pilot.\n3. Therefore, the pilot with the badge is trained. [1,2]",
+    "Valid": false
+  }
+]

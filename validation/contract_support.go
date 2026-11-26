@@ -15,7 +15,26 @@ func CheckConclusionStep(step NumberedArgumentStep, steps map[int]NumberedArgume
 }
 
 func (policy strictRules) CheckConclusionStep(step NumberedArgumentStep, steps map[int]NumberedArgumentStep) EntailmentGateStepReport {
-	return policy.gateConclusionStep(step, steps)
+	report := policy.gateConclusionStep(step, steps)
+	if !report.Passed {
+		return report
+	}
+	certificates := map[int]EntailmentGateStepReport{step.Number: report}
+	for id, s := range steps {
+		if id < step.Number && s.Kind == numberedArgumentStepConclusion {
+			certificates[id] = policy.gateConclusionStep(s, steps)
+		}
+	}
+	if rule, why, hint := condCheck(step, steps, certificates, report.Form); rule != "" {
+		report.Passed = false
+		report.Form = ""
+		report.Paraphrase = ""
+		report.ParaphraseForm = ""
+		report.NearestForm = rule
+		report.Mismatch = rule + ": " + why
+		report.Refusal = &StepRefusal{Span: wholeRefusalSpan(step), Rule: rule, Why: why, Hint: hint, AlsoRefuses: []string{"material alternative readings and surface aliases"}, RuleSource: "conditional"}
+	}
+	return report
 }
 
 // ComparisonClause returns the gate's normalized clause spelling.

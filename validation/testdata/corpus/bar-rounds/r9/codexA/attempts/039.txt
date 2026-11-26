@@ -1,0 +1,3 @@
+1. Every friend of a teacher is happy.
+2. Alice is a friend of a teacher.
+3. Alice is happy. [1,2]

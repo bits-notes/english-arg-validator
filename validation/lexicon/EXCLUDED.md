@@ -63,3 +63,19 @@ states, men, history, people, work, music, eyes, things, water, love, games, mem
 ## 50 least frequent included words
 
 middens, midnights, refunds, swindles, bereavements, chintzes, footstools, guffaws, machetes, setups, privies, rusts, stupas, doughboys, instalments, affrays, autobiographies, banes, caziques, electrolytes, dollies, fays, fortes, meres, reprimands, semblances, unrealities, rewrites, buffetings, emigrations, floggings, gneisses, inanities, obscenities, ossicles, pyres, seigniors, victuallers, grebes, abrasions, barbarisms, duffers, herbalists, housebreakers, plasterers, sorters, sundials, telegraphists, credences, subgoals
+
+## Place names (v47.9.7)
+
+`places.txt` extracts Natural Earth public-domain names at the revision in
+`LICENSE-places.txt`. Countries use NAME_EN and NAME_LONG plus CONTINENT;
+50m populated places use NAME, NAME_EN and NAMEASCII (all selected populated
+places, including capitals); 110m marine and river features use name/name_en.
+110m region polygons contribute only Continent and Range/mtn features, using
+NAME/NAME_EN, plus the explicitly requested Sahara desert. Other region feature
+types are excluded. The conventional short name Atlantic is derived from
+Atlantic Ocean for v4797-c O. No other invented aliases,
+fictional places, organization names, abbreviations or alternate-name bundles
+are added. Entries must be alphabetic words separated by spaces, apostrophes
+or hyphens; punctuation/annotation-bearing names are omitted. NFC/lowercase
+normalization and exact deduplication produce a sorted, names-only list.
+Gazetteer membership grants place-PP admission, not a new inference rule.

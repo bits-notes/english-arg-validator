@@ -170,3 +170,15 @@ the phrase itself into the rule. Quantified phrases do not become singular
 slot values. The flag remains available for future designs. The noun
 allowlists still serve description heads, clause starts, adjectives and
 coordinated predicates; `slot.plural_witness` is unchanged.
+
+v47.2 also emits `validation/lexicon/declaration_forbidden.txt`, the union of
+existing noun/adjective semantic vetoes (not frequency or vocabulary-size
+cutoffs). To regenerate just this file without network or ranking inputs:
+
+```sh
+python3 scripts/gen-noun-allowlist/generate.py --declarations-only --cache PATH
+```
+
+`PATH/wordnet.zip` must already exist and match the pinned SHA256. Runtime
+checks add closed connectives, modals, expletive-frame words and collectives;
+changing those semantic lists is not exposed to writers.

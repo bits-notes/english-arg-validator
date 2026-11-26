@@ -16,7 +16,7 @@ func TestRelationalScopeConversion(t *testing.T) {
 	)
 
 	t.Run("positive", func(t *testing.T) {
-		report, result := CheckEntailmentGate(positive)
+		report, result := checkInferenceGate(positive)
 		if !result.Passed || !report.Passed {
 			t.Fatalf("gate failed: result=%#v report=%#v", result, report)
 		}
@@ -29,7 +29,7 @@ func TestRelationalScopeConversion(t *testing.T) {
 	})
 
 	t.Run("negative", func(t *testing.T) {
-		report, result := CheckEntailmentGate(negative)
+		report, result := checkInferenceGate(negative)
 		if result.Passed || report.Passed {
 			t.Fatalf("gate unexpectedly passed: result=%#v report=%#v", result, report)
 		}

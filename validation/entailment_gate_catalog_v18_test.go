@@ -7,9 +7,23 @@ import "testing"
 // "it holds that" is ordinary text with no special meaning.
 
 func TestCatalogV18ParenthesizedBiconditionalSides(t *testing.T) {
+	refused := map[string]strictRefusal{
+		"TestCatalogV18ParenthesizedBiconditionalSides/bare_parentheses":                  {"cond.biconditional_modus_ponens", "cond.biconditional_modus_ponens"},
+		"TestCatalogV18ParenthesizedBiconditionalSides/wrapped_in_it_is_the_case_that":    {"cond.biconditional_modus_ponens", "cond.biconditional_modus_ponens"},
+		"TestCatalogV18ParenthesizedBiconditionalSides/unparenthesized_reading_unchanged": {"cond.modus_ponens", "cond.modus_ponens"},
+	}
 	tests := []struct {
 		name, argument, wantForm string
 	}{
+		{"factual bare parentheses", `1. (The street is wet) if and only if (the city is prepared).
+2. The street is wet.
+3. Therefore, the city is prepared. [1,2]`, "biconditional modus ponens"},
+		{"factual wrapped parentheses", `1. It is the case that (the street is wet) if and only if (the city is prepared).
+2. The street is wet.
+3. Therefore, the city is prepared. [1,2]`, "biconditional modus ponens"},
+		{"factual unparenthesized sides", `1. The street is wet if and only if the city is prepared.
+2. The street is wet.
+3. Therefore, the city is prepared. [1,2]`, "biconditional modus ponens"},
 		{"bare parentheses", `1. (If the rain falls, then the street is wet) if and only if (the city is prepared).
 2. If the rain falls, then the street is wet.
 3. Therefore, the city is prepared. [1,2]`, "biconditional modus ponens"},
@@ -24,6 +38,9 @@ func TestCatalogV18ParenthesizedBiconditionalSides(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
+			if listedStrictRefusal(t, tc.argument, refused) {
+				return
+			}
 			report, result := CheckEntailmentGate(tc.argument)
 			if !report.Passed || !result.Passed {
 				t.Fatalf("rejected: %s\n%s", result.Message, tc.argument)

@@ -15,7 +15,7 @@ func TestV465IndefiniteProbes(t *testing.T) {
 		"1. Every guard who is awake is alert.\n2. An officer is a guard who is awake.\n3. Therefore, an officer is alert. [1,2]",
 		"1. Every officer is a guard.\n2. Every guard is awake.\n3. Therefore, every officer is awake. [1,2]\n4. An officer is an officer.\n5. Therefore, an officer is awake. [3,4]",
 	} {
-		r, res := CheckEntailmentGate(text, notesOn)
+		r, res := checkInferenceGate(text, notesOn)
 		if r.Passed {
 			t.Fatalf("certified: %s", text)
 		}
@@ -39,7 +39,7 @@ func TestV465Controls(t *testing.T) {
 		"1. If it rains, then the ground is wet.\n2. It rains.\n3. Therefore, the ground is wet. [1,2]",
 		"1. If a guard sleeps, then the bell rings.\n2. A guard sleeps.\n3. Therefore, the bell rings. [1,2]",
 	} {
-		if r, res := CheckEntailmentGate(text); !r.Passed {
+		if r, res := checkInferenceGate(text); !r.Passed {
 			t.Errorf("%s: %s", text, res.Message)
 		}
 	}
@@ -63,12 +63,12 @@ func TestV465ConstantRoutes(t *testing.T) {
 	}
 	for name, text := range probes {
 		t.Run(name, func(t *testing.T) {
-			if r, res := CheckEntailmentGate(text); !r.Passed {
+			if r, res := checkInferenceGate(text); !r.Passed {
 				t.Fatalf("name control: %s", res.Message)
 			}
 			for _, term := range []string{"a guard", "An officer"} {
 				probe := strings.ReplaceAll(strings.ReplaceAll(text, "McRex", term), "Rex", term)
-				if r, _ := CheckEntailmentGate(probe); r.Passed {
+				if r, _ := checkInferenceGate(probe); r.Passed {
 					t.Errorf("certified %s: %+v", probe, r.Steps)
 				}
 			}
@@ -134,7 +134,7 @@ func TestV465ParserBoundaries(t *testing.T) {
 func TestV465StructuredRefusal(t *testing.T) {
 	text := "1. Every guard is awake.\n2. An officer is a guard.\n3. Therefore, an officer is awake. [1,2]"
 	for _, options := range [][]EntailmentGateOptions{nil, {notesOn}} {
-		r, _ := CheckEntailmentGate(text, options...)
+		r, _ := checkInferenceGate(text, options...)
 		if r.Passed || len(r.Steps) != 1 || r.Steps[0].Refusal == nil || r.Steps[0].Refusal.Rule != "term.indefinite_singular" {
 			t.Errorf("missing structured rule: %+v", r.Steps)
 		}

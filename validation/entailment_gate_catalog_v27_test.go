@@ -101,7 +101,7 @@ func TestCatalogV27Exercises(t *testing.T) {
 	valid, invalid := 0, 0
 	for _, tc := range v27Exercises() {
 		t.Run(tc.name, func(t *testing.T) {
-			_, r := CheckEntailmentGate(tc.argument)
+			_, r := checkInferenceGate(tc.argument)
 			if !listedStrictRefusal(t, tc.argument, refused) && r.Passed != tc.valid {
 				t.Errorf("gate: %s\n%s", tc.argument, r.Message)
 			}
@@ -187,13 +187,13 @@ func TestCatalogV27FallbackBoundary(t *testing.T) {
 	}
 	// Equivalent relative clauses still are not verbatim descriptions.
 	text := v26Argument([]string{"The courier who admires Blair is Ada", "The courier that admires Blair is red"}, "Ada is red")
-	_, r := CheckEntailmentGate(text)
+	_, r := checkInferenceGate(text)
 	if r.Passed {
 		t.Fatal("nonverbatim description substitution")
 	}
 	// No unrelated extra citation may be silently discarded.
 	text = v26Argument([]string{"The author of Waverley is Scott", "The author of Waverley wrote Ivanhoe", "Ada is red"}, "Scott wrote Ivanhoe")
-	_, r = CheckEntailmentGate(text)
+	_, r = checkInferenceGate(text)
 	if r.Passed {
 		t.Fatal("unrelated citation discarded")
 	}

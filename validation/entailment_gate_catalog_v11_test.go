@@ -14,7 +14,7 @@ func runV11Cases(t *testing.T, cases []v11Case) {
 	t.Helper()
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			report, result := CheckEntailmentGate(tc.argument)
+			report, result := checkInferenceGate(tc.argument)
 			want := tc.form != ""
 			if report.Passed != want || result.Passed != want {
 				t.Fatalf("passed = %v, want %v: %s %+v", report.Passed, want, result.Message, report.Steps)

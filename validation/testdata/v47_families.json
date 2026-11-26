@@ -1,0 +1,425 @@
+[
+  {
+    "id": "quantifier-order",
+    "closed": "coarse",
+    "sources": "S1–S5; H2 (object universal control), H9/SBVR; probes S1-1–3, S2-1–3, S3-1–3, S4-1–3, S5-1–3, H2-1–2; R1 A/018",
+    "example": "Some teacher is greeted by every student",
+    "readings": "A potentially different teacher per student; one teacher for everyone. Commuting all-universal and all-existential orders are exempt.",
+    "rule": "In each residual scope, v17/v22 relation candidates have both universal and existential term slots, or no plus another quantifier kind, or two no slots. Closed determiner projection maps a/an to some, all to every and quantified pronouns to person/thing slots. Do not count copular predicate nominals as relation binders. Counting binders exactly N, at least N, at most N, no, most, few, several, many, more than N, fewer than N and bare N are noncommuting; explicit is-such-that scaffolds retain scope. A leading every/each/all (including all the) subject takes widest scope in its predicate by the v47.5 for-each convention; other refusal families remain unchanged.",
+    "also": "Some student greets every teacher",
+    "why": "Mixed binders without a leading every/each/all subject do not state their scope order.",
+    "rewrites": [
+      "Every student is such that some teacher is such that that student greets that teacher",
+      "Some teacher is such that every student is such that that student greets that teacher",
+      "Every man is such that every dog is such that that man sees that dog",
+      "Every dog is such that every man is such that that man sees that dog",
+      "Every student is such that that student read exactly one book",
+      "Exactly one book is such that every student read that book"
+    ],
+    "probe": "S1-2.txt",
+    "allowlisted": "All-universal; all-existential; explicitly ordered is-such-that binders; separate parenthesized/Boolean/conditional scopes.",
+    "natural_inference": "1. Every student is such that some teacher is such that that student greets that teacher.\n2. Rex is a student.\n3. Therefore, some teacher is such that Rex greets that teacher. [1,2]"
+  },
+  {
+    "id": "quantifier-negation",
+    "closed": "coarse",
+    "sources": "R1 A/030, A/058 (A/018 belongs to quantifier-order); S6 neighbour; R1b A/014,021,023,050",
+    "example": "Every student is not ready",
+    "readings": "None is ready; not all are ready. ‘Did not read every book’: not all read; each book unread. ‘Some … not’: existential outside denial versus denial of an existential.",
+    "rule": "In a residual scope, every/each/all/some/any and not occur in either order. Every/each/all-first scopes also refuse the closed negative-adverb allowlist: never, rarely, seldom, hardly, scarcely, barely.",
+    "also": "Leah did not read every book",
+    "why": "The quantifier and denial can take different scopes.",
+    "rewrites": [
+      "No student is ready",
+      "Not every student is ready",
+      "Every book is such that it is not the case that Leah read that book",
+      "Some student is such that it is not the case that that student is ready",
+      "It is not the case that some student is ready",
+      "Every student is such that that student never sleeps"
+    ],
+    "probe": "@A/030",
+    "allowlisted": "Not every / not all; canonical outer denial; a leading explicit binder fixes only that binder, with the residual body inspected.",
+    "natural_inference": "1. No student is ready.\n2. Rex is ready.\n3. Therefore, Rex is not a student. [1,2]"
+  },
+  {
+    "id": "negative-indefinite",
+    "closed": "coarse",
+    "sources": "S6 (S6-1–3); S7-2/S8 overlap; D4-1–5 also reference; R1b claude/001,005,006,007,031",
+    "example": "Alice does not insert a card",
+    "readings": "No inserted card versus a particular uninserted card; no robot watches anything versus a particular thing no robot watches. Likewise a person whom no robot is taller than, or a dog no robot fears, may take scope above the negative subject.",
+    "rule": "In a residual scope, not/no/never/cannot or n’t precedes a/an/some/something/someone/somebody.",
+    "also": "No robot is watching something",
+    "why": "An indefinite can outscope or fall inside negation.",
+    "rewrites": [
+      "No card is such that Alice inserts that card",
+      "Some card is such that it is not the case that Alice inserts that card",
+      "No robot is such that some thing is such that that robot is watching that thing",
+      "Some thing is such that no robot is watching that thing",
+      "Every person is such that no robot is taller than that person",
+      "Some person is such that no robot is taller than that person",
+      "No robot is such that some dog is such that that robot is afraid of that dog",
+      "Some dog is such that no robot is afraid of that dog"
+    ],
+    "probe": "S6-1.txt",
+    "allowlisted": "Canonical outer denial; explicit binders; copular is/are/was/were/am not a/an predicate nominals, and no-subject copular a/an predicate nominals, ending in a lexicon singular noun with only uninterrupted prenominal modifiers (no binder, verb, relative, connective, preposition, negation or punctuation).",
+    "natural_inference": "1. No card is such that Alice inserts that card.\n2. Rex is a card.\n3. Therefore, it is not the case that Alice inserts Rex. [1,2]"
+  },
+  {
+    "id": "negative-adjunct",
+    "closed": "coarse",
+    "sources": "S8-1–3; S7-2; F6-2–3 attachment overlap",
+    "example": "Alice does not enter the card manually",
+    "readings": "Denial of manual entry; entry asserted with denial of manual manner (contrastive negation).",
+    "rule": "In a residual scope, a negative token and a P or D token co-occur; leading No is excluded.",
+    "also": "Rex is not happy at home",
+    "why": "Negation may target the event or only its manner/location.",
+    "rewrites": [
+      "Alice's manual entry of the card did not occur",
+      "Alice enters the card nonmanually"
+    ],
+    "probe": "S8-2.txt",
+    "allowlisted": "Canonical outer denial; leading No; parenthesized event/adjunct scopes; a binder alone does not fix a remaining not/adjunct ambiguity.",
+    "natural_inference": "1. If Alice's manual entry of the card did not occur, then It is not the case that Alice's manual entry of the card occurred.\n2. Alice's manual entry of the card did not occur.\n3. Therefore, It is not the case that Alice's manual entry of the card occurred. [1,2]"
+  },
+  {
+    "id": "not-because",
+    "closed": "coarse",
+    "sources": "R1 A/043",
+    "example": "Leah did not leave because the bell rang",
+    "readings": "The bell caused nondeparture; departure was not caused by the bell (possibly another cause).",
+    "rule": "In a residual scope, not precedes because.",
+    "also": "The guard did not run because the alarm sounded",
+    "why": "Because can explain the negated event or lie inside the denial.",
+    "rewrites": [
+      "The ringing of the bell caused Leah's nondeparture",
+      "It is not the case that the ringing of the bell caused Leah to leave"
+    ],
+    "probe": "@A/043",
+    "allowlisted": "Outer canonical denial; parentheses separating denial from its because operand; explicit binder alone does not exempt this construction.",
+    "natural_inference": "1. If The ringing of the bell caused Leah's nondeparture, then Leah did not leave.\n2. The ringing of the bell caused Leah's nondeparture.\n3. Therefore, Leah did not leave. [1,2]"
+  },
+  {
+    "id": "such-that-disjunction",
+    "closed": "coarse",
+    "sources": "S9-1–3",
+    "example": "The card is green or the card is red such that the lamp is lit",
+    "readings": "Suffix constrains just the final disjunct; suffix constrains the entire disjunction.",
+    "rule": "In a residual scope, or precedes such that.",
+    "also": "There is a green card or there is a red card such that Alice enters the card",
+    "why": "The suffix does not visibly identify which alternative it constrains.",
+    "rewrites": [
+      "Either the card is green or (the card is red and the lamp is lit)",
+      "(The card is green or the card is red) and the lamp is lit"
+    ],
+    "probe": "S9-3.txt",
+    "allowlisted": "Parenthesized disjunction or parenthesized local such-that operand; explicit binder with no preceding or.",
+    "natural_inference": "1. Either the card is green or (the card is red and the lamp is lit).\n2. It is not the case that the card is green.\n3. Therefore, the card is red and the lamp is lit. [1,2]"
+  },
+  {
+    "id": "pp-attachment",
+    "closed": "coarse",
+    "sources": "B1-1–5, B2-1–5, B3-1–4, B4-1–3, B8-1–4; H1/CLCE; F6-2–3; H8-1,3 overlap; R1 A/019,A/029,A/038",
+    "example": "The detective saw the man with the telescope",
+    "readings": "Instrument of seeing; telescope possessed by the man. Stacked PP: modify prior PP noun or event. RC PP: modify inner or outer event; ditransitive recipient belongs to inner or outer giving.",
+    "rule": "v22 candidate has subject + direct-object slot + PP slot(s), a PP separator actually present in the surface text (not a synthesized double-object to), and a nonauxiliary verb in V; OR stacked P tokens after a V; OR a relative marker followed by P with at least two nonauxiliary V tokens before P. Union candidates; never select one attachment.",
+    "also": "Alice gives the cat which gives the bone to Bob",
+    "why": "The surface PP does not name the event or entity it modifies.",
+    "rewrites": [
+      "The detective's sighting of the man used the telescope",
+      "The detective saw the telescope-carrying man",
+      "Alice sees the garden-sleeping dog",
+      "Alice's sighting of the sleeping dog occurred inside the garden",
+      "Alice gives Bob the cat, and the cat gives the bone",
+      "Alice gives the cat, and the cat gives Bob the bone"
+    ],
+    "probe": "B1-5.txt",
+    "allowlisted": "Single copular X is/are/was/were/am P Y; single intransitive X V P Y with no direct object; single adjective/predicate X is Adj P Y; is permitted/able/required to V; explicitly parenthesized event or object; no trigger on a lone P without two sites. Stacked PPs and relative attachments override the single-site forms.",
+    "natural_inference": "1. If The detective's sighting of the man used the telescope, then The detective used the telescope.\n2. The detective's sighting of the man used the telescope.\n3. Therefore, The detective used the telescope. [1,2]"
+  },
+  {
+    "id": "relative-head",
+    "closed": "coarse",
+    "sources": "B5-1–5; R1 A/028",
+    "example": "The assistant of the professor who is retired is present",
+    "readings": "Retired assistant; retired professor.",
+    "rule": "Within a residual scope and before semicolon reset, of precedes a relative marker whose immediately preceding token is a lexicon singular/plural/mass noun.",
+    "also": "The portrait of the woman that is old is valuable",
+    "why": "The relative can modify either nominal head.",
+    "rewrites": [
+      "The retired assistant of the professor is present",
+      "The assistant of the retired professor is present"
+    ],
+    "probe": "B5-5.txt",
+    "allowlisted": "No of; no nominal immediately before marker (e.g. implies that); explicit parentheses fixing the head.",
+    "natural_inference": "1. If The retired assistant of the professor is present, then The assistant is retired.\n2. The retired assistant of the professor is present.\n3. Therefore, The assistant is retired. [1,2]"
+  },
+  {
+    "id": "relative-restriction",
+    "closed": "coarse",
+    "sources": "R1 A/060; B5 adjacent issue",
+    "example": "The nurses saw the patients who were tired",
+    "readings": "The tired subset of patients; all contextually designated patients, with tiredness added parenthetically.",
+    "rule": "In a residual scope, the + lexicon singular or plural nonmass noun immediately precedes a relative marker.",
+    "also": "The workers who were tired left",
+    "why": "Relative restriction versus supplementary assertion should be stated explicitly.",
+    "rewrites": [
+      "The nurses individually saw the tired patients",
+      "The nurses individually saw the patients, and the patients individually were tired"
+    ],
+    "probe": "@A/060",
+    "allowlisted": "Explicit comma-who / comma-which supplementary relative (local only); quantified heads; explicitly scoped relative. That immediately following claim, fact, idea, belief, hypothesis, thesis, proposition, statement, view or possibility introduces a content complement; only that frame is exempt.",
+    "natural_inference": "1. If The nurses individually saw the tired patients, then The patients individually were seen.\n2. The nurses individually saw the tired patients.\n3. Therefore, The patients individually were seen. [1,2]"
+  },
+  {
+    "id": "relative-coordination",
+    "closed": "coarse",
+    "sources": "B6-1–5",
+    "example": "Alice sees the dog that runs and sleeps",
+    "readings": "Dog runs and dog sleeps; dog runs and Alice sleeps.",
+    "rule": "Relative marker precedes and/or, and the residual right side starts with a V predicate, allowing omitted subject sharing.",
+    "also": "Alice inserts a card that is valid and opens an account",
+    "why": "The shared predicate has no explicit subject after the relative.",
+    "rewrites": [
+      "Both Alice sees the running dog and the dog sleeps",
+      "Alice sees the running dog, and Alice sleeps"
+    ],
+    "probe": "B6-5.txt",
+    "allowlisted": "Overt subject after coordinator; repeated relative marker; parenthesized relative/predicate operands.",
+    "natural_inference": "1. Both Alice sees the running dog and the dog sleeps.\n2. Therefore, the dog sleeps. [1]"
+  },
+  {
+    "id": "adverb-attachment",
+    "closed": "coarse",
+    "sources": "B7-1–4; R1 A/041",
+    "example": "The lawyer said the client left yesterday",
+    "readings": "Yesterday modifies saying; yesterday modifies leaving.",
+    "rule": "A D token and at least two nonauxiliary V tokens in one residual scope.",
+    "also": "The customer who inserts the card manually enters the code",
+    "why": "The adverb does not name the event it qualifies.",
+    "rewrites": [
+      "The lawyer's statement that the client left occurred yesterday",
+      "The lawyer said that the client's departure occurred yesterday",
+      "It is the case both that the customer's card insertion was manual, and that the customer enters the code",
+      "It is the case both that the customer inserts the card, and that the customer's code entry was manual"
+    ],
+    "probe": "B7-4.txt",
+    "allowlisted": "One event verb with any auxiliaries; parenthesized event operands; explicitly named event rewrites.",
+    "natural_inference": "1. If The lawyer's statement that the client left occurred yesterday, then The lawyer made a statement yesterday.\n2. The lawyer's statement that the client left occurred yesterday.\n3. Therefore, The lawyer made a statement yesterday. [1,2]"
+  },
+  {
+    "id": "connective-grouping",
+    "closed": "coarse",
+    "sources": "C1-1–5,C2-1–4,C3-1–3,C4-1–4; H5-1–5; H9/SBVR; R1 A/033",
+    "example": "Ann sings, and Bob dances or Cal reads",
+    "readings": "(A and B) or C; A and (B or C).",
+    "rule": "Existing numbered-line grouping diagnostic, or ungrouped and plus or in one residual scope.",
+    "also": "Ann sings and Bob dances, or Cal reads",
+    "why": "Connective precedence must be visible, not inferred from a comma.",
+    "rewrites": [
+      "(Ann sings and Bob dances) or Cal reads",
+      "Ann sings and (Bob dances or Cal reads)"
+    ],
+    "probe": "C2-1.txt",
+    "allowlisted": "Gate-recognized explicit Boolean plan; parentheses; both/either (only token cover, never override syntax errors).",
+    "natural_inference": "1. (Ann sings and Bob dances) or Cal reads.\n2. It is not the case that Cal reads.\n3. Therefore, Ann sings and Bob dances. [1,2]"
+  },
+  {
+    "id": "negative-coordination",
+    "closed": "coarse",
+    "sources": "C6-1–4 (positive or is control), F2-1–4, H10-1–3 (nominal operator example is control)",
+    "example": "Rex is not happy or rich",
+    "readings": "Neither happy nor rich; unhappy or rich. Negation of A and B versus negated A conjoined with B.",
+    "rule": "not precedes and/or in a residual scope without explicit both/either grouping. The and inside if and only if is part of that connective, not coordination.",
+    "also": "It is not the case that the lamp is lit, and the door is open",
+    "why": "Negation's operand needs an explicit boundary.",
+    "rewrites": [
+      "It is not the case that (either Rex is happy or Rex is rich)",
+      "(It is not the case that Rex is happy) or Rex is rich",
+      "It is not the case that (the lamp is lit and the door is open)",
+      "(It is not the case that the lamp is lit) and the door is open"
+    ],
+    "probe": "C6-2.txt",
+    "allowlisted": "Canonical outer denial; parenthesized denial/Boolean operands; both/either.",
+    "natural_inference": "1. It is not the case that (either Rex is happy or Rex is rich).\n2. Therefore, both (it is not the case that Rex is happy) and (it is not the case that Rex is rich). [1]"
+  },
+  {
+    "id": "collective-plural",
+    "closed": "coarse",
+    "sources": "E6-1–3; D12-1–3 collective aspect only; R1 A/020,B/056; R1b claude/010",
+    "example": "The students lifted the piano",
+    "readings": "Joint lifting; each student lifted it separately. Counted labs may carry as a team or each carry individually; three team participants need not be three individual carriers.",
+    "rule": "Plural subject before a closed finite verb, without every/each or explicit individually/together. The counted branch requires a plural subject headed by exactly/at least/at most plus a frozen number; an object measure phrase or singular subject never triggers it.",
+    "also": "The guards can lift the piano",
+    "why": "A plural predicate can describe the group or its members.",
+    "rewrites": [
+      "The students lifted the piano together",
+      "Each student lifted the piano",
+      "At least three labs individually carried the piano",
+      "At most two labs individually carried the piano"
+    ],
+    "probe": "E6-2.txt",
+    "allowlisted": "Every/each individual subject; explicit individually/together; named group/event rewrites. Explicit-count subjects with exactly one copular adjective from the positive closed list: happy, ready, awake, asleep, present, absent, tired, hungry, alive, dead, alert, ill, sick, healthy, conscious, unconscious. All other predicates remain refused, including weight, size, number, relation and comparison predicates.",
+    "natural_inference": "1. If The students lifted the piano together, then The piano moved.\n2. The students lifted the piano together.\n3. Therefore, The piano moved. [1,2]"
+  },
+  {
+    "id": "collective-coordination",
+    "closed": "coarse",
+    "sources": "C5-1–3; G5-1 coordination aspect",
+    "example": "Alice and Bob lift the piano",
+    "readings": "Joint action; separate action by each. Object conjunction likewise permits a joint object or separate events. In these hints, first/second lifter designate Alice/Bob respectively, and the lifter designates Alice; these are explicit actor labels, not additional people.",
+    "rule": "and before first V with nonempty subject spans, or and followed by the/a/an plus a nominal continuation in one residual scope. Separate complete clauses and proposition-letter operands are exempt.",
+    "also": "Alice lifts the box and the crate",
+    "why": "Nominal conjunction does not specify joint versus separate predication.",
+    "rewrites": [
+      "It is the case both that the first lifter lifts the piano individually, and that the second lifter lifts the piano individually",
+      "The team consisting of Alice plus Bob lifts the piano together",
+      "It is the case both that the lifter lifts the box individually, and that the lifter lifts the crate individually",
+      "Alice lifts the combined box-and-crate load"
+    ],
+    "probe": "C5-3.txt",
+    "allowlisted": "Separate complete clauses recognized by the gate; explicit parentheses; named group/member rewrites.",
+    "natural_inference": "1. If It is the case both that the first lifter lifts the piano individually, and that the second lifter lifts the piano individually, then The piano moved.\n2. It is the case both that the first lifter lifts the piano individually, and that the second lifter lifts the piano individually.\n3. Therefore, The piano moved. [1,2]"
+  },
+  {
+    "id": "indefinite-generic",
+    "closed": "coarse",
+    "sources": "E1-1–3; H9/SBVR; R1 A/025",
+    "example": "A dog is friendly",
+    "readings": "Generic claim about dogs; existential claim about a dog.",
+    "rule": "Residual clause begins a/an, or a/an follows residual and/or, with a nonfinite nominal continuation. A bare proposition letter a or the subject in a is mortal is not an article.",
+    "also": "An officer is a guard",
+    "why": "An indefinite subject does not specify generic versus existential force.",
+    "rewrites": [
+      "Every dog is friendly",
+      "Some dog is friendly",
+      "The typical dog is friendly"
+    ],
+    "probe": "E1-3.txt",
+    "rewrite_note": "Choose every N for the universal or some N for the existential reading; third, the typical N is an opaque generic, not equivalent to either.",
+    "allowlisted": "Explicit every/some singular alternatives; third option the typical N is an opaque generic. Parentheses alone do not choose generic/existential force.",
+    "natural_inference": "1. Every dog is friendly.\n2. Rex is a dog.\n3. Therefore, Rex is friendly. [1,2]"
+  },
+  {
+    "id": "bare-plural",
+    "closed": "coarse",
+    "sources": "E2-1–4; G1; R1 A/040",
+    "example": "Dogs are dangerous",
+    "readings": "Generic dogs; existential dogs in the context.",
+    "rule": "Lexicon plural nonmass head immediately before first V, without an initial determiner in the frozen list.",
+    "also": "Boxes are heavy",
+    "why": "A bare plural leaves generic versus existential force unstated.",
+    "rewrites": [
+      "Every dog is dangerous",
+      "Some dog is dangerous",
+      "The typical dog is dangerous"
+    ],
+    "probe": "E2-2.txt",
+    "rewrite_note": "Choose every N for the universal or some N for the existential reading; third, the typical N is an opaque generic, not equivalent to either.",
+    "allowlisted": "Explicit every/some singular alternatives; the typical N; any frozen determiner at subject start.",
+    "natural_inference": "1. Every dog is dangerous.\n2. Rex is a dog.\n3. Therefore, Rex is dangerous. [1,2]"
+  },
+  {
+    "id": "bare-cardinality",
+    "closed": "precise",
+    "sources": "E3-1–3,E8-1–3; F6-1 neighbouring count-scope control",
+    "example": "Two students are happy",
+    "readings": "Exactly two; at least two.",
+    "rule": "Number in frozen nums or digits immediately precedes lexicon plural/mass noun or listed measure unit, without preceding exactly/least/most/than.",
+    "also": "Alice carries two kilograms of apples",
+    "why": "A bare count does not state whether it is exact or a lower bound.",
+    "rewrites": [
+      "Exactly two students are happy",
+      "At least two students are happy",
+      "Alice carries exactly two kilograms of apples",
+      "Alice carries at least two kilograms of apples"
+    ],
+    "probe": "E3-1.txt",
+    "allowlisted": "Exactly; at least; at most; comparative numerical bounds. Parentheses do not decide a bare cardinal’s meaning.",
+    "natural_inference": "1. If Exactly two students are happy, then At least one student is happy.\n2. Exactly two students are happy.\n3. Therefore, At least one student is happy. [1,2]"
+  },
+  {
+    "id": "some-plural",
+    "closed": "precise",
+    "sources": "E4-1–3",
+    "example": "Some students are happy",
+    "readings": "At least one (logical some); at least two (ordinary plural).",
+    "rule": "some immediately precedes a lexicon plural nonmass noun, including explicit binder headers.",
+    "also": "Some cats purr",
+    "why": "Plural some does not state the intended minimum cardinality.",
+    "rewrites": [
+      "At least one student is happy",
+      "At least two students are happy"
+    ],
+    "probe": "E4-2.txt",
+    "allowlisted": "Some singular or mass noun; at least one; at least two. Boolean/quantifier scope does not decide minimum cardinality.",
+    "natural_inference": "1. If At least one student is happy, then Some student is happy.\n2. At least one student is happy.\n3. Therefore, Some student is happy. [1,2]"
+  },
+  {
+    "id": "modal-flavour",
+    "closed": "precise",
+    "sources": "F3-1–3; R1 B/059,B/056 overlap",
+    "example": "The guard may leave",
+    "readings": "Epistemic possibility; permission. Must: necessity/inference versus obligation. Can: ability, permission or possibility.",
+    "rule": "Case-insensitive whole tokens may/must/can (also cannot/can’t); no lexical frame exemption.",
+    "also": "The guard must leave",
+    "why": "The modal does not specify the kind of possibility or necessity.",
+    "rewrites": [
+      "Necessarily, the guard leaves",
+      "Possibly, the guard leaves",
+      "The guard is permitted to leave",
+      "The guard is required to leave",
+      "The guard is able to leave"
+    ],
+    "probe": "F3-1.txt",
+    "allowlisted": "Only capitalized mid-node May AND names-lexicon membership; May is absent in this checkout. Possibly/necessarily and is permitted/able/required to are outside the token family. Parentheses do not settle flavour.",
+    "natural_inference": "1. Necessarily, the guard leaves.\n2. Therefore, the guard leaves. [1]"
+  },
+  {
+    "id": "comparative-ellipsis",
+    "closed": "coarse",
+    "sources": "R1 A/042; F5-1–4 quantified/comparative neighbours",
+    "example": "Leah likes Patel more than Morgan",
+    "readings": "More than Leah likes Morgan; more than Morgan likes Patel.",
+    "rule": "more/less/better/worse than with nonempty tail lacking a V token and not beginning a number.",
+    "also": "Alice likes Bob better than Carol",
+    "why": "The omitted predicate/argument after than is not uniquely recoverable.",
+    "rewrites": [
+      "Leah likes Patel more than Leah likes Morgan",
+      "Leah likes Patel more than Morgan likes Patel",
+      "Leah's liking of Patel exceeds Leah's liking of Morgan",
+      "Leah's liking of Patel exceeds Morgan's liking of Patel"
+    ],
+    "probe": "@A/042",
+    "allowlisted": "A complete second clause with an explicit V; numerical comparison; parenthesized full operands. Natural repeated-clause rewrites first.",
+    "natural_inference": "1. If Leah likes Patel more than Leah likes Morgan, then Leah prefers Patel to Morgan.\n2. Leah likes Patel more than Leah likes Morgan.\n3. Therefore, Leah prefers Patel to Morgan. [1,2]"
+  },
+  {
+    "id": "conjunction-modifier",
+    "closed": "coarse",
+    "sources": "R1b A/027,028,029,030,041,042,043,044,045,047,048",
+    "example": "Leah is happy and Patel is rich if the lamp is lit",
+    "also": "Both Leah is happy and Patel is rich if the lamp is lit",
+    "readings": "The modifier qualifies the whole conjunction, or only its last conjunct. Both fixes conjunction grouping, not modifier scope.",
+    "why": "A conjunct boundary lacks a certified complete predicate endpoint, or a set-off modifier does not specify which conjuncts it qualifies.",
+    "rule": "Positive endpoint grammar in ambCompletePredicateTail at every conjunction boundary and the final endpoint, plus earlier same-depth checks; parentheses enclosing the whole conjunct and named joint-claim attribution retain explicit scope.",
+    "rewrites": [
+      "If the lamp is lit, then both Leah is happy and Patel is rich",
+      "Both Leah is happy and (Patel is rich if the lamp is lit)",
+      "Both (Leah is happy when the lamp is lit) and (Patel is rich when the lamp is lit)",
+      "Both Leah is happy and (Patel is rich when the lamp is lit)",
+      "Both (Leah is happy according to the story) and (Patel is rich according to the story)",
+      "Both Leah is happy and (Patel is rich according to the story)",
+      "Both (Leah is happy in the photograph) and (Patel is rich in the photograph)",
+      "Both Leah is happy and (Patel is rich in the photograph)",
+      "It is the case that perhaps (Leah is happy and Patel is rich)",
+      "Both Leah is happy and (Patel is rich, perhaps)",
+      "The claim that Leah is happy and Patel is rich is alleged",
+      "Both Leah is happy and (Patel is rich, allegedly)",
+      "The claim that (Leah is happy and Patel is rich) is true only in the story",
+      "Both Leah is happy and (Patel is rich only in the story)"
+    ],
+    "probe": "r1b:codexA/030",
+    "allowlisted": "Fronted modifiers; modifier parenthesized with its own conjunct; named joint claim; nominal object coordination without a second predicate. Both alone is not an exemption.",
+    "natural_inference": "1. If the lamp is lit, then both Leah is happy and Patel is rich.\n2. The lamp is lit.\n3. Therefore, both Leah is happy and Patel is rich. [1,2]"
+  }
+]

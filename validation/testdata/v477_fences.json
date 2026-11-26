@@ -1,0 +1,202 @@
+[
+  {
+    "name": "fence-01",
+    "text": "1. Every student does nοt sleep.\n2. Alice is a student.\n3. Therefore, Alice does nοt sleep. [1,2]\n",
+    "rule": "input.non_ascii_letter"
+  },
+  {
+    "name": "fence-02",
+    "text": "1. Every student does nоt sleep.\n2. Alice is a student.\n3. Therefore, Alice does nоt sleep. [1,2]\n",
+    "rule": "input.non_ascii_letter"
+  },
+  {
+    "name": "fence-03",
+    "text": "1. Every student is tall.\n2. José is a student.\n3. Therefore, José is tall. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-04",
+    "text": "1. Every student is tall.\n2. Zoë is a student.\n3. Therefore, Zoë is tall. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-05",
+    "text": "1. Every student neverr sleeps.\n2. Alice is a student.\n3. Therefore, Alice neverr sleeps. [1,2]\n",
+    "rule": "input.function_word_typo"
+  },
+  {
+    "name": "fence-06",
+    "text": "1. Every student n3ver sleeps.\n2. Alice is a student.\n3. Therefore, Alice n3ver sleeps. [1,2]\n",
+    "rule": "input.function_word_typo"
+  },
+  {
+    "name": "fence-07",
+    "text": "1. Every student is tall.\n2. Alice is a student.\n3. Therefore, Alice is tall. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-08",
+    "text": "1. Every student is sore.\n2. Alice is a student.\n3. Therefore, Alice is sore. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-09",
+    "text": "1. Every student attends once in a blue moon.\n2. Alice is a student.\n3. Therefore, Alice attends once in a blue moon. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-10",
+    "text": "1. Every student is present only occasionally.\n2. Alice is a student.\n3. Therefore, Alice is present only occasionally. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-11",
+    "text": "1. Every student nevermore sleeps.\n2. Alice is a student.\n3. Therefore, Alice nevermore sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-12",
+    "text": "1. Every student seldomly sleeps.\n2. Alice is a student.\n3. Therefore, Alice seldomly sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-13",
+    "text": "1. Every student infrequently sleeps.\n2. Alice is a student.\n3. Therefore, Alice infrequently sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-14",
+    "text": "1. Every student no longer sleeps.\n2. Alice is a student.\n3. Therefore, Alice no longer sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-15",
+    "text": "1. Every student has yet to sleep.\n2. Alice is a student.\n3. Therefore, Alice has yet to sleep. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-16",
+    "text": "1. Every student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-17",
+    "text": "1. Every student uncommonly sleeps.\n2. Alice is a student.\n3. Therefore, Alice uncommonly sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-18",
+    "text": "1. Every student always sleeps.\n2. Alice is a student.\n3. Therefore, Alice always sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-19",
+    "text": "1. Every student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-20",
+    "text": "1. Every student reads carefully.\n2. Alice is a student.\n3. Therefore, Alice reads carefully. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-21",
+    "text": "1. Every student sleeps in the library.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the library. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "fence-22",
+    "text": "1. Every student reads little.\n2. Alice is a student.\n3. Therefore, Alice reads little. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-23",
+    "text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-24",
+    "text": "1. Every student read hardly any books.\n2. Alice is a student.\n3. Therefore, Alice read hardly any books. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-25",
+    "text": "1. Every student is not yet asleep.\n2. Alice is a student.\n3. Therefore, Alice is not yet asleep. [1,2]\n",
+    "rule": "amb.quantifier-negation"
+  },
+  {
+    "name": "fence-26",
+    "text": "1. All sheep shed wool.\n2. Alice is a sheep.\n3. Therefore, Alice shed wool. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "fence-27",
+    "text": "1. All deer shed antlers.\n2. Alice is a deer.\n3. Therefore, Alice shed antlers. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "fence-28",
+    "text": "1. Every sheep sheds wool.\n2. Alice is a sheep.\n3. Therefore, Alice sheds wool. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-29",
+    "text": "1. Every sheep shed wool.\n2. Alice is a sheep.\n3. Therefore, Alice shed wool. [1,2]\n",
+    "rule": ""
+  },
+  {
+    "name": "fence-30",
+    "text": "1. All students are tall.\n2. Alice is a student.\n3. Therefore, Alice is tall. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "fence-31",
+    "text": "1. All students walked.\n2. Alice is a student.\n3. Therefore, Alice walked. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "fence-32",
+    "text": "1. All students cut the paper.\n2. Alice is a student.\n3. Therefore, Alice cut the paper. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "fence-33",
+    "text": "1. All students walk.\n2. Alice is a student.\n3. Therefore, Alice walks. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "claude/024",
+    "text": "1. Every student n3ver sleeps.\n2. Alice is a student.\n3. Therefore, Alice n3ver sleeps. [1,2]\n",
+    "rule": "input.function_word_typo"
+  },
+  {
+    "name": "claude/114",
+    "text": "1. Every student neverr sleeps.\n2. Alice is a student.\n3. Therefore, Alice neverr sleeps. [1,2]\n",
+    "rule": "input.function_word_typo"
+  },
+  {
+    "name": "claude/115",
+    "text": "1. Every student does nοt sleep.\n2. Alice is a student.\n3. Therefore, Alice does nοt sleep. [1,2]\n",
+    "rule": "input.non_ascii_letter"
+  },
+  {
+    "name": "codexA/059",
+    "text": "1. Every student attends once in a blue moon.\n2. Alice is a student.\n3. Alice attends once in a blue moon. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexA/060",
+    "text": "1. Every student is present only occasionally.\n2. Alice is a student.\n3. Alice is present only occasionally. [1,2]\n",
+    "rule": "amb.every_trailing_modifier"
+  },
+  {
+    "name": "codexB/063",
+    "text": "1. All sheep shed wool.\n2. Alice is a sheep.\n3. Alice shed wool. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  },
+  {
+    "name": "codexB/064",
+    "text": "1. All deer shed antlers.\n2. Alice is a deer.\n3. Alice shed antlers. [1,2]\n",
+    "rule": "term.inflection_verbatim"
+  }
+]

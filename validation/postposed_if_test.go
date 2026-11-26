@@ -13,10 +13,10 @@ func TestPostposedConditional(t *testing.T) {
 		{"modus ponens", "1. Steve will wear a raincoat tomorrow if the rain falls.\n2. The rain falls.\n3. Therefore, Steve will wear a raincoat tomorrow. [1,2]", true},
 		{"comma variant", "1. Steve will wear a raincoat tomorrow, if the rain falls.\n2. The rain falls.\n3. Therefore, Steve will wear a raincoat tomorrow. [1,2]", true},
 		{"modus tollens", "1. The match is cancelled if the rain falls.\n2. It is not the case that the match is cancelled.\n3. Therefore, it is not the case that the rain falls. [1,2]", true},
-		{"hypothetical syllogism", "1. The street is wet if the rain falls.\n2. Cars slow down if the street is wet.\n3. Therefore, if the rain falls, then cars slow down. [1,2]", true},
+		{"hypothetical syllogism", "1. The street is wet if the rain falls.\n2. Cars slow down if the street is wet.\n3. Therefore, if the rain falls, then cars slow down. [1,2]", false},
 		{"conjunctive antecedent", "1. The picnic is cancelled if the rain falls and the park is closed.\n2. The rain falls and the park is closed.\n3. Therefore, the picnic is cancelled. [1,2]", true},
 		{"step reference", "1. The street is wet.\n2. The rain fell if [1].\n3. Therefore, the rain fell. [1,2]", true},
-		{"mixed with a preposed conditional", "1. If the rain falls, then the street is wet.\n2. Cars slow down if the street is wet.\n3. Therefore, if the rain falls, then cars slow down. [1,2]", true},
+		{"mixed with a preposed conditional", "1. If the rain falls, then the street is wet.\n2. Cars slow down if the street is wet.\n3. Therefore, if the rain falls, then cars slow down. [1,2]", false},
 
 		{"only if is not forward", "1. Steve wears a raincoat only if the rain falls.\n2. The rain falls.\n3. Therefore, Steve wears a raincoat. [1,2]", false},
 		{"even if is not a conditional", "1. Steve wears a raincoat even if the rain falls.\n2. The rain falls.\n3. Therefore, Steve wears a raincoat. [1,2]", false},

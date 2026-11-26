@@ -256,7 +256,9 @@ func (policy strictRules) countPair(op, a, b string) (*folFormula, error) {
 	return fol(op, x, y), nil
 }
 func countUnique(body *folFormula, name string) *folFormula {
-	return countQ("every", "$count", fol("implies", body, &folFormula{op: "equal", terms: []string{"$count", name}}))
+	guard := fol("implies", body, &folFormula{op: "equal", terms: []string{"$count", name}})
+	guard.materialGuard = true
+	return countQ("every", "$count", guard)
 }
 func countLeaves(f *folFormula) []*folFormula {
 	if f.op == "and" {
@@ -358,7 +360,7 @@ func (policy strictRules) countingRule(ps []*folFormula, c *folFormula) string {
 				}
 				ground := append([]*folFormula{}, ps[:i]...)
 				ground = append(ground, ps[i+1:]...)
-				if countSameBody(pb, folSub(b.children[0], c.symbol, "$count")) &&
+				if policy.admissibleInstanceTerm(eq.terms[1]) && countSameBody(pb, folSub(b.children[0], c.symbol, "$count")) &&
 					countSameBody(folSub(pb, "$count", eq.terms[1]), countAnd(ground...)) {
 					return "uniqueness"
 				}

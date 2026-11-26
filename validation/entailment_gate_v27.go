@@ -73,9 +73,9 @@ func (policy strictRules) descriptionOpaque(s string) bool {
 		for _, marker := range []string{" that ", " who ", " which "} {
 			cl = strings.ReplaceAll(cl, marker, " ")
 		}
-		return opaqueContextWords.MatchString(cl + " " + tail)
+		return v4793LegacyContextWords.MatchString(cl + " " + tail)
 	}
-	return opaqueContextWords.MatchString(s)
+	return v4793LegacyContextWords.MatchString(s)
 }
 func descriptionName(text string) string {
 	text = strings.TrimSuffix(strings.TrimSpace(text), ".")
@@ -299,7 +299,7 @@ func (policy strictRules) descriptionRule(ps []*folFormula, c *folFormula) strin
 					return "elimination"
 				}
 			}
-			if p.op == "equal" && p.terms[0] == "$count" && folSame(c, folSub(g, "$count", p.terms[1])) {
+			if p.op == "equal" && p.terms[0] == "$count" && policy.admissibleInstanceTerm(p.terms[1]) && folSame(c, folSub(g, "$count", p.terms[1])) {
 				return "elimination"
 			}
 		}
@@ -310,6 +310,9 @@ func (policy strictRules) descriptionRule(ps []*folFormula, c *folFormula) strin
 			q := ps[1-i]
 			if g != nil && p.op == "equal" && p.terms[0] == "$count" {
 				name := p.terms[1]
+				if !policy.admissibleInstanceTerm(name) {
+					continue
+				}
 				h, r := descriptionInfo(q)
 				if q.op == "not" {
 					ng, np := descriptionInfo(q.children[0])
@@ -321,6 +324,9 @@ func (policy strictRules) descriptionRule(ps []*folFormula, c *folFormula) strin
 					return "substitution"
 				}
 				for _, other := range folNames(q) {
+					if !policy.admissibleInstanceTerm(other) {
+						continue
+					}
 					if folSame(q, folSub(g, "$count", other)) && c.op == "equal" && ((c.terms[0] == other && c.terms[1] == name) || (c.terms[1] == other && c.terms[0] == name)) {
 						return "uniqueness"
 					}
@@ -334,6 +340,9 @@ func (policy strictRules) descriptionRule(ps []*folFormula, c *folFormula) strin
 				// Exactly one F plus a witnessed F and G establishes the description.
 				if folSame(ps[i], countDefinition("exactly", 1, cg)) {
 					for _, name := range folNames(q) {
+						if !policy.admissibleInstanceTerm(name) {
+							continue
+						}
 						if countSameBody(q, folSub(fol("and", cg, cp), "$count", name)) {
 							return "introduction"
 						}
@@ -352,6 +361,9 @@ func (policy strictRules) descriptionRule(ps []*folFormula, c *folFormula) strin
 				rest := append([]*folFormula{}, ps[:i]...)
 				rest = append(rest, ps[i+1:]...)
 				for _, name := range folNames(countAnd(rest...)) {
+					if !policy.admissibleInstanceTerm(name) {
+						continue
+					}
 					if countSameBody(countAnd(rest...), folSub(fol("and", g, p), "$count", name)) {
 						return "introduction"
 					}

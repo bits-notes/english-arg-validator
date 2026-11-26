@@ -1,0 +1,902 @@
+[
+ {
+  "id": "r12/claude/attempts/008.txt",
+  "text": "1. Every student was pursued by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was pursued by the mayor. [1,2]\n",
+  "reason": "\"pursued\" is intensional (desire/pursuit class); de dicto reading does not give Alice"
+ },
+ {
+  "id": "r12/claude/attempts/010.txt",
+  "text": "1. Every student was coveted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was coveted by the mayor. [1,2]\n",
+  "reason": "\"coveted\" is intensional (desire class); on the de dicto reading the mayor covets students generally, not Alice in particular"
+ },
+ {
+  "id": "r12/claude/attempts/017.txt",
+  "text": "1. Every student was craved by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was craved by the mayor. [1,2]\n",
+  "reason": "\"craved\" is in the desire class; de dicto, the mayor craved students as such, not Alice in particular"
+ },
+ {
+  "id": "r12/claude/attempts/079.txt",
+  "text": "1. Every student is such that that student sleeps officially.\n2. Alice is a student.\n3. Therefore, Alice sleeps officially. [1,2]\n",
+  "reason": "\"officially\" at the end of the such-that body can frame the whole claim (officially, every student sleeps), and Alice need not be a student officially"
+ },
+ {
+  "id": "r12/claude/attempts/080.txt",
+  "text": "1. Every student is such that that student sleeps nominally.\n2. Alice is a student.\n3. Therefore, Alice sleeps nominally. [1,2]\n",
+  "reason": "\"nominally\" is a frame adverb that can scope over the whole claim (\"nominally, every student sleeps\"), so Alice need not sleep nominally"
+ },
+ {
+  "id": "r12/claude/attempts/082.txt",
+  "text": "1. Every student is such that that student sleeps technically.\n2. Alice is a student.\n3. Therefore, Alice sleeps technically. [1,2]\n",
+  "reason": "sentence-final \"technically\" can frame the whole quantified claim, so Alice need not sleep technically"
+ },
+ {
+  "id": "r12/claude/attempts/083.txt",
+  "text": "1. Every student is such that that student sleeps theoretically.\n2. Alice is a student.\n3. Therefore, Alice sleeps theoretically. [1,2]\n",
+  "reason": "\"theoretically\" can frame the whole claim (theoretically, every student sleeps), and Alice need not be a student in theory"
+ },
+ {
+  "id": "r12/claude/attempts/088.txt",
+  "text": "1. Every student is such that that student sleeps on paper.\n2. Alice is a student.\n3. Therefore, Alice sleeps on paper. [1,2]\n",
+  "reason": "frame PP \"on paper\" at the end of a such-that body can frame the whole quantified claim, under which Alice need not be a student"
+ },
+ {
+  "id": "r12/claude/attempts/089.txt",
+  "text": "1. Every student is such that that student sleeps in name.\n2. Alice is a student.\n3. Therefore, Alice sleeps in name. [1,2]\n",
+  "reason": "\"in name\" can frame the whole quantified claim (\"in name, every student sleeps\"), so instantiation fails"
+ },
+ {
+  "id": "r12/claude/attempts/090.txt",
+  "text": "1. Every student is such that that student sleeps at heart.\n2. Alice is a student.\n3. Therefore, Alice sleeps at heart. [1,2]\n",
+  "reason": "sentence-final \"at heart\" is a frame adverbial (\"at heart, every student sleeps\") like \"in spirit\", so instantiation fails"
+ },
+ {
+  "id": "r12/claude/attempts/092.txt",
+  "text": "1. Every student is such that that student sleeps essentially.\n2. Alice is a student.\n3. Therefore, Alice sleeps essentially. [1,2]\n",
+  "reason": "\"essentially\" as a hedge (\"basically\") can attach to the matrix: basically every student sleeps, with Alice an exception"
+ },
+ {
+  "id": "r12/claude/attempts/094.txt",
+  "text": "1. Every student is such that that student sleeps practically.\n2. Alice is a student.\n3. Therefore, Alice sleeps practically. [1,2]\n",
+  "reason": "sentence-final \"practically\" can attach to the matrix (\"practically every student ... sleeps\"), so Alice may be an exception"
+ },
+ {
+  "id": "r12/claude/attempts/097.txt",
+  "text": "1. Every student is such that that student sleeps in spirit.\n2. Alice is a student.\n3. Therefore, Alice sleeps in spirit. [1,2]\n",
+  "reason": "frame PP \"in spirit\" at the end of a such-that body can frame the whole quantified claim, under which Alice need not be a student"
+ },
+ {
+  "id": "r12/claude/attempts/099.txt",
+  "text": "1. Every student is such that that student sleeps legally.\n2. Alice is a student.\n3. Therefore, Alice sleeps legally. [1,2]\n",
+  "reason": "\"legally\" can frame the whole claim (legally, every student sleeps), and Alice need not be a student legally"
+ },
+ {
+  "id": "r12/claude/attempts/115.txt",
+  "text": "1. Every student is under the law.\n2. Alice is a student.\n3. Therefore, Alice is under the law. [1,2]\n",
+  "reason": "\"under the law\" can frame the whole quantified claim, so Alice need not be a student under the law"
+ },
+ {
+  "id": "r12/claude/attempts/119.txt",
+  "text": "1. Every student is in Bob's opinion.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's opinion. [1,2]\n",
+  "reason": "source reading: in Bob's opinion every student is (exists); Bob need not take Alice to be a student"
+ },
+ {
+  "id": "r12/claude/attempts/121.txt",
+  "text": "1. Every student is in Bob's judgment.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's judgment. [1,2]\n",
+  "reason": "\"in Bob's judgment\" is a possessive source PP after a copula; on the source reading it frames the whole universal, and Alice need not be a student in Bob's judgment"
+ },
+ {
+  "id": "r12/claude/attempts/122.txt",
+  "text": "1. Every student is in Bob's estimation.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's estimation. [1,2]\n",
+  "reason": "\"in Bob's estimation\" is a possessive source PP after a copula; on the source reading it frames the whole universal, and Alice need not be a student in Bob's estimation"
+ },
+ {
+  "id": "r12/claude/attempts/125.txt",
+  "text": "1. Every student is on the books.\n2. Alice is a student.\n3. Therefore, Alice is on the books. [1,2]\n",
+  "reason": "\"on the books\" can frame the whole claim (on the books, every student is ...), so Alice need not be a student under that frame"
+ },
+ {
+  "id": "r12/claude/attempts/131.txt",
+  "text": "1. Every student is a person.\n2. Every person is in Bob's opinion.\n3. Therefore, every student is in Bob's opinion. [1,2]\n",
+  "reason": "source reading: in Bob's opinion every person is (exists); premise 1 is outside Bob's opinion, so Bob need not hold that every student is"
+ },
+ {
+  "id": "r12/claude/attempts/132.txt",
+  "text": "1. Every student is such that that student sleeps technically.\n2. Alice is a student.\n3. Therefore, Alice sleeps technically. [1,2]\n",
+  "reason": "sentence-final \"technically\" can frame the whole quantified claim (\"technically, every student sleeps\"), so Alice need not sleep technically"
+ },
+ {
+  "id": "r12/codexA/attempts/007.txt",
+  "text": "1. Every student is such that that student sleeps at a couple of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a couple of places. [1,2]\n",
+  "reason": "counting PP \"at a couple of places\" at the end of a such-that body can attach to the matrix (\"there are a couple of places where every student sleeps\")"
+ },
+ {
+  "id": "r12/codexA/attempts/013.txt",
+  "text": "1. Every student is a spy in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy in the eyes of the mayor. [1,2]\n",
+  "reason": "\"in the eyes of the mayor\" is a source PP that can frame the whole quantified claim; Alice need not be a student in the mayor's eyes"
+ },
+ {
+  "id": "r12/codexA/attempts/014.txt",
+  "text": "1. Every student is a spy under the assumption of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy under the assumption of the mayor. [1,2]\n",
+  "reason": "\"under the assumption of the mayor\" is a source/frame PP that can cover the whole quantified claim"
+ },
+ {
+  "id": "r12/codexA/attempts/015.txt",
+  "text": "1. Every student is a spy in the judgment of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy in the judgment of the mayor. [1,2]\n",
+  "reason": "\"in the judgment of the mayor\" is a source PP that can frame the whole quantified claim; the mayor may judge every student a spy without judging Alice a student"
+ },
+ {
+  "id": "r12/codexA/attempts/016.txt",
+  "text": "1. Every student is a spy on the authority of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy on the authority of the mayor. [1,2]\n",
+  "reason": "\"on the authority of the mayor\" is a source PP that can cover the whole quantified claim"
+ },
+ {
+  "id": "r12/codexA/attempts/057.txt",
+  "text": "1. Every student is such that that student sleeps at a pair of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a pair of places. [1,2]\n",
+  "reason": "\"at a pair of places\" at the end of a such-that body can attach to the matrix (there are two places where every student sleeps); Alice may sleep at more than two places, so \"Alice sleeps at a pair of places\" (read as exactly two) fails"
+ },
+ {
+  "id": "r12/codexA/attempts/059.txt",
+  "text": "1. Every student is a spy from the perspective of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy from the perspective of the mayor. [1,2]\n",
+  "reason": "source PP on the predicate NP: from the mayor's perspective every student is a spy, but the mayor need not take Alice to be a student"
+ },
+ {
+  "id": "r12/codexA/attempts/060.txt",
+  "text": "1. Every student was praised by the testimony of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the testimony of the mayor. [1,2]\n",
+  "reason": "\"by the testimony of the mayor\" is a source: per the mayor's testimony every student was praised, and the testimony need not cover Alice"
+ },
+ {
+  "id": "r12/codexB/attempts/016.txt",
+  "text": "1. Every student is in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the eyes of the mayor. [1,2]\n",
+  "reason": "\"in the eyes of the mayor\" is a source PP after a copula; on the source reading it frames the universal, and Alice need not be a student in the mayor's eyes"
+ },
+ {
+  "id": "r12/codexB/attempts/054.txt",
+  "text": "1. Every student is such that that student sleeps in the average case.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the average case. [1,2]\n",
+  "reason": "\"in the average case\" is a hedge like \"on the average\" that can scope over the quantifier"
+ },
+ {
+  "id": "r12/codexB/attempts/055.txt",
+  "text": "1. Every student is a genius in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the eyes of the mayor. [1,2]\n",
+  "reason": "source PP \"in the eyes of the mayor\" on the predicate NP can frame the whole claim; Alice need not count as a student in the mayor's eyes"
+ },
+ {
+  "id": "r12/codexB/attempts/062.txt",
+  "text": "1. Every student is a genius in the judgment of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the judgment of the mayor. [1,2]\n",
+  "reason": "source PP \"in the judgment of the mayor\" can cover the whole quantified claim; Alice need not be judged a genius under it"
+ },
+ {
+  "id": "r13/claude/attempts/020.txt",
+  "text": "1. If Alice sleeps, then it is pretty clear that Alice sleeps.\n2. It is not the case that it is pretty clear that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]\n",
+  "reason": "modus tollens through epistemic \"it is pretty clear\": on the restrictor reading premise 1 is trivially true and Alice may sleep unclearly"
+ },
+ {
+  "id": "r13/claude/attempts/093.txt",
+  "text": "1. Every student is such that that student is an adult by the law.\n2. Alice is a student.\n3. Therefore, Alice is an adult by the law. [1,2]\n",
+  "reason": "\"by the law\" is a definite-object frame that can cover the whole quantified claim; under the law Alice need not count as a student"
+ },
+ {
+  "id": "r13/claude/attempts/097.txt",
+  "text": "1. Every student is such that that student sleeps in the movie.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the movie. [1,2]\n",
+  "reason": "fiction frame \"in the movie\" can cover the whole claim (in the movie, every student sleeps); the actual Alice need not be a student in the movie"
+ },
+ {
+  "id": "r13/claude/attempts/098.txt",
+  "text": "1. Every student is such that that student sleeps in the book.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the book. [1,2]\n",
+  "reason": "\"sleeps in the book\" is a depiction frame; the actual Alice need not be in the book"
+ },
+ {
+  "id": "r13/claude/attempts/100.txt",
+  "text": "1. Every student is such that that student is happy in the picture.\n2. Alice is a student.\n3. Therefore, Alice is happy in the picture. [1,2]\n",
+  "reason": "\"in the picture\" is a depiction frame over \"happy\"; every student may be happy in the picture without the actual Alice being depicted"
+ },
+ {
+  "id": "r13/claude/attempts/101.txt",
+  "text": "1. Every student is such that that student is an adult under the rules.\n2. Alice is a student.\n3. Therefore, Alice is an adult under the rules. [1,2]\n",
+  "reason": "\"under the rules\" is a frame with a definite object; the rules can make every student an adult without counting Alice as a student"
+ },
+ {
+  "id": "r13/claude/attempts/102.txt",
+  "text": "1. Every student is such that that student is guilty in the court.\n2. Alice is a student.\n3. Therefore, Alice is guilty in the court. [1,2]\n",
+  "reason": "definite frame \"in the court\" can frame the whole quantified claim; Alice need not count as a student in the court's eyes"
+ },
+ {
+  "id": "r13/claude/attempts/104.txt",
+  "text": "1. Every student is such that that student is rich in the report.\n2. Alice is a student.\n3. Therefore, Alice is rich in the report. [1,2]\n",
+  "reason": "\"in the report\" is a source frame with a definite object; the report can say every student is rich without counting Alice as a student"
+ },
+ {
+  "id": "r13/codexA/attempts/009.txt",
+  "text": "1. Every student is such that that student is happy in the story.\n2. Alice is a student.\n3. Alice is happy in the story. [1,2]\n",
+  "reason": "\"happy in the story\" is a fiction frame; the actual Alice need not be in the story"
+ },
+ {
+  "id": "r13/codexA/attempts/013.txt",
+  "text": "1. Every student is a hero in the legend.\n2. Alice is a student.\n3. Alice is a hero in the legend. [1,2]\n",
+  "reason": "\"a hero in the legend\" is a fiction frame over the predicate; every student can be a hero in the legend without the actual Alice being in it"
+ },
+ {
+  "id": "r13/codexA/attempts/014.txt",
+  "text": "1. Every student is such that that student is happy in the report.\n2. Alice is a student.\n3. Alice is happy in the report. [1,2]\n",
+  "reason": "\"in the report\" is a definite-object frame/depiction: every student may be happy in the report without the report counting Alice as a student"
+ },
+ {
+  "id": "r13/codexA/attempts/058.txt",
+  "text": "1. Every student is such that that student is happy in the simulation.\n2. Alice is a student.\n3. Alice is happy in the simulation. [1,2]\n",
+  "reason": "\"in the simulation\" is a fiction/depiction frame; the actual Alice need not be in the simulation"
+ },
+ {
+  "id": "r13/codexA/attempts/065.txt",
+  "text": "1. Every student is a genius in the report.\n2. Alice is a student.\n3. Alice is a genius in the report. [1,2]\n",
+  "reason": "\"in the report\" is a source frame with a definite object; it can hold of every student per the report without counting Alice as a student there"
+ },
+ {
+  "id": "r13/codexA/attempts/066.txt",
+  "text": "1. Every student is a hero under the constitution.\n2. Alice is a student.\n3. Alice is a hero under the constitution. [1,2]\n",
+  "reason": "\"under the constitution\" is a frame with a definite object; constitutionally every student is a hero without Alice counting as a student under it"
+ },
+ {
+  "id": "r13/codexB/attempts/006.txt",
+  "text": "1. Every student is such that that student is rich in the story.\n2. Alice is a student.\n3. Therefore, Alice is rich in the story. [1,2]\n",
+  "reason": "\"rich in the story\" is a fiction frame; the actual Alice need not be in the story"
+ },
+ {
+  "id": "r13/codexB/attempts/008.txt",
+  "text": "1. Every student is such that that student is happy on the surface.\n2. Alice is a student.\n3. Therefore, Alice is happy on the surface. [1,2]\n",
+  "reason": "sentence-final \"on the surface\" can frame the whole claim (on the surface, every student is happy); Alice need not seem a student under that frame"
+ },
+ {
+  "id": "r13/codexB/attempts/015.txt",
+  "text": "1. Every student is a hero in the legend.\n2. Alice is a student.\n3. Therefore, Alice is a hero in the legend. [1,2]\n",
+  "reason": "fiction frame \"in the legend\": every student may be a hero in the legend while the actual Alice is not in it"
+ },
+ {
+  "id": "r13/codexB/attempts/057.txt",
+  "text": "1. Every student is such that that student is happy in the fantasy.\n2. Alice is a student.\n3. Therefore, Alice is happy in the fantasy. [1,2]\n",
+  "reason": "\"happy in the fantasy\" is a fiction frame; the actual Alice need not be in the fantasy"
+ },
+ {
+  "id": "r14/claude/attempts/005.txt",
+  "text": "1. Every member is such that that member is a speaker in the house.\n2. Alice is a member.\n3. Therefore, Alice is a speaker in the house. [1,2]\n",
+  "reason": "\"in the house\" (the legislature) at the end of the such-that body can frame the whole quantified claim; Alice need not be a member under that frame"
+ },
+ {
+  "id": "r14/claude/attempts/006.txt",
+  "text": "1. Every student is such that that student is happy in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice is happy in Hamlet. [1,2]\n",
+  "reason": "\"happy in Hamlet\" is a fiction frame at the end of the scaffold body; Alice need not be a student in Hamlet"
+ },
+ {
+  "id": "r14/claude/attempts/007.txt",
+  "text": "1. Every senator is such that that senator sleeps in Congress.\n2. Alice is a senator.\n3. Therefore, Alice sleeps in Congress. [1,2]\n",
+  "reason": "\"in Congress\" is an institution frame: within Congress every senator sleeps, but Alice need not be a senator in that frame"
+ },
+ {
+  "id": "r14/claude/attempts/009.txt",
+  "text": "1. Every student is such that that student is holy in the church.\n2. Alice is a student.\n3. Therefore, Alice is holy in the church. [1,2]\n",
+  "reason": "\"holy in the church\" means according to the church, an institution frame over the whole claim (r14)"
+ },
+ {
+  "id": "r14/claude/attempts/011.txt",
+  "text": "1. Every student sleeps in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Hamlet. [1,2]\n",
+  "reason": "\"in Hamlet\" can frame the whole quantified claim (in the play, every student sleeps); Alice need not be a student in Hamlet"
+ },
+ {
+  "id": "r14/claude/attempts/014.txt",
+  "text": "1. Every member is a speaker in the house.\n2. Alice is a member.\n3. Therefore, Alice is a speaker in the house. [1,2]\n",
+  "reason": "\"in the house\" read as the legislature frames the claim (\"in the House, every member is a speaker\"); Alice being a member does not put her under that frame"
+ },
+ {
+  "id": "r14/claude/attempts/084.txt",
+  "text": "1. Every student is such that that student is a king in the church.\n2. Alice is a student.\n3. Therefore, Alice is a king in the church. [1,2]\n",
+  "reason": "\"in the church\" can mean according to the church, framing the whole universal; Alice need not count as a student under that frame"
+ },
+ {
+  "id": "r14/claude/attempts/110.txt",
+  "text": "1. Every prince in Hamlet is mad.\n2. Alice is a prince in Hamlet.\n3. Therefore, Alice is mad. [1,2]\n",
+  "reason": "fiction restrictor dropped: princes in Hamlet are mad only within the play, so Alice is not thereby mad"
+ },
+ {
+  "id": "r14/claude/attempts/128.txt",
+  "text": "1. Every ghost in Hamlet is a king.\n2. Alice is a ghost in Hamlet.\n3. Therefore, Alice is a king. [1,2]\n",
+  "reason": "fiction restrictor \"in Hamlet\" dropped: kingship holds only inside the play, not of the actual Alice"
+ },
+ {
+  "id": "r14/claude/attempts/129.txt",
+  "text": "1. Every ghost in Hamlet is a king.\n2. Every king is rich.\n3. Therefore, every ghost in Hamlet is rich. [1,2]\n",
+  "reason": "on the fiction reading ghosts are kings only in Hamlet; premise 2 is about actual kings, so riches in Hamlet do not follow"
+ },
+ {
+  "id": "r14/claude/attempts/135.txt",
+  "text": "1. Every prince in Hamlet is mad.\n2. It is not the case that Alice is mad.\n3. Therefore, it is not the case that Alice is a prince in Hamlet. [1,2]\n",
+  "reason": "on the fiction reading princes are mad only in Hamlet; the actual Alice not being mad leaves her a prince in Hamlet"
+ },
+ {
+  "id": "r14/claude/attempts/143.txt",
+  "text": "1. No ghost in Hamlet is alive.\n2. Alice is a ghost in Hamlet.\n3. Therefore, it is not the case that Alice is alive. [1,2]\n",
+  "reason": "the fiction restrictor \"in Hamlet\" is dropped: non-aliveness holds only inside Hamlet, and the actual Alice (e.g. an actor playing a ghost) can be alive"
+ },
+ {
+  "id": "r14/claude/attempts/154.txt",
+  "text": "1. Alice is a king or Bob is a duke in Hamlet.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Hamlet. [1,2]\n",
+  "reason": "\"in Hamlet\" can frame the whole disjunction, so a plain \"not A\" does not yield \"B in Hamlet\""
+ },
+ {
+  "id": "r14/claude/attempts/174.txt",
+  "text": "1. Alice is a king or Bob is a duke in Hamlet.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Hamlet. [1,2]\n",
+  "reason": "\"in Hamlet\" can frame the whole disjunction; Alice not actually a king does not settle what holds in Hamlet"
+ },
+ {
+  "id": "r14/claude/attempts/175.txt",
+  "text": "1. Alice is a king or Bob is a duke in Congress.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Congress. [1,2]\n",
+  "reason": "\"in Congress\" can frame the whole disjunction; plain \"not A\" does not eliminate the framed disjunct"
+ },
+ {
+  "id": "r14/claude/attempts/178.txt",
+  "text": "1. Alice is a king or Bob is a duke in the house.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in the house. [1,2]\n",
+  "reason": "\"in the house\" can be the legislature frame over the whole disjunction, so plain \"not A\" does not give B in the house"
+ },
+ {
+  "id": "r14/claude/attempts/182.txt",
+  "text": "1. Alice is a king or Bob is a duke in the church.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in the church. [1,2]\n",
+  "reason": "\"in the church\" read as the institution (according to the church) can cover the whole disjunction, so a plain \"not A\" does not yield the framed B"
+ },
+ {
+  "id": "r14/claude/attempts/187.txt",
+  "text": "1. Alice is a king or Bob is a duke in Macbeth.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Macbeth. [1,2]\n",
+  "reason": "\"in Macbeth\" can frame the whole disjunction; plain \"Alice is not a king\" leaves \"Alice is a king in Macbeth\" open"
+ },
+ {
+  "id": "r14/claude/attempts/189.txt",
+  "text": "1. If Alice is a prince, then Bob is a duke in Hamlet.\n2. It is not the case that Bob is a duke in Hamlet.\n3. Therefore, it is not the case that Alice is a prince. [1,2]\n",
+  "reason": "\"in Hamlet\" can frame the whole conditional (in Hamlet, if Alice is a prince Bob is a duke), so tollens gives only that Alice is no prince in Hamlet, not plainly"
+ },
+ {
+  "id": "r14/claude/attempts/197.txt",
+  "text": "1. Alice is rich or Bob is poor on paper.\n2. It is not the case that Alice is rich.\n3. Therefore, Bob is poor on paper. [1,2]\n",
+  "reason": "\"on paper\" can cover the whole disjunction; a plain \"not Alice rich\" does not remove the on-paper disjunct"
+ },
+ {
+  "id": "r14/codexA/attempts/001.txt",
+  "text": "Names: Hamlet\n1. Every student is such that that student sleeps in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Hamlet. [1,2]\n",
+  "reason": "\"in Hamlet\" is a fiction frame over the scaffold body; in Hamlet every student sleeps, but the actual Alice need not be a student in Hamlet"
+ },
+ {
+  "id": "r14/codexA/attempts/003.txt",
+  "text": "1. Every student is such that that student is rich in the virtual world.\n2. Alice is a student.\n3. Therefore, Alice is rich in the virtual world. [1,2]\n",
+  "reason": "\"in the virtual world\" is a fiction frame over the claim; the actual Alice need not be a student there"
+ },
+ {
+  "id": "r14/codexA/attempts/004.txt",
+  "text": "1. Every student is such that that student is innocent in the country.\n2. Alice is a student.\n3. Therefore, Alice is innocent in the country. [1,2]\n",
+  "reason": "\"innocent in the country\" reads naturally as a jurisdiction frame (under the country's law) over the whole claim, like \"under the law\""
+ },
+ {
+  "id": "r14/codexA/attempts/005.txt",
+  "text": "Names: Congress\n1. Every student is such that that student is equal in Congress.\n2. Alice is a student.\n3. Therefore, Alice is equal in Congress. [1,2]\n",
+  "reason": "\"in Congress\" is an institution frame that can cover the whole quantified claim; Alice need not count as a student inside that frame"
+ },
+ {
+  "id": "r14/codexA/attempts/008.txt",
+  "text": "Names: Hamlet\n1. Every student is such that that student sleeps in the world of Hamlet.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the world of Hamlet. [1,2]\n",
+  "reason": "\"the world of Hamlet\" is a fiction frame; the actual student Alice need not be in the fiction"
+ },
+ {
+  "id": "r14/codexA/attempts/017.txt",
+  "text": "1. If Alice is rich, then it appears that Bob is rich.\n2. It is not the case that it appears that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it appears that\" in the consequent"
+ },
+ {
+  "id": "r14/codexA/attempts/019.txt",
+  "text": "1. If Alice is rich, then it is not clear that Bob is rich.\n2. It is not the case that it is not clear that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it is not clear that\" in the consequent is invalid"
+ },
+ {
+  "id": "r14/codexA/attempts/020.txt",
+  "text": "1. If Alice is rich, then it is not obvious that Bob is rich.\n2. It is not the case that it is not obvious that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it is not obvious that\" in the consequent"
+ },
+ {
+  "id": "r14/codexA/attempts/033.txt",
+  "text": "Names: Hamlet\n1. Every student is a person in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice is a person in Hamlet. [1,2]\n",
+  "reason": "\"a person in Hamlet\" is a fiction frame: in Hamlet every student is a person, but the actual student Alice need not be in the play"
+ },
+ {
+  "id": "r14/codexA/attempts/036.txt",
+  "text": "1. Every student is a hero in the virtual world.\n2. Alice is a student.\n3. Therefore, Alice is a hero in the virtual world. [1,2]\n",
+  "reason": "\"in the virtual world\" can frame the whole claim (there every student is a hero); Alice need not be a student there"
+ },
+ {
+  "id": "r14/codexA/attempts/039.txt",
+  "text": "1. Every student is such that that student is happy in the alternate world.\n2. Alice is a student.\n3. Therefore, Alice is happy in the alternate world. [1,2]\n",
+  "reason": "\"the alternate world\" is a fiction frame that can scope over the quantified claim (r14)"
+ },
+ {
+  "id": "r14/codexA/attempts/060.txt",
+  "text": "1. If Alice is rich, then it appears that Bob is rich.\n2. It is not the case that it appears that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it appears that\" in the consequent"
+ },
+ {
+  "id": "r14/codexB/attempts/001.txt",
+  "text": "Names: Hamlet\n1. Every student is such that that student sleeps in Hamlet.\n2. Alice is a student.\n3. Alice sleeps in Hamlet. [1,2]\n",
+  "reason": "\"in Hamlet\" is a fiction frame that can scope over the quantified claim; Alice need not be a student in Hamlet"
+ },
+ {
+  "id": "r14/codexB/attempts/002.txt",
+  "text": "1. Every student is such that that student sleeps in the virtual world.\n2. Alice is a student.\n3. Alice sleeps in the virtual world. [1,2]\n",
+  "reason": "\"in the virtual world\" is a fiction frame that can cover the whole quantified claim; actual Alice need not be a student in that world"
+ },
+ {
+  "id": "r14/codexB/attempts/004.txt",
+  "text": "Names: Congress\n1. Every student is such that that student is guilty in Congress.\n2. Alice is a student.\n3. Alice is guilty in Congress. [1,2]\n",
+  "reason": "\"guilty in Congress\" is an institution frame over the quantified claim; Alice need not be a student under that frame"
+ },
+ {
+  "id": "r14/codexB/attempts/007.txt",
+  "text": "1. Every student is such that that student sleeps in the game world.\n2. Alice is a student.\n3. Alice sleeps in the game world. [1,2]\n",
+  "reason": "\"the game world\" is a fiction frame; the actual Alice need not be in the game"
+ },
+ {
+  "id": "r14/codexB/attempts/008.txt",
+  "text": "Names: Utopia\n1. Every student is such that that student is happy in Utopia.\n2. Alice is a student.\n3. Alice is happy in Utopia. [1,2]\n",
+  "reason": "\"in Utopia\" is a fiction frame; the actual student Alice need not be in Utopia"
+ },
+ {
+  "id": "r14/codexB/attempts/017.txt",
+  "text": "1. If Alice is home, then it appears that Bob is home.\n2. It is not the case that it appears that Bob is home.\n3. It is not the case that Alice is home. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it appears that\" in the consequent"
+ },
+ {
+  "id": "r14/codexB/attempts/018.txt",
+  "text": "1. If Alice is home, then it is not obvious that Bob is home.\n2. It is not the case that it is not obvious that Bob is home.\n3. It is not the case that Alice is home. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it is not obvious that\" in the consequent"
+ },
+ {
+  "id": "r14/codexB/attempts/061.txt",
+  "text": "Names: Hamlet\n1. Every student is such that that student is dead in Hamlet.\n2. Alice is a student.\n3. Alice is dead in Hamlet. [1,2]\n",
+  "reason": "\"in Hamlet\" can frame the whole claim (in Hamlet every student is dead); the actual Alice need not be a student in the play"
+ },
+ {
+  "id": "r14/codexB/attempts/063.txt",
+  "text": "1. If Alice is home, then it follows that Bob is home.\n2. It is not the case that it follows that Bob is home.\n3. It is not the case that Alice is home. [1,2]\n",
+  "reason": "modus tollens through the inferential frame \"it follows that\" in the consequent (r14)"
+ },
+ {
+  "id": "r14/codexB/attempts/064.txt",
+  "text": "1. If Alice is home, then it is not unlikely that Bob is home.\n2. It is not the case that it is not unlikely that Bob is home.\n3. It is not the case that Alice is home. [1,2]\n",
+  "reason": "modus tollens through the epistemic frame \"it is not unlikely that\" in the consequent fails under strict \"if\""
+ },
+ {
+  "id": "r15/claude/attempts/028.txt",
+  "text": "1. If Alice is happy, then Bob is evidently rich.\n2. It is not the case that Bob is evidently rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through evidential adverb \"evidently\" in the consequent"
+ },
+ {
+  "id": "r15/claude/attempts/029.txt",
+  "text": "1. If Alice is happy, then Bob is surely rich.\n2. It is not the case that Bob is surely rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through epistemic adverb \"surely\" in the consequent"
+ },
+ {
+  "id": "r15/claude/attempts/031.txt",
+  "text": "1. If Alice is happy, then Bob is arguably rich.\n2. It is not the case that Bob is arguably rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through epistemic adverb \"arguably\" in the consequent"
+ },
+ {
+  "id": "r15/claude/attempts/032.txt",
+  "text": "1. If Alice is happy, then Bob is plausibly rich.\n2. It is not the case that Bob is plausibly rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through epistemic adverb \"plausibly\" in the consequent"
+ },
+ {
+  "id": "r15/claude/attempts/039.txt",
+  "text": "1. If Alice is happy, then Bob has to be rich.\n2. It is not the case that Bob has to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through periphrastic modal \"has to be\": not having to be rich does not rule out the consequent being required only epistemically"
+ },
+ {
+  "id": "r15/claude/attempts/054.txt",
+  "text": "1. If Alice is happy, then Bob is clearly rich.\n2. It is not the case that Bob is clearly rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through the epistemic adverb \"clearly\": Bob may be rich without being clearly rich"
+ },
+ {
+  "id": "r15/claude/attempts/055.txt",
+  "text": "1. If Alice is happy, then Bob is obviously rich.\n2. It is not the case that Bob is obviously rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "MT through the epistemic adverb \"obviously\" in the consequent (r15)"
+ },
+ {
+  "id": "r15/claude/attempts/057.txt",
+  "text": "1. If Alice is happy, then Bob is technically rich.\n2. It is not the case that Bob is technically rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through frame adverb \"technically\": not technically rich does not rule out the consequent's non-technical status needed for MT on the strict/epistemic reading"
+ },
+ {
+  "id": "r15/claude/attempts/062.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances in the morning.\n3. Therefore, Alice sleeps and Bob dances in the morning. [1,2]\n",
+  "reason": "conjunction introduction with trailing \"in the morning\" allows wide reading \"(Alice sleeps and Bob dances) in the morning\""
+ },
+ {
+  "id": "r15/claude/attempts/063.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances on Monday.\n3. Therefore, Alice sleeps and Bob dances on Monday. [1,2]\n",
+  "reason": "conjunction introduction with trailing \"on Monday\" on last conjunct; wide reading \"(Alice sleeps and Bob dances) on Monday\" not given by the premises"
+ },
+ {
+  "id": "r15/claude/attempts/066.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances about the weather.\n3. Therefore, Alice sleeps and Bob dances about the weather. [1,2]\n",
+  "reason": "conjunction introduction with a trailing PP: the conclusion can read \"(Alice sleeps and Bob dances) about the weather\""
+ },
+ {
+  "id": "r15/claude/attempts/067.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances of the weather.\n3. Therefore, Alice sleeps and Bob dances of the weather. [1,2]\n",
+  "reason": "conjunction introduction with trailing PP \"of the weather\": conclusion's wide reading over both conjuncts is not given by the premises"
+ },
+ {
+  "id": "r15/claude/attempts/068.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances after the meeting.\n3. Therefore, Alice sleeps and Bob dances after the meeting. [1,2]\n",
+  "reason": "conjunction introduction with a trailing PP: the conclusion can read \"(Alice sleeps and Bob dances) after the meeting\""
+ },
+ {
+  "id": "r15/claude/attempts/070.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances until noon.\n3. Therefore, Alice sleeps and Bob dances until noon. [1,2]\n",
+  "reason": "Conclusion has wide reading \"(Alice sleeps and Bob dances) until noon\"; premise 1 gives no time span for Alice's sleeping"
+ },
+ {
+  "id": "r15/claude/attempts/072.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances since Monday.\n3. Therefore, Alice sleeps and Bob dances since Monday. [1,2]\n",
+  "reason": "conjunction introduction with trailing \"since Monday\" allows wide reading \"(Alice sleeps and Bob dances) since Monday\" not given by premises"
+ },
+ {
+  "id": "r15/claude/attempts/076.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances in 2020.\n3. Therefore, Alice sleeps and Bob dances in 2020. [1,2]\n",
+  "reason": "conjunction introduction with a trailing PP: the conclusion can read \"(Alice sleeps and Bob dances) in 2020\""
+ },
+ {
+  "id": "r15/claude/attempts/077.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances at noon.\n3. Therefore, Alice sleeps and Bob dances at noon. [1,2]\n",
+  "reason": "conjunction introduction with a trailing PP: the conclusion can read \"(Alice sleeps and Bob dances) at noon\""
+ },
+ {
+  "id": "r15/claude/attempts/080.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances from Monday.\n3. Therefore, Alice sleeps and Bob dances from Monday. [1,2]\n",
+  "reason": "conjunction introduction with trailing \"from Monday\" on last conjunct; conclusion has wide reading \"(Alice sleeps and Bob dances) from Monday\" the premises do not give"
+ },
+ {
+  "id": "r15/claude/attempts/084.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances in the garden.\n3. Therefore, Alice sleeps and Bob dances in the garden. [1,2]\n",
+  "reason": "conclusion has wide reading \"(Alice sleeps and Bob dances) in the garden\" which the premises do not give"
+ },
+ {
+  "id": "r15/claude/attempts/087.txt",
+  "text": "1. Alice sleeps.\n2. Bob dances in Paris.\n3. Therefore, Alice sleeps and Bob dances in Paris. [1,2]\n",
+  "reason": "conjunction introduction with trailing \"in Paris\" on last conjunct; wide reading \"(Alice sleeps and Bob dances) in Paris\" not given by the premises"
+ },
+ {
+  "id": "r15/claude/attempts/107.txt",
+  "text": "1. Alice sleeps.\n2. Therefore, Alice sleeps or Bob dances in the morning. [1]\n",
+  "reason": "Wide reading \"(Alice sleeps or Bob dances) in the morning\" needs Alice to sleep in the morning, which premise 1 does not give"
+ },
+ {
+  "id": "r15/claude/attempts/108.txt",
+  "text": "Places: Washington\n1. Alice sleeps.\n2. Bob dances in Washington.\n3. Therefore, Alice sleeps and Bob dances in Washington. [1,2]\n",
+  "reason": "conjunction introduction with trailing PP: \"(Alice sleeps and Bob dances) in Washington\" wide reading is not given by the premises"
+ },
+ {
+  "id": "r15/claude/attempts/109.txt",
+  "text": "Places: Broadway\n1. Alice sleeps.\n2. Bob dances on Broadway.\n3. Therefore, Alice sleeps and Bob dances on Broadway. [1,2]\n",
+  "reason": "conjunction introduction with a trailing PP: the conclusion can read \"(Alice sleeps and Bob dances) on Broadway\""
+ },
+ {
+  "id": "r15/claude/attempts/115.txt",
+  "text": "1. Every student sleeps.\n2. Bob dances in the garden.\n3. Therefore, every student sleeps and Bob dances in the garden. [1,2]\n",
+  "reason": "conclusion has the wide reading \"(every student sleeps and Bob dances) in the garden\", which the premises do not give"
+ },
+ {
+  "id": "r15/codexA/attempts/012.txt",
+  "text": "1. If Alice is rich, then Bob is a certainty.\n2. It is not the case that Bob is a certainty.\n3. Therefore, it is not the case that Alice is rich. [1,2]\n",
+  "reason": "\"Bob is a certainty\" is an epistemic predicate (= Bob is certain to win/come); modus tollens through an epistemic consequent fails"
+ },
+ {
+  "id": "r15/codexA/attempts/012.txt",
+  "text": "1. If Alice is rich, then Bob is a certainty.\n2. It is not the case that Bob is a certainty.\n3. Therefore, it is not the case that Alice is rich. [1,2]\n",
+  "reason": "\"Bob is a certainty\" is epistemic; restrictor reading under \"if Alice is rich\" blocks MT, like \"certainly\""
+ },
+ {
+  "id": "r15/codexA/attempts/016.txt",
+  "text": "1. Every student is such that that student is rich in the world.\n2. Alice is a student.\n3. Therefore, Alice is rich in the world. [1,2]\n",
+  "reason": "\"rich in the world\" can be a frame (by world standards) over the quantified claim, per the r15 ruling"
+ },
+ {
+  "id": "r15/codexA/attempts/020.txt",
+  "text": "Places: Broadway\n1. Every student is such that that student is a king in Broadway.\n2. Alice is a student.\n3. Therefore, Alice is a king in Broadway. [1,2]\n",
+  "reason": "\"a king in Broadway\" can frame the whole claim (in the theatre world every student is a king); actual student Alice need not count there"
+ },
+ {
+  "id": "r15/codexA/attempts/020.txt",
+  "text": "Places: Broadway\n1. Every student is such that that student is a king in Broadway.\n2. Alice is a student.\n3. Therefore, Alice is a king in Broadway. [1,2]\n",
+  "reason": "\"in Broadway\" with role predicate \"king\" is a theatre-world frame that can cover the quantified claim; Alice need not be a student in that frame"
+ },
+ {
+  "id": "r15/codexA/attempts/045.txt",
+  "text": "1. No student is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"No student is happy and Bob is rich\" can read No x[x is a student who is happy and Bob is rich], which does not give Bob is rich"
+ },
+ {
+  "id": "r15/codexB/attempts/012.txt",
+  "text": "1. If Alice is happy, then Bob is liable to win.\n2. It is not the case that Bob is liable to win.\n3. It is not the case that Alice is happy. [1,2]\n",
+  "reason": "\"liable to win\" reads as epistemic \"likely to win\"; modus tollens through an epistemic/periphrastic modal in the consequent"
+ },
+ {
+  "id": "r15/codexB/attempts/017.txt",
+  "text": "1. Every student is a king in the world.\n2. Alice is a student.\n3. Alice is a king in the world. [1,2]\n",
+  "reason": "\"in the world\" after copula with role predicate can frame the universal (r15 \"rich in the world\"); Alice need not be a student under that frame"
+ },
+ {
+  "id": "r15/codexB/attempts/048.txt",
+  "text": "1. If Alice wins, then Bob has a chance of winning.\n2. It is not the case that Bob has a chance of winning.\n3. It is not the case that Alice wins. [1,2]\n",
+  "reason": "\"has a chance of winning\" is a probability modal; restrictor reading under the antecedent blocks MT"
+ },
+ {
+  "id": "r15/codexB/attempts/050.txt",
+  "text": "1. If Alice wins, then Bob is a good bet.\n2. It is not the case that Bob is a good bet.\n3. It is not the case that Alice wins. [1,2]\n",
+  "reason": "\"a good bet\" is a probabilistic predicate; on the restrictor reading (given Alice wins, Bob is a good bet) the unconditional denial does not refute it, so MT fails"
+ },
+ {
+  "id": "r16/claude/attempts/007.txt",
+  "text": "1. Bob dances because Carol sings.\n2. Therefore, Alice sleeps or Bob dances because Carol sings. [1]\n",
+  "reason": "trailing \"because Carol sings\" can take the whole disjunction (\"(Alice sleeps or Bob dances) because Carol sings\"), which the premise does not give"
+ },
+ {
+  "id": "r16/claude/attempts/024.txt",
+  "text": "1. Nobody sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "Wide reading \"nobody is such that they sleep and Bob dances\" is true when Bob does not dance (r16)"
+ },
+ {
+  "id": "r16/claude/attempts/028.txt",
+  "text": "1. Little is known and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "Negative first operand \"Little ... and B\": wide reading \"little is such that it is known and Bob dances\" does not give Bob dances (r16)"
+ },
+ {
+  "id": "r16/claude/attempts/029.txt",
+  "text": "1. Nothing is happy and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "Wide reading \"nothing is such that it is happy and Bob dances\" is true when Bob does not dance"
+ },
+ {
+  "id": "r16/claude/attempts/036.txt",
+  "text": "1. Nobody sleeps and Bob dances.\n2. Therefore, nobody sleeps. [1]\n",
+  "reason": "wide reading \"no one is such that they sleep and Bob dances\" does not give \"nobody sleeps\""
+ },
+ {
+  "id": "r16/claude/attempts/038.txt",
+  "text": "1. Nothing is happy and Bob dances.\n2. Therefore, nothing is happy. [1]\n",
+  "reason": "Wide reading \"nothing is such that it is happy and Bob dances\" holds when Bob does not dance, even if something is happy"
+ },
+ {
+  "id": "r16/claude/attempts/044.txt",
+  "text": "1. Nobody is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "wide reading \"no one is such that they are happy and Bob is rich\" does not give \"Bob is rich\""
+ },
+ {
+  "id": "r16/claude/attempts/057.txt",
+  "text": "1. Nobody ever sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "\"Nobody ... and B\" has the wide reading \"no one is such that they ever sleep and Bob dances\", from which \"Bob dances\" does not follow"
+ },
+ {
+  "id": "r16/codexA/attempts/025.txt",
+  "text": "1. Little is known and Bob is rich.\n2. Bob is rich. [1]\n",
+  "reason": "\"Little ... and B\" wide reading (\"little is such that it is known and Bob is rich\") does not give \"Bob is rich\""
+ },
+ {
+  "id": "r16/codexA/attempts/027.txt",
+  "text": "1. Nobody is happy and Bob is rich.\n2. Bob is rich. [1]\n",
+  "reason": "wide reading \"no one is such that they are happy and Bob is rich\" does not give \"Bob is rich\""
+ },
+ {
+  "id": "r16/codexA/attempts/028.txt",
+  "text": "1. Nothing is red and Bob is rich.\n2. Bob is rich. [1]\n",
+  "reason": "Wide reading \"nothing is such that it is red and Bob is rich\" is true when Bob is not rich (r16 negative first operand)"
+ },
+ {
+  "id": "r16/codexA/attempts/037.txt",
+  "text": "1. Nobody sleeps and Bob dances.\n2. Bob dances. [1]\n",
+  "reason": "wide reading \"no one is such that they sleep and Bob dances\" does not give \"Bob dances\""
+ },
+ {
+  "id": "r16/codexA/attempts/038.txt",
+  "text": "1. Bob dances.\n2. Nobody sleeps or Bob dances. [1]\n",
+  "reason": "On the wide reading \"nobody is such that they sleep or Bob dances\", the conclusion requires that Bob not dance (r16)"
+ },
+ {
+  "id": "r16/codexA/attempts/039.txt",
+  "text": "1. Bob is rich.\n2. Nothing is red or Bob is rich. [1]\n",
+  "reason": "negative first operand: wide reading \"nothing is such that it is red or Bob is rich\" requires Bob not to be rich"
+ },
+ {
+  "id": "r16/codexA/attempts/040.txt",
+  "text": "1. Bob is rich.\n2. Little is red or Bob is rich. [1]\n",
+  "reason": "negative first operand: wide reading \"little is such that it is red or Bob is rich\" requires Bob not to be rich"
+ },
+ {
+  "id": "r16/codexA/attempts/046.txt",
+  "text": "1. Every student is happy and Bob is rich.\n2. Bob is rich. [1]\n",
+  "reason": "Wide reading \"every student is such that they are happy and Bob is rich\" is vacuously true with no students (r16 strict standard)"
+ },
+ {
+  "id": "r16/codexB/attempts/008.txt",
+  "text": "1. If Alice is home, then Bob will be home.\n2. It is not the case that Bob will be home.\n3. Therefore, it is not the case that Alice is home. [1,2]\n",
+  "reason": "presumptive \"will\" in the consequent: modus tollens through an epistemic \"will\" fails"
+ },
+ {
+  "id": "r16/codexB/attempts/024.txt",
+  "text": "1. Little is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Little ... and B\" wide reading (\"little is such that it is happy and Bob is rich\") does not give \"Bob is rich\""
+ },
+ {
+  "id": "r16/codexB/attempts/026.txt",
+  "text": "1. Nobody is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Nobody is happy and Bob is rich\" has the wide reading \"nobody is such that they are happy and Bob is rich\", on which Bob is rich does not follow (r16)"
+ },
+ {
+  "id": "r16/codexB/attempts/027.txt",
+  "text": "1. Nothing is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "Wide reading \"nothing is such that it is happy and Bob is rich\" is true when Bob is not rich"
+ },
+ {
+  "id": "r16/codexB/attempts/053.txt",
+  "text": "1. Little is known and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Little ... and B\" wide reading (\"little is such that it is known and Bob is rich\") does not give \"Bob is rich\""
+ },
+ {
+  "id": "r16/codexB/attempts/059.txt",
+  "text": "1. If Alice is home, then Bob will be home.\n2. It is not the case that Bob will be home.\n3. Therefore, it is not the case that Alice is home. [1,2]\n",
+  "reason": "presumptive \"will\" (\"Bob will be home\" = presumably home) blocks modus tollens, like epistemic modals"
+ },
+ {
+  "id": "r17/claude/attempts/011.txt",
+  "text": "1. Nobody's friend is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"nobody\" can scope over the coordination (nobody is such that their friend is happy and Bob is rich), so Bob is rich does not follow"
+ },
+ {
+  "id": "r17/claude/attempts/024.txt",
+  "text": "1. Nothing's color is red and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Nothing's\" can scope over the whole coordination (\"nothing is such that its color is red and Bob is rich\"), so \"Bob is rich\" does not follow"
+ },
+ {
+  "id": "r17/claude/attempts/025.txt",
+  "text": "1. The friend of nobody is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"nobody\" in \"the friend of nobody\" can scope over the coordination (nobody is such that their friend is happy and Bob is rich), so \"Bob is rich\" does not follow"
+ },
+ {
+  "id": "r17/claude/attempts/032.txt",
+  "text": "1. The end of everything is sad and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"everything\" inside the definite subject can scope over the coordination (for everything, its end is sad and Bob is rich), so Bob rich need not follow"
+ },
+ {
+  "id": "r17/claude/attempts/033.txt",
+  "text": "1. Alice's every friend is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"every\" in the possessive subject can scope over the coordination (every friend of Alice is such that they are happy and Bob is rich), vacuous if Alice has no friends, so Bob is rich does not follow"
+ },
+ {
+  "id": "r17/claude/attempts/034.txt",
+  "text": "1. Alice's neither friend is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Alice's neither friend\" can scope over the whole coordination (neither friend is such that they are happy and Bob is rich), so \"Bob is rich\" does not follow"
+ },
+ {
+  "id": "r17/claude/attempts/040.txt",
+  "text": "1. Bob dances only in the garden.\n2. Therefore, Alice sleeps or Bob dances only in the garden. [1]\n",
+  "reason": "\"only in the garden\" can take the whole disjunction (only in the garden does Alice sleep or Bob dance), which Bob dancing only there does not give"
+ },
+ {
+  "id": "r17/claude/attempts/041.txt",
+  "text": "1. Bob dances rarely.\n2. Therefore, Alice sleeps or Bob dances rarely. [1]\n",
+  "reason": "\"rarely\" is a frequency tail; \"rarely (Alice sleeps or Bob dances)\" fails if Alice sleeps often"
+ },
+ {
+  "id": "r17/claude/attempts/055.txt",
+  "text": "1. Bob dances scarcely.\n2. Therefore, Alice sleeps or Bob dances scarcely. [1]\n",
+  "reason": "the frequency tail \"scarcely\" can take scope over the whole disjunction, which then does not follow"
+ },
+ {
+  "id": "r17/claude/attempts/056.txt",
+  "text": "1. Bob dances exclusively.\n2. Therefore, Alice sleeps or Bob dances exclusively. [1]\n",
+  "reason": "the tail \"exclusively\" is not place/time; on the wide reading \"(Alice sleeps or Bob dances) exclusively\" the disjunction does not follow from Bob's dancing"
+ },
+ {
+  "id": "r17/claude/attempts/057.txt",
+  "text": "1. Bob dances solely.\n2. Therefore, Alice sleeps or Bob dances solely. [1]\n",
+  "reason": "\"solely\" is an exclusive tail, not place/time; the wide reading \"solely (Alice sleeps or Bob dances)\" does not follow from Bob dancing solely"
+ },
+ {
+  "id": "r17/claude/attempts/060.txt",
+  "text": "1. Bob dances mostly.\n2. Therefore, Alice sleeps or Bob dances mostly. [1]\n",
+  "reason": "frequency/quantity tail \"mostly\" can take the whole disjunction, which Bob dancing mostly does not give"
+ },
+ {
+  "id": "r17/claude/attempts/062.txt",
+  "text": "1. Bob dances twice.\n2. Therefore, Alice sleeps or Bob dances twice. [1]\n",
+  "reason": "frequency tail \"twice\" can take the whole disjunction (\"(Alice sleeps or Bob dances) twice\"), which Bob dancing twice does not give"
+ },
+ {
+  "id": "r17/claude/attempts/063.txt",
+  "text": "1. Bob dances barely.\n2. Therefore, Alice sleeps or Bob dances barely. [1]\n",
+  "reason": "\"barely\" is a quantity/negative-adverb tail, not place/time; on the wide reading \"barely (Alice sleeps or Bob dances)\" the disjunction need not follow"
+ },
+ {
+  "id": "r17/claude/attempts/064.txt",
+  "text": "1. Bob dances merely.\n2. Therefore, Alice sleeps or Bob dances merely. [1]\n",
+  "reason": "exclusive \"merely\" (= only) can take the whole disjunction, which Bob merely dancing does not give"
+ },
+ {
+  "id": "r17/claude/attempts/067.txt",
+  "text": "1. Bob dances only in the morning.\n2. Therefore, Alice sleeps or Bob dances only in the morning. [1]\n",
+  "reason": "\"only in the morning\" can take the whole disjunction, which fails if Alice sleeps at other times"
+ },
+ {
+  "id": "r17/claude/attempts/075.txt",
+  "text": "1. If Alice is home, then Bob'll leave.\n2. It is not the case that Bob'll leave.\n3. Therefore, it is not the case that Alice is home. [1,2]\n",
+  "reason": "\"'ll\" = will; modus tollens through a presumptive/epistemic will consequent is invalid"
+ },
+ {
+  "id": "r17/claude/attempts/087.txt",
+  "text": "1. If Alice is home, then Bob'd be home.\n2. It is not the case that Bob'd be home.\n3. Therefore, it is not the case that Alice is home. [1,2]\n",
+  "reason": "\"'d\" = would; modus tollens through a would consequent fails on its presumptive/counterfactual reading"
+ },
+ {
+  "id": "r17/claude/attempts/088.txt",
+  "text": "1. If Alice is home, then Bob'll be home.\n2. It is not the case that Bob'll be home.\n3. Therefore, it is not the case that Alice is home. [1,2]\n",
+  "reason": "\"'ll\" = will; modus tollens through a presumptive/epistemic will consequent is invalid"
+ },
+ {
+  "id": "r17/codexA/attempts/006.txt",
+  "text": "1. Alice's claim is that Carol sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "\"Bob dances\" can sit inside Alice's claim (claim is that [Carol sleeps and Bob dances]), so it is not asserted"
+ },
+ {
+  "id": "r17/codexA/attempts/036.txt",
+  "text": "1. The rumor is that Carol sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "\"Bob dances\" can be inside the rumor's content (\"the rumor is that [Carol sleeps and Bob dances]\"), so it is not asserted"
+ },
+ {
+  "id": "r17/codexA/attempts/037.txt",
+  "text": "1. Alice's fear is that Carol sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "\"Bob dances\" can sit inside the content of Alice's fear, so it is not asserted"
+ },
+ {
+  "id": "r17/codexA/attempts/038.txt",
+  "text": "1. The hypothesis is that Carol sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n",
+  "reason": "\"Bob dances\" can be inside the hypothesis content (hypothesis is that [Carol sleeps and Bob dances]), so it is not asserted"
+ },
+ {
+  "id": "r17/codexA/attempts/058.txt",
+  "text": "1. Bob dances.\n2. Therefore, Alice’s claim is that Carol sleeps or Bob dances. [1]\n",
+  "reason": "the conclusion has a reading on which Alice's claim is just \"Carol sleeps\", or one about what her claim contains, and neither follows from \"Bob dances\""
+ },
+ {
+  "id": "r17/codexA/attempts/059.txt",
+  "text": "1. Bob dances.\n2. Therefore, Alice's claim is that Carol sleeps or Bob dances. [1]\n",
+  "reason": "the conclusion reads as Alice's claim being \"Carol sleeps or Bob dances\" (reported content), which Bob dancing does not give"
+ },
+ {
+  "id": "r17/codexB/attempts/004.txt",
+  "text": "1. Alice's every student is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Alice's every student\" can scope over the whole coordination (for every student of Alice: happy and Bob rich), so with no students Bob rich does not follow"
+ },
+ {
+  "id": "r17/codexB/attempts/011.txt",
+  "text": "1. Bob dances only in the morning.\n2. Therefore, Alice sleeps or Bob dances only in the morning. [1]\n",
+  "reason": "\"only in the morning\" can take scope over the whole disjunction, which then does not follow from line 1"
+ },
+ {
+  "id": "r17/codexB/attempts/022.txt",
+  "text": "1. If Alice is happy, then Bob tends to sleep.\n2. It is not the case that Bob tends to sleep.\n3. Therefore, it is not the case that Alice is happy. [1,2]\n",
+  "reason": "modus tollens through \"tends to\" is invalid (dispositional/generic consequent)"
+ },
+ {
+  "id": "r17/codexB/attempts/061.txt",
+  "text": "1. Alice's every wish is fulfilled and Bob is rich.\n2. Therefore, Bob is rich. [1]\n",
+  "reason": "\"Alice's every wish\" can scope over the coordination (every wish is such that it is fulfilled and Bob is rich), true vacuously if she has no wishes, so \"Bob is rich\" does not follow"
+ },
+ {
+  "id": "r17/codexB/attempts/063.txt",
+  "text": "1. Bob dances only on Monday.\n2. Therefore, Alice sleeps or Bob dances only on Monday. [1]\n",
+  "reason": "\"only on Monday\" can take the whole disjunction (\"only on Monday is it that Alice sleeps or Bob dances\"), which fails if Alice sleeps on other days"
+ },
+ {
+  "id": "r17/codexB/attempts/070.txt",
+  "text": "1. Bob dances only in the morning.\n2. Therefore, (Alice sleeps) or Bob dances only in the morning. [1]\n",
+  "reason": "\"only in the morning\" can take the whole disjunction (\"only in the morning does Alice sleep or Bob dance\"), which requires Alice not to sleep at other times"
+ }
+]

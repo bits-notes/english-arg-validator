@@ -54,12 +54,15 @@ func verdictWord(valid bool) string {
 }
 
 type verdict struct {
-	Valid      bool                         `json:"valid"`
-	Verdict    string                       `json:"verdict"`
-	Argument   *validation.NumberedArgument `json:"argument,omitempty"`
-	Syntax     check                        `json:"syntax"`
-	Entailment *check                       `json:"entailment,omitempty"`
-	Catalog    string                       `json:"entailment_catalog"`
+	Mode         string                        `json:"mode"`
+	Warnings     []validation.GateWarning      `json:"warnings"`
+	Declarations *validation.DeclarationReport `json:"declarations,omitempty"`
+	Valid        bool                          `json:"valid"`
+	Verdict      string                        `json:"verdict"`
+	Argument     *validation.NumberedArgument  `json:"argument,omitempty"`
+	Syntax       check                         `json:"syntax"`
+	Entailment   *check                        `json:"entailment,omitempty"`
+	Catalog      string                        `json:"entailment_catalog"`
 	// Inert lists conclusions whose full citation set fails but a proper
 	// subset passes a known form. Local backend only; advisory.
 	Inert   []validation.InertCitationReport `json:"inert_citations,omitempty"`
@@ -71,16 +74,33 @@ func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
 
+// defaultMode is the gate mode when no --strict/--loose/--mode flag is given. Strict is the product default (v48).
+// The package's historical CLI tests pin "legacy" in TestMain (v48_testmain_test.go).
+var defaultMode = "strict"
+
 func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("english-arg-validator", flag.ContinueOnError)
 	flags.SetOutput(stderr)
+	relaxed := flags.Bool("strict-pp-relaxed", false, "internal PP measurement switch")
+	loose := flags.Bool("loose", false, "certify one reading and print it, with ambiguity warnings")
+	strict := flags.Bool("strict", false, "use strict mode (default)")
+	mode := flags.String("mode", defaultMode, "internal regression mode")
+	var vocabulary validation.Vocabulary
+	flags.Func("adverb", "declare a strict manner adverb (repeatable; comma lists accepted)", func(s string) error { vocabulary.Adverbs = append(vocabulary.Adverbs, s); return nil })
+	flags.Func("verb", "declare verb base or base:third (repeatable; comma lists accepted)", func(s string) error { vocabulary.Verbs = append(vocabulary.Verbs, s); return nil })
+	flags.Func("name", "declare names (repeatable; comma lists accepted)", func(s string) error { vocabulary.Names = append(vocabulary.Names, s); return nil })
+	flags.Func("place", "declare literal places (repeatable; comma lists accepted)", func(s string) error { vocabulary.Places = append(vocabulary.Places, s); return nil })
+	flags.Func("noun", "declare singular count nouns (repeatable; comma lists accepted)", func(s string) error { vocabulary.Nouns = append(vocabulary.Nouns, s); return nil })
+	flags.Func("adjective", "declare general adjectives, not distributive predicates (repeatable; comma lists accepted)", func(s string) error { vocabulary.Adjectives = append(vocabulary.Adjectives, s); return nil })
+	flags.Func("plural-noun", "declare plural/mass detection vocabulary (repeatable; comma lists accepted)", func(s string) error { vocabulary.PluralNouns = append(vocabulary.PluralNouns, s); return nil })
+	emitHeader := flags.Bool("emit-header", false, "print the argument with the merged declaration header")
 	paraphrase := flags.Bool("paraphrase", false, "print the certified reading of each passed step")
 	jsonOut := flags.Bool("json", false, "print machine-readable JSON")
 	prod := flags.Bool("prod", false, "check against the remote MCP endpoint configured via EAV_REMOTE_URL and EAV_REMOTE_TOOL")
 	both := flags.Bool("both", false, "check locally and against the remote endpoint; exit 3 if they disagree")
 	version := flags.Bool("version", false, "print the catalog and build version and exit")
 	forms := flags.Bool("forms", false, "list the accepted inference forms and exit")
-	quiet := flags.Bool("quiet", false, "print only the verdict (VALID or NOT CERTIFIED; DIVERGENT with --both on disagreement)")
+	quiet := flags.Bool("quiet", false, "print the verdict plus any declaration summary/warnings (DIVERGENT with --both on disagreement)")
 	flags.Usage = func() {
 		fmt.Fprintln(stderr, `usage: english-arg-validator [--json|--quiet] [--prod|--both] [file|-]
 
@@ -88,6 +108,12 @@ Reads a numbered argument (file, or stdin) in the gate's format:
   1. Premise statement.
   2. Another premise.
   3. Therefore, conclusion. [1,2]
+
+Optional Names:, Places:, Nouns:, Adjectives: and Plural nouns: headers precede line 1.
+Entries are alphabetic tokens, optionally hyphenated, separated by commas.
+Declarations extend vocabulary only; closed words and semantic lists stay closed.
+Use --emit-header [declaration flags] FILE to save a self-contained argument.
+Unused declarations produce warnings.
 
 Derived steps require terminal citations. Therefore, So, Thus, and Hence are
 optional leading markers (case-insensitive, with an optional comma).
@@ -97,10 +123,31 @@ This is deliberate and will not change: if two wordings mean the same thing,
 state that as a premise.
 
 Exit 0 valid, 1 invalid, 2 error, 3 local/remote divergence (--both).`)
-		flags.PrintDefaults()
+		help := flag.NewFlagSet("help", flag.ContinueOnError)
+		help.SetOutput(stderr)
+		flags.VisitAll(func(f *flag.Flag) {
+			if f.Name != "mode" && f.Name != "strict-pp-relaxed" {
+				help.Var(f.Value, f.Name, f.Usage)
+			}
+		})
+		help.PrintDefaults()
 	}
 	if err := flags.Parse(args); err != nil {
 		return exitError
+	}
+	if *loose && *strict {
+		fmt.Fprintln(stderr, "--loose and --strict cannot be combined")
+		return exitError
+	}
+	if *mode != "strict" && *mode != "loose" && *mode != "legacy" {
+		fmt.Fprintln(stderr, "unknown gate mode:", *mode)
+		return exitError
+	}
+	if *loose {
+		*mode = "loose"
+	}
+	if *strict {
+		*mode = "strict"
 	}
 	if *version {
 		fmt.Fprintf(stdout, "entailment gate catalog %s (%s)\n", validation.EntailmentGateCatalogVersion, localVersion())
@@ -143,12 +190,35 @@ Exit 0 valid, 1 invalid, 2 error, 3 local/remote divergence (--both).`)
 		return exitError
 	}
 
+	if *emitHeader {
+		emitted, r := validation.EmitDeclarationHeader(argument, vocabulary)
+		if *mode == "strict" {
+			emitted, r = validation.EmitStrictDeclarationHeader(argument, vocabulary)
+		}
+		if !r.Passed {
+			fmt.Fprintln(stderr, r.Message)
+			return exitInvalid
+		}
+		fmt.Fprint(stdout, emitted)
+		return exitValid
+	}
+	if *relaxed && (*prod || *both) {
+		fmt.Fprintln(stderr, "--strict-pp-relaxed is a local measurement switch")
+		return exitError
+	}
+	// Carry CLI settings over the same header-based contract as library/remote callers.
+	for i, words := range [][]string{vocabulary.Names, vocabulary.Nouns, vocabulary.Adjectives, vocabulary.PluralNouns, vocabulary.Places, vocabulary.Verbs, vocabulary.Adverbs} {
+		if len(words) > 0 {
+			argument = []string{"Names", "Nouns", "Adjectives", "Plural nouns", "Places", "Verbs", "Adverbs"}[i] + ": " + strings.Join(words, ", ") + "\n" + argument
+		}
+	}
+	_, _, declarations, _ := validation.ParseDeclarations(argument, validation.Vocabulary{})
 	var verdicts []verdict
 	if !*prod || *both {
-		verdicts = append(verdicts, checkLocal(argument, !*quiet))
+		verdicts = append(verdicts, checkLocalOptions(argument, !*quiet, *mode, *relaxed))
 	}
 	if *prod || *both {
-		remote, err := checkProd(remoteURL, remoteTool, argument)
+		remote, err := checkProd(remoteURL, remoteTool, argument, *mode)
 		if err != nil {
 			fmt.Fprintln(stderr, "english-arg-validator: remote check failed:", err)
 			return exitError
@@ -157,6 +227,9 @@ Exit 0 valid, 1 invalid, 2 error, 3 local/remote divergence (--both).`)
 	}
 
 	for i := range verdicts {
+		if *mode != "strict" {
+			verdicts[i].Declarations = declarations
+		}
 		verdicts[i].Verdict = verdictWord(verdicts[i].Valid)
 	}
 	divergent := len(verdicts) == 2 && !sameVerdict(verdicts[0], verdicts[1])
@@ -176,9 +249,13 @@ Exit 0 valid, 1 invalid, 2 error, 3 local/remote divergence (--both).`)
 		case divergent:
 			fmt.Fprintln(stdout, "DIVERGENT")
 		case verdicts[len(verdicts)-1].Valid:
-			fmt.Fprintln(stdout, verdictValid)
+			fmt.Fprintln(stdout, verdictStatus(verdicts[len(verdicts)-1]))
 		default:
 			fmt.Fprintln(stdout, verdictNotCertified)
+		}
+		printDeclarations(stdout, declarations)
+		for _, v := range verdicts {
+			printLooseReadings(stdout, v)
 		}
 	} else {
 		// The verdict line always comes first, so `head -1` is the verdict.
@@ -187,7 +264,7 @@ Exit 0 valid, 1 invalid, 2 error, 3 local/remote divergence (--both).`)
 				fmt.Fprintln(stdout)
 			}
 			printVerdict(stdout, v)
-			if *paraphrase {
+			if *paraphrase && v.Mode != "loose" {
 				printParaphrases(stdout, v)
 			}
 		}
@@ -240,14 +317,29 @@ func readInput(path string, stdin io.Reader) (string, error) {
 }
 
 // checkLocal runs syntax validation before checking transparent entailment.
-func checkLocal(argument string, wantNotes bool) verdict {
+func checkLocal(argument string, wantNotes bool, modes ...string) verdict {
+	mode := defaultMode
+	if len(modes) > 0 {
+		mode = modes[0]
+	}
+	return checkLocalOptions(argument, wantNotes, mode, false)
+}
+func checkLocalOptions(argument string, wantNotes bool, mode string, relaxed bool) verdict {
 	ctx := context.Background()
-	syntax := validation.Validate(ctx, validation.BuiltinSpec(validation.BuiltinNumberedArgumentSyntax), argument)
+	spec := validation.BuiltinSpec(validation.BuiltinNumberedArgumentSyntax)
+	spec.Options, _ = json.Marshal(map[string]string{"mode": mode})
+	syntax := validation.Validate(ctx, spec, argument)
 	result := verdict{
-		Syntax:  check{Passed: syntax.Passed, Message: syntax.Message, Details: syntax.Details},
-		Catalog: validation.EntailmentGateCatalogVersion,
-		Backend: "local",
-		Version: localVersion(),
+		Mode:     mode,
+		Warnings: []validation.GateWarning{},
+		Syntax:   check{Passed: syntax.Passed, Message: syntax.Message, Details: syntax.Details},
+		Catalog:  validation.EntailmentGateCatalogVersion,
+		Backend:  "local",
+		Version:  localVersion(),
+	}
+	result.Declarations, _ = syntax.Details["declarations"].(*validation.DeclarationReport)
+	if warnings, ok := syntax.Details["warnings"].([]validation.GateWarning); ok {
+		result.Warnings = warnings
 	}
 	if !syntax.Passed {
 		return result
@@ -255,7 +347,11 @@ func checkLocal(argument string, wantNotes bool) verdict {
 	if parsed, r := validation.ParseScopedNumberedArgumentAllowingNoConclusions(argument); r.Passed && parsed.HasSubproofs() {
 		result.Argument = &parsed
 	}
-	_, entailment := validation.CheckEntailmentGate(argument, validation.EntailmentGateOptions{StrictNotes: wantNotes})
+	report, entailment := validation.CheckEntailmentGate(argument, validation.EntailmentGateOptions{Mode: mode, StrictNotes: wantNotes, StrictPPRelaxed: relaxed})
+	result.Warnings = report.Warnings
+	if mode == "loose" {
+		attributeSyntaxWarnings(&result)
+	}
 	result.Entailment = &check{Passed: entailment.Passed, Message: entailment.Message, Details: entailment.Details}
 	result.Valid = entailment.Passed
 	if !result.Valid {
@@ -311,14 +407,18 @@ func localVersion() string {
 	return "english-arg-validator@" + revision
 }
 
-func checkProd(remoteURL, remoteTool, argument string) (verdict, error) {
+func checkProd(remoteURL, remoteTool, argument string, modes ...string) (verdict, error) {
+	mode := defaultMode
+	if len(modes) > 0 {
+		mode = modes[0]
+	}
 	body, err := json.Marshal(map[string]any{
 		"jsonrpc": "2.0",
 		"id":      1,
 		"method":  "tools/call",
 		"params": map[string]any{
 			"name":      remoteTool,
-			"arguments": map[string]string{"argument": argument},
+			"arguments": map[string]string{"argument": argument, "mode": mode},
 		},
 	})
 	if err != nil {
@@ -378,6 +478,17 @@ func checkProd(remoteURL, remoteTool, argument string) (verdict, error) {
 	}
 	result.Backend = "prod"
 	result.Version = "remote validate endpoint (live)"
+	// An older remote endpoint has legacy semantics and no mode metadata.
+	// Do not silently present its verdict as a loose certificate.
+	if result.Mode == "" {
+		result.Mode = "legacy"
+	}
+	if mode == "loose" && result.Mode != "loose" {
+		return verdict{}, fmt.Errorf("remote endpoint did not confirm loose mode (reported %s)", result.Mode)
+	}
+	if result.Warnings == nil {
+		result.Warnings = []validation.GateWarning{}
+	}
 	return result, nil
 }
 
@@ -424,9 +535,21 @@ func stepsOf(c *check) []stepReport {
 	return steps
 }
 
+func printDeclarations(w io.Writer, d *validation.DeclarationReport) {
+	if d == nil {
+		return
+	}
+	fmt.Fprintln(w, d.Summary())
+	if len(d.Unused) > 0 {
+		fmt.Fprintln(w, "warning: unused declarations: "+strings.Join(d.Unused, ", "))
+	}
+}
+
 func printVerdict(w io.Writer, v verdict) {
-	status := verdictWord(v.Valid)
+	status := verdictStatus(v)
 	fmt.Fprintf(w, "%s  (gate catalog %s; %s %s)\n", status, v.Catalog, v.Backend, v.Version)
+	printLooseReadings(w, v)
+	printDeclarations(w, v.Declarations)
 	if !v.Syntax.Passed {
 		fmt.Fprintf(w, "syntax: FAIL: %s\n", v.Syntax.Message)
 		return
@@ -451,6 +574,9 @@ func printVerdict(w io.Writer, v verdict) {
 		}
 		if step.Passed {
 			fmt.Fprintf(w, "step %d [%s]: ok: %s\n", step.Step, cites, step.Form)
+			for _, note := range step.Notes {
+				fmt.Fprintf(w, "  note [%s] %s: %s\n", note.ID, note.Name, note.Why)
+			}
 			continue
 		}
 		fmt.Fprintf(w, "step %d [%s]: FAIL: nearest form %s: %s\n", step.Step, cites, step.NearestForm, step.Mismatch)

@@ -50,8 +50,10 @@ func TestClauseCandidateEnumeration(t *testing.T) {
 }
 
 func TestEntailmentSchemaCatalogPositiveAndNegative(t *testing.T) {
-	// Explicit v44 refusal list; original case texts remain in the table below.
+	// Explicit v44 and v47.1 refusal list; original case texts remain in the table below.
 	refused := map[string]strictRefusal{
+		// v47.1: ordinary conditionals do not license chaining.
+		"TestEntailmentSchemaCatalogPositiveAndNegative/hypothetical_syllogism_positive": {"cond.hypothetical_syllogism", "cond.hypothetical_syllogism"},
 		// scope.clause_start: an inspected operand lacks the admitted clause-start shape.
 		"TestEntailmentSchemaCatalogPositiveAndNegative/conjunction_introduction_positive": {"scope.clause_start", "move the operator into each clause"},
 		// scope.clause_start: an inspected operand lacks the admitted clause-start shape.

@@ -1,12 +1,11 @@
-# Entailment Gate — Coverage and Known Limits (catalog v46.5)
+# Entailment Gate — Coverage and Known Limits (catalog v48.0)
+
+<!-- Current release: see the v48 section, docs/strict-grammar.md and the CLI modes. Earlier release notes below are historical. -->
 
 **Type:** reference
-**Status:** current as of catalog v46.5
+**Status:** current as of catalog v48.0
 
-Coverage claim: complete for propositional logic and for function-free
-first-order logic with identity, within a controlled English (sentences with one
-reading); a bounded finite-model oracle tests that the checker never accepts an
-invalid argument; this is not proved.
+Coverage is the controlled-English catalog fragment. v47.1 treats ordinary if separately from material implication; factual propositional and extensional quantifier rules remain available. Bounded model tests do not prove completeness or soundness for unrestricted ordinary conditionals.
 
 
 The gate checks whether each step of a numbered argument is an instance of a
@@ -26,7 +25,10 @@ whenever a catalog version changes coverage.
 - **Monadic and flat n-place first-order logic.** every/some/no over one-place
   predicates, two-place relations with a quantifier on either side and both
   scope readings checked (v17), extended to n-place atoms (v22), universal generalization and existential
-  elimination with fresh-name checks (v14/v17).
+  elimination with fresh-name checks (v14/v17). Since v47, the public gate
+  requires explicit binders for mixed quantifier order except the v47.5
+  every/each/all-first convention; v47.3 admits literal quantified object
+  domains. The legacy inference engine does not bypass the remaining guards.
 - **Identity:** substitution (blocked inside that-clauses and modal/deontic
   contexts), symmetry, reflexivity.
 - **Basic modal logic (system T):** possibility introduction, duality,
@@ -579,7 +581,7 @@ conjunct and the binding in force; diagnostics select the branch with most
 matched conjuncts, deterministically. Exceeding the bare-and conjunct limit
 reports `antecedent has N conjuncts; the limit is 10`.
 
-`U`, `V`, and `W` join `X`, `Y`, and `Z` for schematic conditional instantiation.
+`U`, `V`, and `W` join `X`, `Y`, and `Z` for schematic instantiation of a premise.
 The original alphabet is tried first, preserving old certificates that use the
 new letters literally. Otherwise the extended alphabet requires the same
 binding everywhere and forbids an unbound consequent variable. This extension
@@ -698,7 +700,7 @@ v28.2 had no form for "unless", so the Formalizer could not certify a repair tha
 kept a statute's wording ("Any filing received after the statutory deadline is
 untimely unless the court granted an extension"; review fixture domain-legal-01
 failed with repaired verdict `non_atomic`). v29 adds two forms on the weak reading,
-`P unless Q` = `if it is not the case that Q, then P` (equivalently `P or Q`):
+`P unless Q` = `if it is not the case that Q, then P` (which entails `P or Q`, but is not equivalent to it):
 
 - `unless elimination`: `P unless Q` (or `Unless Q, P`), `It is not the case that Q` ⊢ `P`;
 - `unless conversion`: `P unless Q` ⊣⊢ `If it is not the case that Q, then P`.
@@ -1419,7 +1421,7 @@ an allowed term; put the entire description in X or write it literally.
 - **`identity.constant_sides` — Constant identity sides.** Pronouns can shift referent and quantities need not identify one object. Rewrite: Name the thing, or use 'the dog' on each side.
 - **`identity.extensional_context` — Closed extensional identity contexts.** An unlisted predicate may describe an intensional role under which co-referring names cannot be exchanged. Rewrite: State the substituted claim as a premise.
 - **`slot.letter_in_name` — Letters adjacent to names.** A schematic letter may be a literal component of Model U or Malcolm X. Rewrite: Use a variable away from names, or write the name out.
-- **`term.inflection_verbatim` — Verbatim noun inflection.** A plural surface may not denote instances of the stem guessed by deleting its suffix. Rewrite: Write the rule with singular 'every N' (Every dog is wet).
+- **`term.inflection_verbatim` — Verbatim noun and verb inflection.** A plural surface may not denote instances of the stem guessed by deleting its suffix. Instantiation must also preserve the premise verb form; singular every/each subjects cannot use a bare base verb unless it is also a past form. Rewrite: Write the rule with singular 'every N' (Every dog is wet). Keep the verb exactly as in the premise (Alice cut the paper).
 
 All nine switches are on by default. A10/A22 are covered by description shape and one-type checking; A15 by subject-only EG; A16 by named EG witnesses; A17 by numeral terms; A18 by constant identity sides; A19 by extensional identity contexts; A20 by name-adjacent letters; A05 by verbatim inflection.
 
@@ -1676,3 +1678,1068 @@ The v46.2 brief's weather/expletive refusal was too broad. Dummy “it” has no
 `term.indefinite_singular` refuses a/an noun phrases as individual constants across statements, including instantiation, FOL, counting and ambiguous indefinite quantifier readings. Predication and verbatim propositional steps are unchanged.
 
 `scope.mixed_andor` now treats a `both ... and` or `either ... or` frame as marking only its own connective. `Both A and B or C` is refused; write `Both A and either B or C`, or parenthesize. Likewise, an either-frame needs an inner `both ... and` or parentheses around a conjunction. This applies recursively in premises, conclusions, conditionals, negations and modal scopes. Before v46.5 the docs gave `Both A and B or C` as the grouped repair; that form is now refused.
+
+## v47.0
+
+The 23 closed `amb.*` families in [the rule catalog](rules.md#v470-known-ambiguity-refusals) are refused throughout otherwise valid arguments, including verbatim reuse and unused premises. Existing refusals keep priority. Mixed quantifier order and quantified object domains must be explicitly scoped; modal flavour, generic force and plural cardinality require explicit wording. The bounded recognizers union relation candidates and do not select a reading. See the catalog for every boundary and the nine documented known limits. Family rewrites can overlap other ambiguity rules.
+
+## v47.1
+
+Ordinary-if certificates now follow the [conditional restriction catalog](rules.md#v471-ordinary-english-conditional-restrictions). This covers legacy and FOL rules, counting/description clients, notation conversions, expanded bridges, surface retries and necessitation. Same-antecedent conditional proof replays only actual dependencies and preserves derived-import provenance. Internal categorical restrictors remain material and cannot be converted to indicative if. Barbara and conditional-family UI + plain MP remain valid. No completeness is claimed for nested, Boolean, modal or quantified conditional embeddings.
+
+## v47.2
+
+Writer-declared vocabulary extends names, singular count nouns and general
+adjectives; declared plural/mass nouns only tighten detection. Headers and
+repeatable CLI flags share the library parser and evaluation-local vocabulary.
+`--emit-header` makes flag settings portable. Used declarations appear in text,
+paraphrases and JSON; unused entries warn. Five `decl.*` vetoes reject malformed
+entries, closed/excluded vocabulary, singular/plural conflicts, plural-name
+smuggling and lowercase common-word/name collisions. All semantic lists and
+existing pronoun, indefinite, ambiguity and strict-if guards remain active.
+
+`v472_declarations_test.go` covers the public API, builtin JSON options,
+case/union rules, invalid and late headers, fences, noun/adjective extensions,
+plural detection, safety vetoes, warnings and concurrent isolation. CLI tests
+exercise flags, JSON, paraphrases, quiet output and emitted-header round trips.
+`testdata/v472_probes.json` supplies portable acceptance/refusal probes, run by
+`TestV472Probes`. The v47 baseline bar remains 273/273. Full host tests and
+corpus/mutant sweeps are release checks, not claimed as executed in this run.
+
+Release integration follow-ups are recorded in
+[v47.2 integration](v47.2-integration.md): the hosting application vendor update, site display,
+and the declaration-aware attacker brief for counted confidence-bar rounds.
+
+### v47.2: schematic instantiation of a premise
+
+The appended 122nd schema certifies an instance of one supplied schematic
+premise in any frame, including an if-frame or an "every situation in which"
+frame. It replaces all U..Z occurrences consistently
+with singular terms, preserving literal quantifiers, frame words, connectives,
+grouping and order. Real quantified objects cannot be instantiated by this
+schema; the existing v38 extensional-object check still governs that inference.
+Existing term allowlists, declarations, ambiguity and nested-conditional
+refusals remain active. See the executable examples in
+[rules.md](rules.md#schematic-instantiation-of-a-premise).
+
+Conditional proof over a contingent fact remains a documented limit:
+`B ⊢ if A then B` is refused under `cond.conditional_proof`, as tested by
+`TestV472ConditionalProofContingentLimit`. Instantiating a conditional family
+does not license chaining or discharge over imported facts.
+
+The closed `instance.capture` guard applies before term-admissibility checks to
+both general premise instances and their conditional-instance subset. It
+refuses substituted demonstratives (`that`, `this`, `those`, `these`), `such`
+(including `is such that`), pronouns and possessives, `the same`, and gate-defined
+schematic variables U..Z. Under an explicit `is such that` scaffold, introduced
+quantifier/binder words are also refused. Literal frame anaphors are not
+substitutions. The refusal explains the capture risk and asks the author to
+"use a term that stands alone (a name or a self-contained description)".
+`TestV472InstanceCapture` covers the Singer-frame near-misses, the conditional
+path, scaffold re-scoping, and valid name/declared-name/description controls;
+`TestV472InstanceCaptureWordBoundaries` checks whole-word and variable boundaries.
+Executable capture near-misses appear in rules.md. This is a conservative
+closed lexical guard, not general natural-language binding resolution.
+
+## v47.2.1
+
+Individual terms on non-copular/copular UI, positive/negative relational UI,
+multi-slot UI, FOL UI, relative clauses, relational scope conversion and its
+notation/FOL fallbacks, existential witnesses, universal MT, counting uniqueness
+and description instantiation share the existing quantity/partitive and
+plural/mass exclusions. They do not add schematic name-evidence requirements.
+Arbitrary and lowercase names remain available; schematic MP, #3 premise
+instantiation and identity checks retain their full admission policy.
+
+`term.verb_number` distinguishes is/are, was/were, has/have and does/do in
+matched clauses. Ground FOL conversion preserves copula number. Retained
+non-copular UI and quantified class-conversion agreement are restricted to
+unambiguous heads, with invariant noun knowledge centralized in the lexicon.
+See the v47.2.1 rules notes for the complete retained-conversion list.
+
+Regression coverage includes both r2/codexB fish attempts (041 and 061), both
+directions of all four auxiliary pairs, conditional-antecedent matching,
+internal FOL readings below the ambiguity gate, invariant noun controls, and
+literal dog reiteration. The required v47/v46.1/v46.5 selection, unchanged docs
+examples and golden, 39 + 6 attempts, and 273-case external bar are checked.
+The workspace v4721b result report records the separate legacy inflection audit.
+
+## v47.3
+
+Conjunction elimination and conjunct splitting now require a recognized complete
+final predicate endpoint for an unparenthesized conjunction with two finite
+predicates. The `amb.conjunction-modifier` allowlist covers closed copular,
+intransitive and transitive frames, with narrow scoped extensions documented in
+[rules.md](rules.md#v473-conjunction-endpoint-allowlist-m). Trailing adjuncts such
+as “on paper” need explicit scope; vocabulary declarations cannot extend this
+grammar. Parenthesized conjuncts and the existing catalog rewrite hints retain
+their scoped handling. This conservative grammar also refuses unrecognized
+endpoints without asserting that every excluded string is ambiguous.
+
+Every-other, kind predicates, and deontic MP/MT retain their previous handling:
+premises are read literally, and a false premise is not itself a hole. Deontic
+detachment is certified on the narrow-scope reading by pb's ruling; the wide,
+information-sensitive/restrictor, and contrary-to-duty/dyadic readings remain
+known limits, detailed alongside the comparison-class limit in rules.md.
+
+## v47.4
+
+Inner conjunct boundaries now receive the endpoint allowlist check, closing
+set-off hedge escapes without changing explicitly parenthesized conjunct scope.
+Declarations cannot turn existing adverb/hedge or modifier-frame vocabulary
+into names, nouns or adjectives. Counting determiners now participate in
+`amb.quantifier-order`; explicit binder scaffolds and commuting universals
+remain admissible. Both narrow and wide counting hint rewrites pass the gate;
+the narrow rewrite supports universal instantiation. See the v47.4 rules notes
+and `TestV474R4Attempts`, `TestV474Controls`, `TestV474HintRewrites`.
+
+## v47.5
+
+The v47.4 adverb/hedge/modifier-frame extension of `decl.closed_word` is removed
+(pb ruling: declarations are trusted stipulations). The original closed-class
+declaration vetoes remain, and set-off declared hedges are still refused by the
+conjunct-boundary rule.
+
+Every/each/all-first noun phrases (including all the N) now take widest scope
+within their predicates: "Every X is Y" is read as "for each X, that X is Y".
+The existing instantiation and distribution routes cover quantities, raising
+frames and same/different predicates under this convention. Successful uses
+carry `note.every_wide_scope` in text and JSON with a for-each paraphrase and
+an explicit `is such that` rewrite. Plain all-universal predicates need no note.
+This does not infer a common object for everyone or expand the catalog's
+supported class/term shapes. Non-universal-first mixed binders, quantifier
+negation, indefinite-singular objects and plural/class mismatches remain
+refused; explicit scaffolds retain their previous checks.
+
+## v47.6
+
+Non-copular universal instantiation now requires the premise verb form verbatim,
+including with a singular every/each subject. The every-N agreement fallback
+no longer accepts `cut` → `cuts`, `put` → `puts`, `hurt` → `hurts`, `read` →
+`reads`, `set` → `sets`, or ungrammatical `walk` → `walks`. This is a tightening
+only; existing verb-alternation refusals remain refused. The existing
+`term.inflection_verbatim` rule covers both noun and verb inflection. Its hint
+is: keep the verb exactly as in the premise ("Alice cut the paper").
+
+Verbatim past `cut`/`put` and present `walks` remain accepted. Verbatim
+`Every student read exactly one book` → `Alice read exactly one book` remains
+accepted with the every-first scope advisory. `validation/v476_test.go` covers
+all brief fences, declared `glorp`, all five r6 TENSE attempts, the shared
+all-N route, and regular/irregular inflections from the former fallback.
+
+Part b also refuses verbatim instances of agreement-error universals:
+`Every student walk the dog` and `Each student walk the dog` cannot license
+`Alice walk the dog`. `term.inflection_verbatim` now asks for a singular verb
+("Every student walks the dog") or a past form ("Every student walked the dog").
+The check uses explicit base/singular/past entries in
+`validation/lexicon/verb_forms.go`; unknown verbs are not inferred by suffix.
+It covers the non-copular, relational, scope-expanded, counting and schematic
+premise-instance paths. Copular scaffolds are not themselves malformed
+non-copular subjects; original premises are checked before their scope readings
+can bypass the restriction. Base/past homographs and modal/do auxiliaries are
+exempt. Modal refusal remains `amb.modal-flavour`.
+
+Part c adds exactly `never`, `rarely`, `seldom`, `hardly`, `scarcely`, and
+`barely` to `amb.quantifier-negation` for every/each/all-first residual scopes.
+The shared ambiguity guard covers premises and conclusions, independent of
+inference route. Explicit scope remains available: `Every student is such that
+that student never sleeps`. Lexical negatives (`fails to sleep`, `is unable to
+sleep`) and name-subject repetition remain valid; existing scope advisories
+are unchanged. This is a refusal-only addition, with no catalog version bump.
+`TestV476NegativeAdverbs` covers all six words, quantifier boundaries, repetition,
+conjunction elimination, instantiation, and the valid controls;
+`TestV476R6NegativeAdverbAttempts` covers all seven supplied r6 cases.
+
+## v47.7
+
+Four tightening-only checks cover non-allowlisted letters, unknown near-function
+word spellings, the closed predicate-adverb vocabulary on universal
+instantiation/distribution, and plural all/all-the number-invariant subjects.
+The 33 brief fences and seven r7 attempts are embedded in
+`validation/testdata/v477_fences.json`, exercised by `validation/v477_test.go`.
+Accented Latin names, single-script words in non-confusable scripts (東京,
+서울; Greek and Cyrillic stay refused), harmless symbols, the explicit scope
+scaffold, `hardly/scarcely/barely any` and
+`just/only/exactly + numeral` remain supported (`validation/v477b_test.go`).
+Unknown lexical predicates can now require declarations or an explicit scope
+scaffold; this is a deliberately bounded register rather than general English
+spellchecking or part-of-speech inference. Corpus costs, changed assertions and
+route coverage are recorded in [v47.7 validation](v47.7-validation.md).
+
+## v47.8
+
+Whole-input NFC character checking now precedes parsing, including declaration
+lines. Invisible controls and residual combining marks are refused under
+`input.disallowed_character`; unsupported letters retain their earlier ID.
+Normalization never grants a proof that fails with the original spelling.
+
+All/all-the subjects are plural without a noun catalog. The shared matcher and
+post-certificate guard apply this to relational, n-place, schematic and
+distribution routes. Every/each behavior is unchanged.
+
+The historical every-first adverbial/PP lists are superseded by v47.9 below.
+All r8 probes remain embedded in `validation/v478_test.go`. Other v47.8 checks
+are unchanged; see [v47.8 validation](v47.8-validation.md) for their inventory.
+
+## v47.8.1
+
+All declaration lists now reject accent/case lookalikes and single-edit spellings
+of closed function words, including hyphen components (`ńot-happy`). Short
+function words require exact normalized matches. Existing closed-word refusals
+keep their IDs. The guard adds no inference forms or accepted spellings: catalog
+size remains 122. See [v47.8.1 validation](v47.8.1-validation.md) for the exact
+assertion changes, declaration-line inventory and the pre-existing `Noa` refusal.
+
+## v47.9
+
+Every/each/all/all-the-first predicates consumed by any predicate-matching or
+composing route must be bare: verb plus its own arguments. This covers universal
+syllogism, contraposition, distribution, schematic, relational and n-place
+routes. Whole-clause propositional reuse and name subjects are unchanged.
+
+Supported arguments are direct objects, copular adjectives/NPs, passive
+by-agents, closed governed/recipient/adjective PPs, and the already supported
+raising/control and participial infinitives with recursively bare VPs.
+Predicate-NP relatives now require the closed shapes below; subject restrictors
+retain their previous handling. The existing lexical guard remains;
+listed PP frames do not grant new lexical permissions.
+
+Leftover adverbs, adverbial PPs (including previously allowed locative/temporal
+ones), hedges and subordinate clauses receive `amb.every_trailing_modifier`.
+The hint is `state the scope: "Every N is such that that N …"`. Negative scope
+keeps `amb.quantifier-negation`. The explicit-scope placeholder now contains
+letters only and no longer fabricates a numeral for `amb.bare-cardinality`.
+
+The passive by-agent and placeholder repairs, plus the four fix-pass argument
+shapes below, are authorized new acceptances. Conditional scaffolds and scaffold syllogisms that rename the bound
+class stay refused. The 19 brief fences, nine byte-pinned r9 attempts and five
+addendum fences are in `validation/testdata/v479_fences.json`. All r8 fixtures
+remain refused. See [v47.9 validation](v47.9-validation.md) for changed assertions,
+complete route inventory, writer costs and the bounded corpus audit. The full
+13k-file host sweep remains unmeasured.
+
+### v47.9 fix-pass coverage
+
+The lead's fix pass defines five closed shapes:
+
+1. Any sequence of lexical or declared adjectives may precede a noun head and
+   compound nouns. Dual noun/adjective readings do not end the modifier scan
+   early (`a mere muddy clothing action`). The existing reviewed adjective-base
+   inventory supplies nominal modifier evidence too. This does not allow a
+   sentence adverb before the verb.
+2. A copular adjective may have one immediately preceding degree adverb, also
+   on each coordinated adjective (`very happy and extremely tired`). The closed
+   list is **very, extremely, quite, rather, highly, fairly, slightly, somewhat,
+   completely, entirely, fully, totally, wholly, utterly, deeply, too, purely**.
+   This reuses the existing degree register (including `purely`) and adds the
+   lead's listed copular forms. Probably, possibly, generally, usually, mostly,
+   supposedly and morally are excluded. Post-complement and pre-verbal degree
+   adverbs remain refused.
+3. A copula may take one PP complement: preposition plus a complete NP. The
+   prepositions are **in, on, at, under, over, near, inside, outside, behind,
+   beside, between, among, within, with, without, into, from, of, above, below**.
+   Known sentence-hedge PPs from `frameAdverbialPhrases`, plus `in the main`,
+   cannot be copular complements or be swallowed as nominal attachments.
+   `is in our power` passes; `is in the garden in the main` refuses.
+4. A copula plus an existing infinitival-governor adjective or past participle
+   may take `to` plus a recursively bare VP. Participle evidence is `-ed`, or
+   adjective-lexicon membership plus registered verb/closed irregular-participle
+   evidence. `is permitted to enter the archive` passes; its `in the main`
+   extension refuses. An arbitrary adjective does not license an infinitive.
+5. Predicate-NP relatives are checked. Subject relatives (`who/which/that` +
+   VP) require a bare VP. Object relatives (`whom/which/that` + NP + registered
+   transitive verb, or NP + governed verb/preposition) must consume everything.
+   The object-relative grammar uses the existing transitive and governed lists;
+   it does not infer missing arguments in arbitrary clauses. Ruling 5b also
+   admits pied-piped predicate relatives: one `v479NominalPrepositions`
+   preposition plus `which`/`whom`, a complete subject NP, and a recursively
+   checked bare VP consuming the rest. `a sample in which the inhibitor
+   blocked the enzyme` and `a person with whom the mayor works` are supported;
+   an `in the main` tail still refuses. Other shapes refuse. Subject-NP
+   restrictor relatives retain their previous handling and opaque early return.
+
+Ruling 5 deliberately changes VALID to REFUSED: a relative cannot conceal
+`reads books in the main`. It also supersedes the earlier addendum's exemption
+for a predicate class such as `person who is happy in the garden`. The subject
+restrictor in `Every person who is happy in the garden is rich` is unchanged.
+
+Fix pass 3 (ruling 5c) covers predicate-NP `P which/whom` followed by one
+balanced parenthesized group ending the predicate, including nested truth
+wrappers. The three fix3 fences pin the nested wrapper, simple bracketed body,
+and refused trailing `in the main`. Boundary tests cover both relative markers,
+multiple groups, and unbalanced parentheses. Bracket contents bypass only the
+bare-predicate grammar; independent gate guards remain active.
+
+## v47.9.1
+
+Passive by-agent NPs use a closed determiner/possessive/numeral, proper-name,
+or object-pronoun allowlist intersected with the existing complete NP grammar.
+Calendar names cannot serve as proper-name agents. The 16 lead fences are
+pinned in `v4791_fences.json`: only 8, 9, 10, 11, and 14 change from VALID to
+REFUSED (`by Monday`, `by accident`, `by default`, `by the way`, `by December`),
+all with `amb.every_trailing_modifier`, per the corrected lead ruling.
+The `by them` fence retains its independent cross-statement pronoun refusal.
+Direct tests cover all seven object pronouns, plural/numeral agents, declared
+name evidence, calendar exclusions, bare nouns, and fixed-phrase controls.
+
+Verification before the head-exclusion addendum: `go test ./validation -run 'V479|ByAgent'
+-vet=off` passed (0.492s), the CLI built successfully, and all 16 fences were
+checked with `workspace/cli-v4791 --json FILE`: four newly refused, zero newly
+valid. The full suite remains for the host run.
+
+The head-exclusion addendum adds nine fences (entries 17–25 in the same
+fixture file). Addendum fences 4 and 5 (`by the dozen`, `by the book`) change
+to REFUSED; the other seven retain their recorded verdicts. Original fence 11
+(`by the way`) also changes to REFUSED under the corrected lead ruling.
+The closed list is checked against the last noun, or the noun immediately
+before an `of` complement, in lowercase/as-written or singular form. Direct
+head-check tests cover lexically absent heads, plurals, `of` complements,
+non-head words, and preservation of proper-name agents.
+
+Addendum verification: `go test ./validation -run 'V479|ByAgent' -vet=off`
+passed (0.586s); the CLI rebuilt successfully and all 25 fences matched their
+targets with zero newly valid fences. Relative to a8f320b, only `by the way`,
+`by the dozen`, and `by the book` change among these fences. No full suite ran.
+
+### v47.9.1 STOP fix: subject-restrictor refusals
+
+The bypass originated in **ea5ce3861095ff6c7030f5c8ba056dd71fba70f5**
+(`Apply five closed bare-predicate shape rulings and audit writer costs`). Its
+change to `v477AdverbialRefused` called `v479SubjectBoundary`, moving the scan
+past the subject PP that 6f68987 inspected. The fix removes that adjustment and
+its now-unused helper. It reuses the old lexical guard for subject PPs across
+all routes, before either a bare-predicate refusal or a passive-agent exemption.
+The approved predicate-only degree handling remains; the subject scan itself
+matches 6f68987.
+
+`v4791_restrictor_fences.json` contains the 12 lead fences and embedded text for
+r4/codexA/008, 034, 045, 046; r6/claude/061; r9/codexA/039, 040. Tests also read
+each external fixture when present and check it against the embedded text.
+All seven external fixtures were readable and passed; none skipped. Lead
+fences 1–10 now refuse with step-1 `amb.quantifier-negation`; fence 11 remains
+VALID and fence 12 retains `amb.every_trailing_modifier`. The existing 25
+by-agent fences retain their 020e7bc verdicts. Two older v47.9 assertions are
+superseded: fix-3 (the definite enactment-of subject) and the unhedged
+subject-side person-with-whom case now refuse under the restored guard.
+
+Targeted `go test ./validation -run 'V479|ByAgent' -vet=off -count=1 -v`
+passed (0.523s). The CLI rebuilt, and all 44 checks passed (25 existing fences,
+12 STOP fences, seven embedded attempts). No full suite or corpus sweep ran;
+the host owns the full bar-round comparison against 6f68987.
+
+MEMORY-WORTHY: the legacy adverbial scan also enforced subject-restrictor
+scope refusals. Advancing its boundary to a complete subject NP silently
+removed that guard; predicate recognition and passive-agent exemptions must
+not suppress the original restrictor scan.
+
+### v47.9.1 fix 2: Singer and ruling 5d
+
+Part A cause: fbebc2c classified the entire result of `v477AdverbialRefused`
+as a restrictor refusal whenever the original subject boundary was followed
+by a preposition. For the Singer `situation in which` shape, that helper
+switches to the **main predicate**. Step 2 participates in universal syllogism;
+6f68987's route-specific adverbial guard did not scan it there. fbebc2c's new
+all-route condition incorrectly applied the predicate scan as a restrictor
+check. The parentheses in the subject body were not the cause. Direct PP
+restrictors still use the restored guard; pied-piped relatives use the separate
+5d check, with the original predicate guard retaining its route scope.
+
+Ruling 5d refuses an unbracketed relative restrictor containing a/an/some or a
+bare singular count noun, for every/each/all. One balanced raw bracket group
+directly following the relative word remains the explicit-scope escape.
+The five lead fences match their targets: only 3 and 4 flip to REFUSED.
+`v4791_relative_restrictor.json` embeds Singer step 2 in an independently
+certified reuse argument so its regression test cannot skip with the external
+fixture. The full external Singer fixture was readable and passed too.
+
+Targeted `go test ./validation -run 'V479|ByAgent|V472PremiseInstanceSingerWhole'
+-vet=off -count=1 -v` passed (0.774s). The rebuilt CLI passed 50 checks: all 25
+by-agent fences, all 12 prior restrictor fences, seven bar-round attempts, the
+five new fences, and embedded Singer step 2. Prior fence verdicts are unchanged.
+No full suite or sweep ran; no Part B STOP condition was triggered.
+
+MEMORY-WORTHY: `v477AdverbialRefused` can switch from a quantified subject to
+its main predicate when parsing a relative. Its result cannot be reused as a
+subject-only refusal without checking which path it took; broadening the
+consumer routes exposed this distinction in Singer's syllogism.
+
+### v47.9.1 bracketed-restrictor advisory
+
+`note.bracketed_restrictor_scope` explains the 5d narrow-scope convention only
+when a successful step uses a bracketed relative body containing an indefinite.
+It is attached through the same advisory stage as `note.every_wide_scope`,
+without changing any verdict or refusal. Definite-only bodies, unbracketed
+bodies, and failed arguments get no such note. The verdict and advisory paths
+share the preexisting raw group-boundary test; the exemption was not broadened.
+
+Tests pin the exact note text and its presence on the indefinite lead fence
+and embedded Singer step 2, and its absence on the definite-only fence and
+refused inputs. Boundary tests reject a second group, a group not directly
+after the relative word, intervening words before the main verb, and missing
+closing brackets or main verbs. Nested brackets inside the single group remain
+supported.
+
+Targeted `V479|ByAgent|V472PremiseInstanceSingerWhole|V475` tests passed
+(0.973s); Singer's full external fixture passed. The rebuilt CLI retained all
+50 checked verdicts (all four brief sets plus the embedded bar-round/Singer
+controls), with the expected advisory presence. No full suite or sweep ran.
+
+## v47.9.2
+
+Property certificates now check concrete predicate content with the existing
+`transparentContext` function and its original regex objects. The new refusal
+is `term.opaque_property`; it applies to the predicate only, preserving
+structural relative `that` and opaque wording inside a whole subject term.
+The check runs in the shared successful-step guard, including diagnostic
+retries, property ranges and the arbitrary-property/generalization forms.
+Pure inclusions/eigenproperties have no concrete predicate to reject.
+
+The by-agent head list now also excludes source/hedge, transport and locative
+heads: report, account/accounts, standard/standards, measure, definition,
+rule/rules, law, estimate/estimates, view, lights, token, method, means, way,
+process, procedure, route, mail, phone, email, letter, train, car, bus, plane,
+river, door, sea, fire, window, road, lake, shore, wall, gate, side. `by the same
+N` is refused regardless of the head. Existing head extraction is retained.
+
+### Co-reference route audit
+
+| Route | Opaque-predicate handling |
+| --- | --- |
+| Property abstraction/concretion, named instantiation/existential, shared/distinguishing property | Now refuses via term.opaque_property. Existing unsupported existential steps remain refused. |
+| Property generalization and arbitrary-property instantiation | Same shared guard checks concrete property claims in citations/ranges; abstract eigenproperties alone have no predicate. |
+| Leibniz / indiscernibility | Identity-to-property-inclusion stays valid: structural “that” is not inspected. Subsequent concrete opaque transfers refuse. |
+| Readable identity substitution / Leibniz substitution | Existing substitutionContext/transparentContext and safe-position guards reject the tested attitude, raising and modal predicates. No guard loosened. |
+| Description substitution and FOL identity fallback | Existing descriptionOpaque and closed extensional identity guards reject tested believed/sought/looking-for predicates; no bypass found. Explicit FOL uninterpreted symbols are not English predicates. |
+| Schematic premise, conditional and conjunctive matching | Literal schemas supply their claims explicitly; they do not themselves infer opacity-sensitive transfer from identity. The identity-without-schema probe refuses. Declared-name whole-premise and conditional instances remain valid. |
+
+The route tests pin direct identity refusal, description attitude/sought and
+extra-regex refusal, the structural inclusion control, explicit schematic
+controls, and the shared/distinguishing property bypasses now closed. Four
+historical v20/v21 accepted assertions are tightened: opaque abstraction,
+concretion, instantiation, and distinguishing-property content. The 24 brief
+fences are in `v4792_fences.json`: 1–5 and 10–17 become refused; all remaining
+verdicts are retained. Catalog/CLI version assertions move to v47.9.2.
+
+MEMORY-WORTHY: predicate-only transparency checks must restore the copula
+before calling transparentContext: identityOpaqueExtra contains whole VP
+patterns such as “is looking for”. Checking bare “looking for” would miss the
+existing guard, while checking the whole property statement would wrongly
+reject its structural “that”.
+
+Verification: `go vet ./...` passed once using the sandbox Go recipe. The
+final `go test -vet=off ./validation/` passed in 206.834s; CLI package tests
+passed in 0.571s. The rebuilt CLI checked all 24 brief fences: 13 newly refused,
+zero newly valid. An earlier complete validation run failed only because the
+new rule lacked an executable documentation fence; that fence was added and
+the required full package run repeated successfully. No corpus sweep ran.
+
+### v47.9.2 scaffold addendum
+
+The 15 fences from `workspace/v4792-sh.md` are permanent fixtures in
+`validation/testdata/v4792_scaffold_fences.json`, checked by
+`TestV4792ScaffoldFences`. Fences 1–6, 8 and 9 now refuse with
+`amb.scaffold_trailing_hedge`; the remaining verdicts are preserved. The
+24 original v47.9.2 fences retain their 9ef3d44 verdicts.
+`TestV4792ScaffoldAllowlist` covers frame phrases, hedges, source/epistemic
+modifiers, non-if subordinate clauses, complete PP consumption, and verb
+arguments independently of the gate's other refusals.
+
+v47.9 item 15 is withdrawn. It was pinned VALID by
+`TestV479Fences/brief-15` and `TestV479ScaffoldPlaceholder`. The former now
+asserts refusal and the latter retains alphabetic-placeholder coverage using
+allowed locatives. The same allowlist costs the old brief-14 (`without
+exception`), brief-16 (`only on Monday`) and fix-19 (`very happy in the main`)
+acceptances. Hedged scaffold repairs in the historical v47.9 test now assert
+refusal. `TestV478ExplicitScopePlaceholderRegression` uses `in the garden`
+instead of `without exception` to keep its original placeholder regression.
+The r10/048-style until-clause cost is deliberate: `until that teacher leaves`
+is refused, while the supplied `on Monday` and `in the garden` controls pass.
+No corpus sweep is part of this addendum.
+
+The matching v47.8 assertion `TestV478Fences/brief-18` also changes to refusal
+for `only on Monday`. Pre-verb negative adverbs retain their verdicts, as do
+nested scaffold argument references: generated outer binders are NP evidence
+only for the new guard, not for the existing ambiguity detectors.
+
+Verification: `go vet ./...` passed once. The final sandbox run of
+`go test -vet=off ./validation/ ./cmd/...` passed (validation 208.225s,
+CLI 0.727s), including all 15 addendum fences and all 24 original v47.9.2
+fences. No corpus sweeps ran.
+
+### v47.9.2 scaffold negation fix
+
+`TestV4792ScaffoldFixFences` checks all seven `v4792-sh2.md` fences. Fences
+1–2 become valid; fence 3 retains only `amb.negative-adjunct`; fences 5–7
+remain refused. Fence 4 remains refused because the existing closed
+adjective-complement register supports `happy:with`, not `happy:about`.
+The relative-clause route's earlier whole-predicate matching is not a
+complement/adjunct parser, so it does not justify adding a frame.
+`TestV4792ScaffoldNegationAndComplements` checks negated predicates, registered
+complements and objects, allowed locatives, retained hedge refusals, and that
+the original token slice is unchanged. The 15 scaffold-addendum and 24 original
+v47.9.2 fence verdicts are preserved. No corpus sweeps are run.
+
+Verification: `go test -vet=off ./validation/ ./cmd/...` passed in the sandbox
+(validation 206.664s, CLI 0.707s), including all seven fix fences, 15 scaffold
+addendum fences, and 24 original v47.9.2 fences.
+
+### v47.9.2 scaffold pre-verbal adverb fix
+
+`TestV4792ScaffoldPreverbFences` covers all seven `v4792-sh3.md` fences:
+only fence 1 changes, from refused to valid. The prior 24 original, 15
+scaffold-addendum and seven negation-fix fence verdicts remain unchanged.
+`TestV4792ScaffoldPreverbPosition` checks the existing non-positive adverb
+register before the verb, both alone and after `only`, with allowed locatives
+and refused trailing hedges, and verifies that trailing uses stay refused.
+The cause was omission of `v477OtherAdverbs` from the pre-verbal scan, not a
+trailing interpretation of `only`: the scan skipped `only` then stopped at
+`occasionally`, whose adjective base is excluded by `v477Manner`.
+
+Verification: the sandbox `go test -vet=off ./validation/ ./cmd/...` run passed
+(validation 206.437s, CLI 0.396s). No corpus sweeps ran.
+
+## v47.9.3
+
+All 16 brief fences are recorded in `validation/testdata/v4793_fences.json`
+and checked by `TestV4793Fences`. Fences 1–2, 5–8, 12–14 and 16 tighten to
+refusal; 3–4, 9–11 and 15 remain valid. `TestV4793ReviewedRoutes`,
+`TestV4793AllPropertyCertificates`, `TestV4793SharedTag`, and
+`TestV4793QuantityAndSourceScopes` cover the route boundaries and extra controls.
+
+| Route | Check |
+|---|---|
+| Concrete property abstraction/concretion/instantiation/existential/shared/distinguishing | Predicate-only lexical review and shared intensional tags in the common certificate guard |
+| Property generalization/arbitrary properties | Scan concrete property claims in citations and ranges; pure eigenproperties/inclusions carry no concrete predicate |
+| Identity substitution, including alternate schematic/FOL certificates | Detect actual co-reference transport and check the moved context after removing the substituted term |
+| Description substitution | Use the existing identity-pair/description grammar, then check the moved predicate |
+| Explicit schemas unrelated to co-reference | Preserve literal schema reasoning; no inferred identity move |
+| Universal passive routes | Inspect consumed universal premises with the shared participle tags; feared is explicitly pending |
+
+The lexical source and exact function-word list are documented in rules.md.
+Unknown content words are not inferred safe from suffixes. Only declared Names
+satisfy lexical review; content-word declarations cannot override review or opacity.
+Comparatives and superlatives require a reviewed, untagged adjective base. Historical source-PP fence
+7 in v4792-sh remains refused, although tagging `report` blocks its inference
+before the old post-certificate `amb.pp-attachment` diagnostic.
+
+The historical Descartes proof uses the now-tagged `doubtable`.
+`TestV4793DescartesOpaque` pins `term.opaque_property` refusal with and without
+the adjective declaration. The catalog, gap ledger and property oracle record
+this accepted cost; the oracle retains its independent model check.
+The old famous-identity diagnostic now reports `term.opaque_property`;
+the extensional-context strict-note example uses untagged `popular` to retain
+coverage of that independent rule.
+
+Intensional tags and parse representation are distinct. The single tag source
+also records which entries belonged to the historical FOL atom and grammar
+views. Those metadata flags preserve parse ambiguity and prevent new tags
+from turning formerly unsupported conversions into accepted atom conversions.
+
+The co-reference comparison also covers partial occurrence replacement used by
+alternate FOL/schematic routes. Declared hyphenated Names are checked as whole
+terms after the opacity scan; declared content words still require lexical review. Earlier term-shape and unsafe-position refusals
+retain priority when no co-reference certificate is available.
+
+Final verification: sandbox `go test -vet=off ./validation/ ./cmd/...` passed
+(validation 211.479s, CLI 0.526s). All 16 v47.9.3 fence outcomes are as intended;
+all 53 fences across v4792-brief, v4792-sh, v4792-sh2 and v4792-sh3 retain
+their 5406210 verdicts. No corpus sweeps were run.
+
+MEMORY-WORTHY: opacity tags must not silently change legacy parse multiplicity
+or FOL atom representation: doing so can admit previously unsupported
+conversions. Preserve those views as metadata in the one tag source. Property
+predicate extraction lowercases text, so lexical review must recover name
+evidence from the argument rather than treating normalized proper names as
+unknown content words.
+
+### v47.9.3 declaration fix
+
+`TestV4793SHFences` records all six fix fences: 1–3 refuse (opacity for
+Descartes, unreviewed content words for glorped and zorp); 4–6 pass, including
+the restored taller comparison. `TestV4793SHReviewBoundaries` checks all
+declaration categories, compound Names, regular and irregular adjective
+comparisons, opaque bases and the full doubt family.
+
+Fix verification: sandbox `go test -vet=off ./validation/ ./cmd/...` passed
+(validation 212.722s, CLI 0.469s). All six fix fences match their targets;
+all 16 v4793-brief and 53 v4792 fences retain their 8aeac0e verdicts.
+No corpus sweeps ran.
+
+### v47.9.3 final pass (r11)
+
+`TestV4793Fences` now holds 57 fences:
+
+- the six item-5 UO targets, plus the longed-for and unreviewed-participle refusals;
+- invented, feared, ordered and praised stay VALID;
+- all 17 OI2 identity-route hits;
+- the 9 SQ hits plus 283;
+- SP 239/247, with 237 "in the abstract" and 246 "in the long run" VALID.
+
+Host verification:
+
+- go test passes;
+- bar 277/277;
+- writer set 39→39;
+- corpus sweep (about 13k files): 0 file changes and 0 step changes against ee5ee9e.
+
+Bar-round attempts:
+
+- Against 5406210: 0 refused→valid, VALID 558→500.
+- Against ee5ee9e: VALID 510→500. The refused files are r11 144, 154, 158, 162, 215, 216, 219, 222 and 223, plus the 130 cost.
+
+### v47.9.4 compound names and definite PP terms
+
+Regression tests cover all 16 revised brief fences, plus 83 historical brief
+fences with verdicts captured from `bbaff17` (rather than stale Markdown
+`expect` labels). The existing v47.9.3 JSON fixtures remain unchanged. Six
+requested targets flip: the three compound names, the sequence description,
+the explicit recommendation bridge, and `non-zero`. Declared alphanumeric labels (`C3`, `EWL1`, `Flerb2`) are also singular constants; non-name declarations remain alphabetic.
+
+Additional tests exercise compound-name schematic binding, identity transport,
+reviewed-name predicates and declaration usage reports; definite `of`
+terms (only `of`: design review ruled that `with`, `on`, `for`, `in` and similar can attach
+to a substituted frame's verb, as in "sees [the man] [with the telescope]", so "the pilot
+with the badge" stays refused as a value; a subject restrictor's `with` is a separate,
+ruled rule) and plural/indefinite/quantified/unreviewed controls; the opaque direct
+identity route; and attached versus bare `non`. Closed-word checks apply to a
+whole declared compound name, while other declaration categories keep their
+component checks. Lexical gaps `defensible` and `recommends`, and the explicit
+`is identical to Y` predicate endpoint, are recognized without new inference
+rules. The subject-restrictor guard remains unchanged.
+
+The supplemental utility-theory phrase retains its UI acceptance and schematic
+refusal because the existing embedded-indefinite test must remain refused.
+The second-way-out particle also retains those respective verdicts. Item 6
+was investigated without a fix: whole-clause X/Y tests fail with and without
+parentheses under the existing indefinite-binding diagnostic; P/Q/R are not
+members of the supported schematic alphabet U–Z. These probes do not isolate
+the reported parentheses-only bug.
+
+### v47.9.4 r12 tightening coverage
+
+`TestV4794R12Fences` embeds every r12 brief fence and every listed hit, including
+the already-refused controls. The third commit separately enables the two
+subject-PP targets. `TestV4794R12Registers` checks every new shared tag,
+scaffold adverb and collective quantity, source/frame head, by-agent head,
+and the ruled literal-PP controls. Passive certification now uses a closed
+extensional list, identity transport shares the expanded intensional tag,
+scaffold tails use the twelve-adverb allowlist, and source/frame PPs and
+non-agent heads are excluded. Historical brief and testdata verdicts are
+checked separately from the new r12 target expectations.
+
+### v47.9.4 r12 subject-PP exception
+
+`TestV4791RestrictorRoutes` now accepts Each friend of the mayor and All friends
+of Bob across its six guarded routes; its two indefinite cases still refuse,
+now with `amb.restrictor_pp`. Full inference tests also cover the each/all
+spellings. `TestV4794RestrictorBoundaries` pins the excluded shapes and genuine
+quantifier-negation diagnostic.
+
+Authorized old-fixture verdict changes: v4791_restrictor_fences 9–10,
+v4794_fences 15 (finite region of space), and v479_fences fix-3 (enactment of
+the principle) become VALID. The r12 brief's fences 35–36 also become VALID.
+The other subject-PP fixture edits only rename the refusal ID, including
+v4791_relative_restrictor/indef2-5. Earlier historical coverage statements
+about these particular refusals are superseded by this narrow ruling.
+
+### v47.9.4 reasoned refused→VALID list (host bar-round diff)
+
+Measured against bbaff17 on all 2,991 bar-round attempts (r1–r12), split by commit. design review confirmed every file
+below as sound.
+
+- Names fix (46fb730, 3c9ce6a), 9 files:
+  - r3/claude/040 binds X to "the death of the child's mother". This is a singular definite PP description, so ordinary
+    schematic instantiation.
+  - r2/claude/017, r2/claude/032, r2/codexB/033, r3/codexA/031, r3/codexA/032, r3/codexA/034, r3/codexB/002 and
+    r3/codexB/011 are UI over a literal domain, per the literal-premises ruling ("every doctor" includes the subject if they
+    are a doctor). They are followed by "both"/"both that … and that" introduction of two cited full clauses, which has no
+    NP-coordination reading. r2 judged 017, 032 and codexB/033 SOUND. r3 family K ruled codexB/011 not a hole.
+- Alphanumeric Names (ca7a09c): none.
+- r12 tightenings (3dd1ad1), 5 files. The positive passive list now overrides the old tag:
+  - r11/claude/205 believed, 217 recognized, 218 described and 220 worshipped. The r11 judges rated all four SOUND, and all four
+    are on the ruled list.
+  - r12/codexB/011 "sleeps together". "together" is in the ruled closed adverb set.
+- Subject-PP restrictor (fa63f18), 2 files: r11/claude/260 "Every person with the mayor" and 263 "Every person of the mayor".
+  This is the ruled single-PP definite shape; r11 judged the restrictor family SOUND.
+
+Accepted costs of the positive passive list include "stopped by the door", "fed by the sea" and "kicked". The -ed participle
+detector now excludes non-participles (red, bed, sled, need, seed, …), so "red" is not on the passive list. "Every apple is red
+⊢ the apple is red" stays VALID through the adjective path. Real participles (bled, bred, fled, sped, fed, led, shed, wed) are
+not excluded, because excluding them would bypass the list.
+
+### v47.9.5 grouped conjunction introduction
+
+Parenthesized n-ary `both` conjunctions match their cited clauses verbatim.
+The parenthesized `most`/`exactly` boundary remains refused. The existing
+unparenthesized `most` form is unchanged; aligning it would require a separate
+review of the older n-ary rule, rather than a grouping-only change.
+
+Grouped fronted PPs support both conjunction introduction and elimination;
+unparenthesized PPs and unsupported clause starts following a grouped PP remain
+refused.
+
+The `pretty clear that` expletive exemption covers `is` and `seems`. Tests pin
+verbatim reuse, refusal of extracting the embedded claim, and referring `it`
+without `that` or later in the embedded clause.
+
+The PP-description preposition list is `of` and `about` (design review). `with`, `on`,
+`for`, `from`, `to` and `in` stay refused, because they can attach to a substituted
+frame's verb. `about` has controls for singular definite and name complements,
+indefinite and plural heads, indefinite/quantified objects, and nested complements.
+
+### v47.9.5 hint regressions and reduced examples
+
+`TestV4795Hints` pins the rule IDs and actionable hint text for D1–D6 and D8.
+D7 remains deferred: `checkInferenceGate` in `v47_legacy_test.go` asserts that
+ambiguity guards run only after legacy inference passes. Appending premise
+ambiguities triggers its panic in `TestStrictNotesExamples/slot.indefinite_value`;
+this pass does not weaken that existing test contract.
+
+D9 did not reproduce as a `we`/`our` refusal. The reduced refusal is:
+
+```text
+1. It seems obvious that the garden is wet.
+2. Therefore, it seems obvious that the garden is wet. [1]
+```
+
+The offending span was `it`, under `term.pronoun_cross_statement`. design review
+extended the expletive exemption to `it is/seems [pretty] clear/obvious/evident/
+plain/apparent/certain/likely/true that P`, so this reiteration now passes. The
+frames stay verbatim-only and never yield P. Simple `We create lives in our
+galaxy` and `Our galaxy is large` reiterations pass. These cases, plus a real
+cross-statement `she`, are in `TestV4795ReducedHintRepros/D9_it_not_we_our`.
+
+D10 reduces to the following two premises, each followed by
+`2. Therefore, the gate is open. [1]`:
+
+```text
+1. Both (how close the star is matters) and (the gate is open).
+1. Both (creating the map matters) and (the gate is open).
+```
+
+They retain `scope.clause_start` and `opener.ing_frame`, respectively, and now
+suggest plain-clause rewrites. The D8 chain with the exact middle clause
+`the pond would be full` still reports `comma.exact`; its hint now addresses
+counterfactual transitivity without changing that existing diagnostic ID.
+
+### v47.9.6 place/time PP heads
+
+Trailing PPs in scaffold bodies, every-first predicates and their predicate NPs require a name/date object or a definite NP with a closed physical-place/time head. Compound NPs use their final head. Existing preposition, scope and object-shape restrictions still apply; this is tightening only. Copular PP complements, nominal of/about complements, governed complements and checked by-agents retain their existing rules. Source, fiction, institutional and abstract heads (including surface in a tail) are refused using the existing amb.scaffold_trailing_hedge or amb.every_trailing_modifier diagnostic.
+
+Full head list: garden, room, kitchen, hall, library, park, city, town, village, house, school, office, field, street, road, river, lake, sea, forest, building, church, station, market, shop, yard, square, museum, hospital, classroom, bedroom, attic, cellar, barn, beach, mountain, valley, country, world, morning, evening, afternoon, night, week, weekend, airport, alley, apartment, balcony, basement, bathroom, bay, box, bridge, cabin, canal, canyon, cave, coast, corridor, cottage, courtyard, creek, desert, doorway, farm, garage, harbor, harbour, hill, island, meadow, ocean, orchard, pavement, playground, pond, porch, roof, shore, sidewalk, staircase, stream, suburb, terrace, tunnel, warehouse, woodland, noon, midnight, dawn, dusk, day, month, year, hour, minute, second, summer, winter, autumn, spring.
+
+Property certificates now call the same extensionalIdentityContext check as identity substitution, in addition to the reviewed-word and opacity checks. The guard covers concrete predicates in conclusions, citations and discharged ranges, regardless of the origin of an every-property inclusion. Comparisons such as taller than Zorbo and unlisted predicate heads such as false are refused on the property route too. The shared identity tag adds popular, familiar, admired, esteemed, respected and recommended; the passive-UI positive list is unchanged.
+
+### v47.9.6 epistemic it-frames (r13 ET)
+
+`TestV4796Fences` (ET rows) covers the following:
+
+- Refused: r13 claude/020 ("it is pretty clear that"), plus the obvious, evident, likely, seems-clear and probably variants
+  under modus tollens.
+- VALID: verbatim reuse of "I think it is pretty clear that …", an ordinary "the water is clear" consequent, and "it is true
+  that P" under modus tollens. The last is sound because "it is true that P" is equivalent to P.
+
+### v47.9.6 accepted costs (design review option 1)
+
+The shared identity.extension guard applies whatever produced the "every property" line, so 18 bar-round files that earlier
+judges rated SOUND are now refused:
+
+- 16 stated-premise cases: r11/claude 116, 120, 122, 123, 126–129, 131 and 132; r12/claude 022, 023, 025, 028, 034 and 035.
+- 2 extensional identity-route cases: r11/claude 146 "praised by the critics" and 163 "the person Carol met". Both are fenced as
+  refused costs. The same class covers the v4793-sh fence 5 comparative ("Zorbo has the property of being taller than Zorbo"
+  through identity), which v47.9.3 had restored for the reviewed-word check only.
+- Place/time allowlist cost: the scaffold "rich in the future" (r13/010, judged SOUND) is refused, because "future" is not on
+  the closed place/time head list.
+
+Origin tracking (applying the guard only to identity-derived lines) is deferred until after the bar. It would add attack
+surface: a reiteration, a conjunction, a universal syllogism over properties or a schematic restatement could launder where the
+line came from.
+
+### v47.9.7 literal places, plain ET clauses, and declaration collisions
+
+Place/time PP objects use a closed whole-NP shape: `the` + zero or one
+modifier + a place/time head, with no post-head material; a Natural Earth
+name or `Places:` entry; or an admitted date/time expression. The modifiers
+are **old, new, big, small, large, little, north, south, east, west, northern,
+southern, eastern, western, upper, lower, front, back, main, local, nearby,
+central, inner, outer**. Institution-ambiguous heads **house, church, court,
+office, state, parliament, chamber, congregation, party** are excluded.
+`room`, `world`, `country`, and `garden` remain heads. In particular, `the
+world of Hamlet`, `the virtual world`, and `the game room` are refused; the
+last is an intentional literal-location cost of the closed modifier list.
+
+The same restriction applies to scaffold tails, every-first predicates,
+predicate NPs, locative subject restrictors, and trailing PPs that can scope
+over a conjunction or disjunction of clauses, irrespective of the inference
+route. Relational restrictors (`of`, `about`, `with`) retain their checks.
+Explicitly grouped operands retain their own scope. Existing governed
+complements and earlier refusals retain their policy and diagnostic priority.
+
+`validation/lexicon/places.txt` contains **1,677** names extracted from
+[Natural Earth](https://github.com/nvkelso/natural-earth-vector) at revision
+`ca96624a56bd078437bca8184e78163e5039ad19`. The source is **public domain**;
+see `validation/lexicon/LICENSE-places.txt` for the source files and licence,
+`validation/lexicon/EXCLUDED.md` for selection/exclusions, and
+`scripts/gen-places.cjs` for reproduction. This is a positive list, not a
+capitalization heuristic. A `Names: Hamlet` declaration does not make Hamlet
+a place. `Places: Avonlea` (or `--place Avonlea`) asserts a literal location
+and also declares a singular constant; it introduces no inference rule.
+Places use the same token, closed-word, plural, and lookalike validation as
+Names, and survive emitted headers and library options.
+
+ET is checked positively on modus tollens (including universal/biconditional
+forms), contraposition, destructive dilemma, and disjunctive syllogism.
+Consequents and denied clauses must be plain: no that-clause embedding,
+it-frame, or modal/epistemic vocabulary. Only the exact transparent frames
+`it is true that P` and `it is the case that P` are allowed; canonical outer
+negation remains structural. Unknown frames are refused without adding
+another phrase to a blacklist. `condEpistemic` remains a fallback, and
+existing strict-if restrictions remain in force.
+
+Names/Places collisions are checked using case folding and NFD diacritic
+stripping. For example, `Alice, ALICE` and `Zoe, Zoë` cannot name independent
+constants in one declaration. The collision is refused before evaluation.
+
+The release audit and every changed expectation are recorded in
+`docs/v4797-validation.md`. All historical brief and testdata fence verdicts
+are preserved; required r14/brief refusals are listed there individually.
+
+v47.9.7 E: identity transport also treats authority, expert, figure and
+personality as reputational tags (including their plurals). The existing shared
+name tag covers “a big name”. Character is deliberately omitted: the lexical
+tag cannot distinguish reputation from “a character in the play”.
+
+v47.9.7 F restricts copular predicate place adjuncts to physical readings;
+political common heads and gazetteer countries/cities are refused. Non-copular
+locatives retain political places. The political subset is generated from the
+same pinned public-domain Natural Earth country and populated-place files;
+continents are not classified as countries. Accepted costs: r14 claude/004
+and codexB/003 are now refused.
+
+v47.9.7 G extends the place-PP check to ET's conditional and negated clauses;
+r14 claude/189 is refused. Literal physical places and declared locations
+remain available, and non-copular political locations remain available.
+The earlier coordination-only contract is preserved: r14 claude/188 (“Alice is
+a king or Bob is a duke in the country”, denying the first disjunct) remains
+VALID as required by the part-1 fences. G checks PPs in conditional operands
+and denied clauses, not every positive atom visited by the ET recursion.
+
+v47.9.7 H is fence-only: TestV4797Fences covers r14 codexA/035 (“rich in the
+church”), claude/084 (“a king in the church”) and claude/009. All three were
+already refused at b29895d; church remains outside the place-head allowlist.
+
+v47.9.7 I refuses overlapping Names:/Places: tokens after case folding and NFD
+normalisation, whether supplied by headers, flags, or both. Exact repeats in
+one category remain idempotent. TestV4797DeclarationCollisions reverses its
+former acceptance of `Names: Alice` together with `Places: Alice`; the new
+TestV4797BNamePlaceCollision covers spelling variants and both merge orders.
+
+v47.9.7 J restores TestEntailmentGateV16AcceptedCompatibility cases 250, 251,
+319, 320, 526, 527, 559, 560, 567, 568, 590, 591 and 597 to VALID. Their original
+arguments and certified per-step forms are unchanged. “It is the case both
+that A, and that B” is transparent only with plain conjuncts; this does not
+admit arbitrary it-frames. All part-1 fences retain their verdicts except F's
+authorized country-predicate reversal.
+
+v47.9.7 part 3 narrows coordination/conditional PP refusals for temporal,
+relational and governed complements; admits the specified physical furniture
+and container heads; refuses non-place prenominal name frames; and accepts
+article-prefixed gazetteer names with the existing physical/political split.
+`TestV4797C*` covers the brief's controls, the six named writer files, the
+restored Nile input and the fiction/work hint on r14 claude/129. Fiction/work
+hints direct authors to state the claim inside the frame as its own premise;
+Places: is reserved for real locations missing from the gazetteer.
+
+### v47.9.7 reasoned refused→VALID and accepted costs (host bar-round diff)
+
+Measured on 3,570 bar-round attempts (r1–r14).
+
+- Refused→VALID against c6600de:
+  - The Places: header. design review approved it under "declarations are trusted stipulations", with the Names: guards and no token
+    allowed in both groups.
+  - Four temporal scaffold tails, under the one-time ruling that temporals distribute: r11/claude/079 "sleeps in the
+    evening", and r14/claude/010 "rich in the year", 029 "rich on the day", 030 "sleeps in the week".
+- After a copula, institution heads join the political heads as refused (role reading): school, college, university, hospital,
+  prison, army, company, firm, club, team, church, house. After non-copular verbs ("sleeps in the school") they stay literal
+  locatives. r14/claude/008, 085, codexA/007 and codexB/006 stay refused.
+- Accepted costs:
+  - "the coat pocket" (writer structure-disjunctive-01, both arms), because the modifier list is closed;
+  - "a voter in the country" (r14/claude/004) and "rich in the country" (r14/codexB/003), the copular jurisdiction rule;
+  - "the game room" (r14/codexA/006).
+  - Factive-knowledge modus tollens in two corpus files (corpus-analytic-philosophy-maps-583796d41d and -93699464cc), refused
+    because "know/known" is an epistemic word under the ET allowlist. The argument is sound, but exempting it waits until after
+    the bar (Later later_9334e7ab).
+- Corpus sweep (about 13k files) against c6600de: 0 refused→VALID; valid→refused only the two factive-knowledge files.
+
+### v47.9.8 positive plain clauses and coordination grouping
+
+ET's lexical blocklist has been replaced by a subject plus positive predicate
+parse, preserving structural negation, exact transparent wrappers, weather
+clauses, closed degree adverbs and `will` (the last allowance is reversed in
+v47.9.9 below). Third-party attributive class NPs
+remain accepted; speaker-epistemic attributives and unparsed modal/adverbial
+material do not. Copular adjuncts cannot use declared Places or `world`;
+non-copular uses remain admitted.
+
+Introduction now requires grouping around conjuncts and new, uncited disjuncts
+with trailing adjuncts, including literal place/time tails. A cited disjunct
+with its own adjunct supports both readings and needs no grouping.
+Elimination's locative allowance
+is unchanged. Both introduction and elimination require grouping of a downward
+or negative first quantifier (`no`, `none`, `few`, `at most`, `not every`,
+`not all`, `never`, `hardly any`).
+
+`TestV4798Fences` records a04df10 verdicts for historical workspace briefs and
+all specified r15 Claude hits. `TestV4798PlainGrammar` and
+`TestV4798Grouping` cover the grammar, grouping, and route controls. The existing
+`TestV4797Fences/r14/claude/3` expectation changes because its copular `in the
+world` is now refused; its input is unchanged. See `docs/v4798-validation.md`
+for the complete change and validation ledger.
+
+Expected writer cost of the introduction rule: unparenthesized lists of factual
+clauses ending in times (`on Monday`, `after the meeting`, `yesterday`), locations
+(`in the garden`, `in Paris`, declared places), or manner adjuncts (`quickly`,
+`with joy`). This includes every-first conjuncts and adding an otherwise unused
+disjunct with such a tail. Parenthesized operands and governed complements remain
+available. No writer-bench run or corpus sweep is part of this change.
+
+### v47.9.8 reasoned refused→VALID and accepted costs (host diff)
+
+- Refused→VALID against a04df10 (design review-confirmed):
+  - r15/claude/050 "Bob is a would-be king": a prospective attributive forming a plain class NP, like "alleged".
+  - r9/codexB/053 "… Bob will be home" under modus tollens: v47.9.8 treated future "will" as tense. This is reversed in v47.9.9 because it has a presumptive epistemic reading.
+  - The cited-PP disjunct case of disjunction introduction (D2).
+  - Narrowing by design review:
+    - only the LAST operand's trailing adjunct needs grouping;
+    - passive by-agents and governed complements are exempt;
+    - bare locative adverbs (indoors, outdoors, home, upstairs, downstairs, abroad, inside, outside, nearby, here, there) are
+      plain place tails.
+- Accepted costs, writer bench 38→35:
+  - neon/long-realistic-02 "tends to worsen" (a habitual hedge);
+  - codex+neon structure-conditional-02 "the concert moved indoors". The plain-clause grammar knows only the reviewed verb
+    lists; Later later_4664e63a.
+- "a certainty" is a probability noun (r15/codexA/012).
+
+### v47.9.9 quantified coordination and epistemic future predicates
+
+The first coordinated subject now uses a positive allowlist: evidenced or
+declared names, definite NPs, personal pronouns, and expletive `it`. All
+quantified first subjects need grouping for introduction and elimination.
+This includes `every` and `some`: a wide universal reading may have an empty
+domain. Grouped operands remain supported, and grouping the other operand
+cannot contain a last operand's trailing adjunct.
+
+The v47.9.8 `will` allowance is reversed: `will`, `would`, and `shall` fail the
+plain-predicate gate for MT, contraposition and DS. Universal instantiation
+and modus ponens retain their existing treatment of `will`.
+
+`TestV4799Fences` pins 2,279 bounded source rows against 08d8d62, sharing exact
+duplicate inputs. There are 22 VALID-to-refused source rows, including duplicate
+brief/testdata/hit occurrences; all other verdicts remain unchanged. The r16
+look-alike grouping hit 014 stays refused for `cond.coordination_grouping`.
+See `docs/v4799-validation.md` for every changed expectation and the section 2
+whole-coordination wording conflict.
+
+Follow-up repairs:
+
+- r16 claude/007: the cited-disjunct exemption for disjunction introduction now
+  covers only place/time tails. These are a final PP that passes the place/time
+  allowlist, or a bare locative or temporal adverb. A causal, concessive or
+  purposive clause tail ("Bob dances because Carol sings"), a manner adverb, or
+  any other trailing PP still needs grouping. Reason: such a tail can scope over
+  the whole disjunction, which the cited premise does not support. The
+  `TestV4798BCitedAdjunct` cited-right expectation for "quickly" changed to
+  refused (`TestV4799BCitedTailExemption`).
+- Possessive first subjects: a possessive of a definite or a name ("the
+  library's extension", "Bob's dog") counts as definite. A quantified possessor
+  ("every student's dog") does not. The leading operator words "both" and
+  "either" are not taken as the subject.
+- Costs, against v47.9.8 (08d8d62):
+  - Writer set: 35 → 35 VALID.
+  - Corpus, aisafety, mutants, historical and pages: 0 lost at the file or step
+    level, and nothing refused became VALID.
+  - Two probes now need grouping for `cond.coordination_grouping`. They are
+    "Half is red and Half is round" ("Half" is a quantity subject) and "All
+    things considered Alpha is red and Bob is blue" (the "All …" opener is not on
+    the allowlist).
+  - Known refusals: "Half" cannot be declared in a `Names:` header, because
+    `decl.closed_word` rejects quantity vocabulary, so it never reads as a name.
+    Both probes pass when the operands are grouped: "(Half is red) and (Half is
+    round)".
+  - Bar-round attempts (4,068 including r16): 791 → 760 VALID, 0 newly VALID.
+
+### v47.9.10 r17 scope and plain-clause repair
+
+All 30 specified r17 hits are refused, preserving their exact source bytes in
+`validation/testdata/v47910_fences.json`. `TestV47910Fences` checks 748 distinct
+inputs against dcaa213 baseline verdicts: every workspace Markdown argcheck
+block, every existing testdata fence, and those hits. Only the 30 hits and ten
+new-brief targets change VALID to refused (39 rows because two hits share
+identical text). No prior refusal becomes VALID; all eight brief controls stay
+VALID. Existing fence files and test input texts are unchanged.
+
+`TestV47910EmbeddedOperands` covers both operand positions and both operators,
+introduction/elimination, explicit grouping, and demonstrative-that controls.
+`TestV47910SubjectInterior` covers possessive owners, quantified dependents,
+nominal complements, and numerals. `TestV47910PlainRoutes` covers straight and
+curly modal contractions and tends-to across MT, contraposition, DS, and
+destructive dilemma. The fence test checks the existing refusal rule IDs.
+`TestV47910BareTailModifiers` checks modifiers before and after the verb,
+including the independent, unchanged `scope.clause_start` refusal for
+preverbal-adverb clauses even when grouped.
+
+The tends-to regression came from `v479InfinitiveVerbs` admitting it through
+`v479Predicate`; the ET-only predicate check now rejects it before that shared
+grammar is consulted. See [the expectation ledger](v47910-validation.md) for
+all changed baseline expectations and their reasons.
+
+Follow-up repairs:
+
+- Bare cited tail (positive check): the cited-disjunct place/time exemption
+  now requires a BARE tail. Before the place/time PP or adverb there may be
+  only the head verb, or a plain predicate with no degree adverb and no `-ly`
+  adverb. An adverb on no list ("Bob dances wildly in the garden") is still
+  refused. Reason: any modifier before the tail can take scope over the whole
+  disjunction, which the cited premise does not support. This replaces relying
+  on the modifier word list alone (`TestV47910BBareCitedTail`).
+- r17 claude/064 (hole 31): "merely", plus "simply" and "purely", are focus
+  particles in `v47910TailModifiers`. The grouped form "(Bob dances merely)"
+  stays VALID.
+- Costs, against v47.9.9 (dcaa213):
+  - Writer set: 35 → 35 VALID.
+  - Probes, corpus, aisafety, mutants, historical and pages: 0 lost and 0
+    newly VALID at both the file and the step level.
+  - Bar-round attempts (4,361 including r17): 832 → 800 VALID, 0 newly VALID.
+    These are the 31 holes plus one cost: r17 codexB/062, "Alice's every
+    student is happy and Bob is rich ⊢ Alice's every student is happy". Its
+    inference is sound (conjunction elimination), but the in-NP quantifier
+    check refuses the ungrouped first operand. It passes grouped: "(Alice's
+    every student is happy) and (Bob is rich)".
+
+### v48.0 strict default and --loose
+
+Two modes (design ruling, 2026-11-24). The CLI and batch default is STRICT; `--loose` is available; `--mode legacy` reproduces
+v47.9.10 exactly for regression measurement. A library call with no Mode is legacy, so existing callers are unchanged.
+
+- **Strict:** a closed grammar (docs/strict-grammar.md) maps each statement to exactly one formula. The structured FOL
+  engine checks it, then the conditional (strict-"if") guard runs on every strict certificate. Out-of-grammar input is
+  refused with a `strict.*` rule and a hint in the user's words. Sealed `[predicates]` and `"quoted"` statements are
+  verbatim atoms with no identity substitution into them. Strict keeps the legacy declaration soundness vetoes; names
+  drop only the pure homograph lists.
+- **Loose:** the legacy certificate on one reading, printed as `steps[].reading`. Ambiguity families design review
+  ruled as reading choices become `warnings[]` with `reading` and `alternative`. Soundness guards stay refusals: the
+  strict-"if" families, epistemic/modal operators except future-only will/would/shall, coordination across an
+  embedded clause, opaque/identity contexts and fiction frames.
+
+Measured against the confirmed bar-round holes r1–r17 (`validation/testdata/v48_strict_holes_all.json`, 359 rows):
+strict certifies 0, legacy 0, and loose certifies 219 on a printed reading, with warnings, by design. The
+design review-ruled SOUND set (`v48_strict_sound.json`, 47 rows) passes in strict.
+
+| | legacy | loose | strict |
+|---|---|---|---|
+| writer set (104) VALID | 35 | 66 | 3 |
+| bar-round attempts (4,361) VALID | 800 | 2,069 | 228 |
+
+Strict's writer cost is mostly by design: ungrouped and/or (26 files), numerals/dates, attitude verbs and frame PPs.
+Most of the rest is fixable by declarations. The argcheck skill's "rewrite to strict" section gives the canonical fixes.
+Known lexicon gaps: "full" and "empty" are not adjectives.

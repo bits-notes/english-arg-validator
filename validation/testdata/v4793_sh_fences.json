@@ -1,0 +1,38 @@
+[
+  {
+    "Number": 1,
+    "Text": "Adjectives: doubtable\n1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.\n2. The body of Descartes has the property of being doubtable by Descartes.\n3. It is not the case that Descartes has the property of being doubtable by Descartes.\n| 4. Suppose Descartes has every property that the body of Descartes has.\n| 5. Therefore, Descartes has the property of being doubtable by Descartes. [2,4]\n| 6. Therefore, contradiction. [3,5]\n7. Therefore, it is not the case that Descartes has every property that the body of Descartes has. [4-6]\n8. Therefore, it is not the case that Descartes is identical to the body of Descartes. [1,7]",
+    "Valid": false,
+    "Rule": "term.opaque_property"
+  },
+  {
+    "Number": 2,
+    "Text": "Adjectives: glorped\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being glorped.\n4. Therefore, Socrates has the property of being glorped. [2,3]",
+    "Valid": false,
+    "Rule": "term.identity_unreviewed_word"
+  },
+  {
+    "Number": 3,
+    "Text": "Nouns: zorp\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a zorp.\n4. Therefore, Socrates has the property of being a zorp. [2,3]",
+    "Valid": false,
+    "Rule": "term.identity_unreviewed_word"
+  },
+  {
+    "Number": 4,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being wise.\n4. Therefore, Zorbo has the property of being wise. [2,3]",
+    "Valid": true,
+    "Rule": ""
+  },
+  {
+    "Number": 5,
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being taller than Zorbo.\n4. Therefore, Zorbo has the property of being taller than Zorbo. [2,3]",
+    "Valid": false,
+    "Rule": "identity.extensional_context"
+  },
+  {
+    "Number": 6,
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a philosopher.\n4. Therefore, Socrates has the property of being a philosopher. [2,3]",
+    "Valid": true,
+    "Rule": ""
+  }
+]

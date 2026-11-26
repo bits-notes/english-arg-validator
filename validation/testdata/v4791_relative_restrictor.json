@@ -1,0 +1,38 @@
+[
+  {
+    "name": "indef2-1",
+    "text": "1. Every situation in which (Alice sees a child) is a situation in which (Alice is happy).\n2. The visit is a situation in which (Alice sees a child).\n3. Therefore, the visit is a situation in which (Alice is happy). [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "indef2-2",
+    "text": "1. Every situation in which (Alice sees the child) is a situation in which (Alice is happy).\n2. The visit is a situation in which (Alice sees the child).\n3. Therefore, the visit is a situation in which (Alice is happy). [1,2]\n",
+    "valid": true,
+    "rule": ""
+  },
+  {
+    "name": "indef2-3",
+    "text": "1. Every situation in which Alice sees a child is a situation in which (Alice is happy).\n2. The visit is a situation in which Alice sees a child.\n3. Therefore, the visit is a situation in which (Alice is happy). [1,2]\n",
+    "valid": false,
+    "rule": "amb.quantifier-negation"
+  },
+  {
+    "name": "indef2-4",
+    "text": "1. Every student who reads a book is happy.\n2. Alice is a student who reads a book.\n3. Therefore, Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.quantifier-negation"
+  },
+  {
+    "name": "indef2-5",
+    "text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]\n",
+    "valid": false,
+    "rule": "amb.restrictor_pp"
+  },
+  {
+    "name": "singer-step-2",
+    "text": "1. Every situation in which (it is true that ((I am walking past a shallow pond) and (I see a child whose drowning is occurring in the pond))) is a situation in which (it is true that ((wading in together with pulling the child out will mean getting my clothes muddy) and (getting my clothes muddy is insignificant) and (the death of the child would presumably be a very bad thing))).\n2. Therefore, Every situation in which (it is true that ((I am walking past a shallow pond) and (I see a child whose drowning is occurring in the pond))) is a situation in which (it is true that ((wading in together with pulling the child out will mean getting my clothes muddy) and (getting my clothes muddy is insignificant) and (the death of the child would presumably be a very bad thing))). [1]\n",
+    "valid": true,
+    "rule": ""
+  }
+]

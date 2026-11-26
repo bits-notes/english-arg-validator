@@ -2,8 +2,11 @@ package validation
 
 import (
 	"context"
+	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 )
@@ -17,81 +20,70 @@ type rulesDocBlock struct {
 	body      string
 }
 
-func parseRulesDocBlocks(t *testing.T, text string) []rulesDocBlock {
+func parseRulesDocBlocks(t *testing.T, text string, paths ...string) []rulesDocBlock {
 	t.Helper()
+	path := "docs/rules.md"
+	if len(paths) > 0 {
+		path = paths[0]
+	}
+	blocks, err := readRulesDocBlocks(path, text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return blocks
+}
+
+func readRulesDocBlocks(path, text string) ([]rulesDocBlock, error) {
 	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
 	var blocks []rulesDocBlock
-	inFence := false
-	fenceKind := ""
-	fenceForm := ""
-	fenceRule, fenceHint := "", ""
-	fenceStart := 0
-	var bodyLines []string
-
+	var block *rulesDocBlock
+	var body []string
 	for i, line := range lines {
-		lineNo := i + 1
 		trimmed := strings.TrimSpace(line)
-		if !inFence {
+		if block == nil {
 			if !strings.HasPrefix(trimmed, "```") {
 				continue
 			}
 			info := strings.TrimSpace(strings.TrimPrefix(trimmed, "```"))
-			switch {
-			case strings.HasPrefix(info, "argcheck-refused "):
-				parts := strings.Split(strings.TrimPrefix(info, "argcheck-refused "), " | ")
-				if len(parts) != 3 || parts[0] == "" || parts[1] == "" || parts[2] == "" {
-					t.Fatalf("docs/rules.md:%d: refused fence needs rule | fix hint | form", lineNo)
+			block = &rulesDocBlock{kind: "other", startLine: i + 1}
+			fields := strings.SplitN(info, " ", 2)
+			switch fields[0] {
+			case "argcheck-refused":
+				if len(fields) != 2 {
+					return nil, fmt.Errorf("%s:%d: refused fence needs RULE | HINT | FORM", path, i+1)
 				}
-				fenceKind, fenceRule, fenceHint, fenceForm = "refused", parts[0], parts[1], parts[2]
-			case info == "argcheck-accept" || strings.HasPrefix(info, "argcheck-accept "):
-				fenceKind = "accept"
-				fenceForm = strings.TrimSpace(strings.TrimPrefix(info, "argcheck-accept"))
-				if fenceForm == "" {
-					t.Fatalf("docs/rules.md:%d: argcheck-accept fence missing form name", lineNo)
+				parts := strings.Split(fields[1], " | ")
+				if len(parts) != 3 || strings.TrimSpace(parts[0]) == "" || strings.TrimSpace(parts[1]) == "" || strings.TrimSpace(parts[2]) == "" {
+					return nil, fmt.Errorf("%s:%d: refused fence needs RULE | HINT | FORM", path, i+1)
 				}
-			case info == "argcheck-reject" || strings.HasPrefix(info, "argcheck-reject "):
-				fenceKind = "reject"
-				fenceForm = strings.TrimSpace(strings.TrimPrefix(info, "argcheck-reject"))
-				if fenceForm == "" {
-					t.Fatalf("docs/rules.md:%d: argcheck-reject fence missing form name", lineNo)
+				block.kind, block.rule, block.hint, block.form = "refused", parts[0], parts[1], parts[2]
+			case "argcheck-accept", "argcheck-reject":
+				if len(fields) != 2 || strings.TrimSpace(fields[1]) == "" {
+					return nil, fmt.Errorf("%s:%d: %s fence missing form name", path, i+1, fields[0])
 				}
-			case strings.HasPrefix(info, "argcheck"):
-				t.Fatalf("docs/rules.md:%d: unrecognized argcheck fence %q", lineNo, info)
+				block.kind, block.form = strings.TrimPrefix(fields[0], "argcheck-"), strings.TrimSpace(fields[1])
 			default:
-				fenceKind = "other"
-				fenceForm = ""
+				if strings.HasPrefix(info, "argcheck") {
+					return nil, fmt.Errorf("%s:%d: unrecognized argcheck fence %q", path, i+1, info)
+				}
 			}
-			inFence = true
-			fenceStart = lineNo
-			bodyLines = bodyLines[:0]
 			continue
 		}
-
 		if trimmed == "```" {
-			if fenceKind == "accept" || fenceKind == "reject" || fenceKind == "refused" {
-				blocks = append(blocks, rulesDocBlock{
-					kind:      fenceKind,
-					form:      fenceForm,
-					rule:      fenceRule,
-					hint:      fenceHint,
-					startLine: fenceStart,
-					body:      strings.Join(bodyLines, "\n"),
-				})
+			if block.kind != "other" {
+				block.body = strings.Join(body, "\n")
+				blocks = append(blocks, *block)
 			}
-			inFence = false
-			fenceKind = ""
-			fenceForm = ""
-			fenceRule, fenceHint = "", ""
-			bodyLines = nil
-			continue
+			block = nil
+			body = nil
+		} else {
+			body = append(body, line)
 		}
-		bodyLines = append(bodyLines, line)
 	}
-
-	if inFence {
-		t.Fatalf("docs/rules.md:%d: unclosed code fence", fenceStart)
+	if block != nil {
+		return nil, fmt.Errorf("%s:%d: unclosed code fence", path, block.startLine)
 	}
-	return blocks
+	return blocks, nil
 }
 
 // checkRulesDocArgument runs the exact local check sequence used by cmd/english-arg-validator.
@@ -99,19 +91,71 @@ func checkRulesDocArgument(argument string) (bool, EntailmentGateReport, string)
 	argument = strings.TrimSpace(argument)
 	syntax := Validate(context.Background(), BuiltinSpec(BuiltinNumberedArgumentSyntax), argument)
 	if !syntax.Passed {
-		return false, EntailmentGateReport{}, "syntax: " + syntax.Message
+		// Preserve parser-owned structured refusals, but do not run entailment
+		// after a graph/syntax error that would stop the CLI before the gate.
+		steps, _ := syntax.Details["steps"].([]EntailmentGateStepReport)
+		report := EntailmentGateReport{Steps: steps}
+		// Declaration errors fail before numbered steps exist, but still carry a
+		// structured rule ID (details.rule, e.g. decl.closed_word). Record it as a
+		// synthetic refusal so argcheck-refused fences can name decl.* rules.
+		if rule, ok := syntax.Details["rule"].(string); ok && rule != "" {
+			report.Steps = append(report.Steps, EntailmentGateStepReport{Refusal: &StepRefusal{Rule: rule}})
+		}
+		return false, report, "syntax: " + syntax.Message
 	}
 	report, entailment := CheckEntailmentGate(argument)
 	return entailment.Passed, report, entailment.Message
 }
 
-func TestDocsRulesExamples(t *testing.T) {
-	raw, err := os.ReadFile(filepath.Join("..", "docs", "rules.md"))
-	if err != nil {
-		t.Fatalf("read docs/rules.md: %v", err)
+var updateDocsExamples = flag.Bool("update-docs-examples", false, "rewrite stale refused rule IDs in docs/rules.md and docs/coverage.md")
+
+func docRules(report EntailmentGateReport) []string {
+	ids := map[string]bool{}
+	for _, step := range report.Steps {
+		if step.Passed || step.Refusal == nil {
+			continue
+		}
+		ids[step.Refusal.Rule] = true
+		for _, id := range step.Refusal.AlsoRefuses {
+			ids[id] = true
+		}
 	}
-	blocks := parseRulesDocBlocks(t, string(raw))
-	if len(blocks) == 0 {
+	var out []string
+	for id := range ids {
+		out = append(out, id)
+	}
+	sort.Strings(out)
+	return out
+}
+
+func docRefusalMatches(valid bool, report EntailmentGateReport, rule, hint, msg string) bool {
+	if valid || !strings.Contains(strings.ToLower(msg), strings.ToLower(hint)) {
+		return false
+	}
+	for _, id := range docRules(report) {
+		if id == rule {
+			return true
+		}
+	}
+	return false
+}
+
+func TestDocsRulesExamples(t *testing.T) {
+	for _, name := range []string{"rules.md", "coverage.md"} {
+		t.Run(name, func(t *testing.T) { checkDocsExamples(t, name) })
+	}
+}
+
+func checkDocsExamples(t *testing.T, name string) {
+	raw, err := os.ReadFile(filepath.Join("..", "docs", name))
+	if err != nil {
+		t.Fatalf("read docs/%s: %v", name, err)
+	}
+	blocks := parseRulesDocBlocks(t, string(raw), "docs/"+name)
+	lines := strings.Split(string(raw), "\n")
+	knownRules := docsRuleIDs(t)
+	coveredRules := map[string]bool{}
+	if len(blocks) == 0 && name == "rules.md" {
 		t.Fatal("docs/rules.md contains no argcheck-accept or argcheck-reject blocks")
 	}
 
@@ -127,20 +171,52 @@ func TestDocsRulesExamples(t *testing.T) {
 
 	for _, block := range blocks {
 		if !knownForms[block.form] {
-			t.Fatalf("docs/rules.md:%d: unknown catalog form %q", block.startLine, block.form)
+			t.Fatalf("docs/%s:%d: unknown catalog form %q", name, block.startLine, block.form)
 		}
 		valid, report, msg := checkRulesDocArgument(block.body)
 		switch block.kind {
 		case "refused":
-			// The example remains checked, with its v44 rule and rewrite hint.
 			refusedCount[block.form]++
-			if valid || !strings.Contains(strings.ToLower(msg), strings.ToLower(block.hint)) {
-				t.Errorf("docs/rules.md:%d: %s expected refusal with %q: %s\n%s", block.startLine, block.rule, block.hint, msg, block.body)
+			actual := docRules(report)
+			matched := false
+			for _, id := range actual {
+				if id == block.rule {
+					matched = true
+				}
 			}
+			verdict := "refused"
+			if valid {
+				verdict = "accept"
+			} else if len(actual) == 0 {
+				verdict = "reject (no structured refusal)"
+			}
+			diagnostic := fmt.Sprintf("docs/%s:%d: recorded refused rule=%q; actual %s rules=%q: %s", name, block.startLine, block.rule, verdict, actual, msg)
+			if !knownRules[block.rule] {
+				t.Errorf("%s; unknown rule ID", diagnostic)
+			}
+			if !valid && !matched && *updateDocsExamples {
+				for _, step := range report.Steps {
+					if step.Refusal != nil && knownRules[step.Refusal.Rule] {
+						lines[block.startLine-1] = strings.Replace(lines[block.startLine-1], "argcheck-refused "+block.rule+" |", "argcheck-refused "+step.Refusal.Rule+" |", 1)
+						t.Log(diagnostic + "; updated RULE (review hint and explanation)")
+						block.rule = step.Refusal.Rule
+						matched = true
+						break
+					}
+				}
+			}
+			if !docRefusalMatches(valid, report, block.rule, block.hint, msg) {
+				t.Errorf("%s; required hint substring %q", diagnostic, block.hint)
+			}
+
+			if !valid && matched {
+				coveredRules[block.rule] = true
+			}
+
 		case "accept":
 			acceptedCount[block.form]++
 			if !valid {
-				t.Errorf("docs/rules.md:%d: accept block for %q was NOT CERTIFIED: %s\n%s", block.startLine, block.form, msg, block.body)
+				t.Errorf("docs/%s:%d: recorded accept rule=<none> form=%q; actual reject/refused rules=%q: %s\n%s", name, block.startLine, block.form, docRules(report), msg, block.body)
 				continue
 			}
 			used := false
@@ -151,13 +227,35 @@ func TestDocsRulesExamples(t *testing.T) {
 				}
 			}
 			if !used {
-				t.Errorf("docs/rules.md:%d: accept block for %q passed without using %q; steps=%+v\n%s", block.startLine, block.form, block.form, report.Steps, block.body)
+				t.Errorf("docs/%s:%d: recorded accept rule=<none> form=%q; actual accept rule=<none> without using form; steps=%+v\n%s", name, block.startLine, block.form, report.Steps, block.body)
 			}
 		case "reject":
 			rejectedCount[block.form]++
 			if valid {
-				t.Errorf("docs/rules.md:%d: reject block for %q was VALID; steps=%+v\n%s", block.startLine, block.form, report.Steps, block.body)
+				t.Errorf("docs/%s:%d: recorded reject rule=<none> form=%q; actual accept rule=<none>; steps=%+v\n%s", name, block.startLine, block.form, report.Steps, block.body)
 			}
+		}
+	}
+
+	if *updateDocsExamples && strings.Join(lines, "\n") != string(raw) {
+		if err := os.WriteFile(filepath.Join("..", "docs", name), []byte(strings.Join(lines, "\n")), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if name != "rules.md" {
+		return
+	} // coverage.md fences are checked; coverage is owned by rules.md.
+	for id, reason := range docsRuleExceptions {
+		if !knownRules[id] || reason == "" {
+			t.Errorf("stale or unexplained docs rule exception %q", id)
+		}
+		if coveredRules[id] {
+			t.Errorf("remove obsolete docs rule exception %q: an executable fence covers it", id)
+		}
+	}
+	for id := range knownRules {
+		if !coveredRules[id] && docsRuleExceptions[id] == "" {
+			t.Errorf("docs/rules.md: missing argcheck-refused fence for %s", id)
 		}
 	}
 

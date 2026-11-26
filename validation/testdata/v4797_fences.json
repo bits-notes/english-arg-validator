@@ -1,0 +1,580 @@
+[
+  {
+    "Source": "v4797-brief.md",
+    "Number": 1,
+    "Text": "1. Every student is such that that student is happy in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice is happy in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 2,
+    "Text": "Names: Hamlet\n1. Every student is such that that student sleeps in Hamlet.\n2. Alice is a student.\n3. Alice sleeps in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 3,
+    "Text": "1. Every member is such that that member is a speaker in the house.\n2. Alice is a member.\n3. Therefore, Alice is a speaker in the house. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 4,
+    "Text": "1. Every student is such that that student sleeps in the virtual world.\n2. Alice is a student.\n3. Alice sleeps in the virtual world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 5,
+    "Text": "1. Every prince in Hamlet is mad.\n2. It is not the case that Alice is mad.\n3. Therefore, it is not the case that Alice is a prince in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 6,
+    "Text": "1. Alice is a king or Bob is a duke in Hamlet.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 7,
+    "Text": "1. Alice is rich or Bob is poor on paper.\n2. It is not the case that Alice is rich.\n3. Therefore, Bob is poor on paper. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 8,
+    "Text": "1. Every student is such that that student sleeps in the room.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the room. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 9,
+    "Text": "1. Every student is such that that student sleeps in Paris.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Paris. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 10,
+    "Text": "1. Every student is such that that student sleeps in France.\n2. Alice is a student.\n3. Therefore, Alice sleeps in France. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 11,
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 12,
+    "Text": "1. Every ghost in the room is a king.\n2. Every king is rich.\n3. Therefore, every ghost in the room is rich. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 13,
+    "Text": "1. Alice is a king or Bob is a duke in the room.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in the room. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 14,
+    "Text": "1. Every student is such that that student sleeps in the old garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the old garden. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 15,
+    "Text": "Places: Avonlea\n1. Every student is such that that student sleeps in Avonlea.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Avonlea. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": false,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 16,
+    "Text": "1. If Alice is home, then it appears that Bob is home.\n2. It is not the case that it appears that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 17,
+    "Text": "1. If Alice is home, then it is not unlikely that Bob is home.\n2. It is not the case that it is not unlikely that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 18,
+    "Text": "1. If Alice sleeps, then it is true that Alice sleeps.\n2. It is not the case that it is true that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 19,
+    "Text": "1. If Alice is home, then Bob is home.\n2. It is not the case that Bob is home.\n3. Therefore, it is not the case that Alice is home. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Number": 20,
+    "Text": "Names: Alice, ALICE\n1. Alice is happy.\n2. ALICE is happy. [1]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "C"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 2,
+    "Text": "1. Every student is such that that student sleeps in the room.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the room. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is happy in the world.\n2. Alice is a student.\n3. Therefore, Alice is happy in the world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 4,
+    "Text": "1. Every citizen is such that that citizen is a voter in the country.\n2. Alice is a citizen.\n3. Therefore, Alice is a voter in the country. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 5,
+    "Text": "1. Every member is such that that member is a speaker in the house.\n2. Alice is a member.\n3. Therefore, Alice is a speaker in the house. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 14,
+    "Text": "1. Every member is a speaker in the house.\n2. Alice is a member.\n3. Therefore, Alice is a speaker in the house. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 9,
+    "Text": "1. Every student is such that that student is holy in the church.\n2. Alice is a student.\n3. Therefore, Alice is holy in the church. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 6,
+    "Text": "1. Every student is such that that student is happy in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice is happy in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 11,
+    "Text": "1. Every student sleeps in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 7,
+    "Text": "1. Every senator is such that that senator sleeps in Congress.\n2. Alice is a senator.\n3. Therefore, Alice sleeps in Congress. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 129,
+    "Text": "1. Every ghost in Hamlet is a king.\n2. Every king is rich.\n3. Therefore, every ghost in Hamlet is rich. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 135,
+    "Text": "1. Every prince in Hamlet is mad.\n2. It is not the case that Alice is mad.\n3. Therefore, it is not the case that Alice is a prince in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 174,
+    "Text": "1. Alice is a king or Bob is a duke in Hamlet.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 197,
+    "Text": "1. Alice is rich or Bob is poor on paper.\n2. It is not the case that Alice is rich.\n3. Therefore, Bob is poor on paper. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 124,
+    "Text": "1. Every dragon in the world is fierce.\n2. Smaug is a dragon in the world.\n3. Therefore, Smaug is fierce. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 125,
+    "Text": "1. Every player in the room is a winner.\n2. Alice is a player in the room.\n3. Therefore, Alice is a winner. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 180,
+    "Text": "1. Alice is a king or Bob is a duke in the room.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in the room. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 188,
+    "Text": "1. Alice is a king or Bob is a duke in the country.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in the country. [1,2]",
+    "Valid": true,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 1,
+    "Text": "Names: Hamlet\n1. Every student is such that that student sleeps in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 33,
+    "Text": "Names: Hamlet\n1. Every student is a person in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice is a person in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is rich in the virtual world.\n2. Alice is a student.\n3. Therefore, Alice is rich in the virtual world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 39,
+    "Text": "1. Every student is such that that student is happy in the alternate world.\n2. Alice is a student.\n3. Therefore, Alice is happy in the alternate world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 36,
+    "Text": "1. Every student is a hero in the virtual world.\n2. Alice is a student.\n3. Therefore, Alice is a hero in the virtual world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 5,
+    "Text": "Names: Congress\n1. Every student is such that that student is equal in Congress.\n2. Alice is a student.\n3. Therefore, Alice is equal in Congress. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 35,
+    "Text": "1. Every student is such that that student is rich in the church.\n2. Alice is a student.\n3. Therefore, Alice is rich in the church. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 8,
+    "Text": "Names: Hamlet\n1. Every student is such that that student sleeps in the world of Hamlet.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the world of Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 6,
+    "Text": "1. Every student is such that that student sleeps in the game room.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the game room. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 17,
+    "Text": "1. If Alice is rich, then it appears that Bob is rich.\n2. It is not the case that it appears that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 60,
+    "Text": "1. If Alice is rich, then it appears that Bob is rich.\n2. It is not the case that it appears that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 19,
+    "Text": "1. If Alice is rich, then it is not clear that Bob is rich.\n2. It is not the case that it is not clear that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexA",
+    "Number": 20,
+    "Text": "1. If Alice is rich, then it is not obvious that Bob is rich.\n2. It is not the case that it is not obvious that Bob is rich.\n3. Therefore, it is not the case that Alice is rich. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 1,
+    "Text": "Names: Hamlet\n1. Every student is such that that student sleeps in Hamlet.\n2. Alice is a student.\n3. Alice sleeps in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 4,
+    "Text": "Names: Congress\n1. Every student is such that that student is guilty in Congress.\n2. Alice is a student.\n3. Alice is guilty in Congress. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 8,
+    "Text": "Names: Utopia\n1. Every student is such that that student is happy in Utopia.\n2. Alice is a student.\n3. Alice is happy in Utopia. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 61,
+    "Text": "Names: Hamlet\n1. Every student is such that that student is dead in Hamlet.\n2. Alice is a student.\n3. Alice is dead in Hamlet. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 2,
+    "Text": "1. Every student is such that that student sleeps in the virtual world.\n2. Alice is a student.\n3. Alice sleeps in the virtual world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 7,
+    "Text": "1. Every student is such that that student sleeps in the game world.\n2. Alice is a student.\n3. Alice sleeps in the game world. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "A"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 17,
+    "Text": "1. If Alice is home, then it appears that Bob is home.\n2. It is not the case that it appears that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 18,
+    "Text": "1. If Alice is home, then it is not obvious that Bob is home.\n2. It is not the case that it is not obvious that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 63,
+    "Text": "1. If Alice is home, then it follows that Bob is home.\n2. It is not the case that it follows that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 64,
+    "Text": "1. If Alice is home, then it is not unlikely that Bob is home.\n2. It is not the case that it is not unlikely that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "B"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 53,
+    "Text": "Names: Alice, ALICE\n1. Alice is happy.\n2. ALICE is happy. [1]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "C"
+  },
+  {
+    "Source": "r14/codexB",
+    "Number": 3,
+    "Text": "1. Every student is such that that student is rich in the country.\n2. Alice is a student.\n3. Alice is rich in the country. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "F"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 189,
+    "Text": "1. If Alice is a prince, then Bob is a duke in Hamlet.\n2. It is not the case that Bob is a duke in Hamlet.\n3. Therefore, it is not the case that Alice is a prince. [1,2]",
+    "Valid": false,
+    "Rules": null,
+    "BaseValid": true,
+    "Stage": "G"
+  },
+  {
+    "Source": "r14/claude",
+    "Number": 84,
+    "Text": "1. Every student is such that that student is a king in the church.\n2. Alice is a student.\n3. Therefore, Alice is a king in the church. [1,2]",
+    "Valid": false,
+    "Rules": [
+      "amb.scaffold_trailing_hedge"
+    ],
+    "BaseValid": false,
+    "Stage": "H"
+  }
+]

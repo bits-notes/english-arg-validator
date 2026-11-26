@@ -56,7 +56,7 @@ func TestParaphraseDocsRulesGolden(t *testing.T) {
 			}
 			lines = append(lines, fmt.Sprintf("step %d: %s", step.Step, step.Paraphrase))
 		}
-		again, _ := CheckEntailmentGate(block.body)
+		again, _ := checkInferenceGate(block.body)
 		for i := range report.Steps {
 			if report.Steps[i].Paraphrase != again.Steps[i].Paraphrase {
 				t.Fatalf("nondeterministic %s", block.form)
@@ -113,7 +113,7 @@ func TestParaphraseRenderings(t *testing.T) {
 	b := &folFormula{op: "atom", symbol: "human", terms: []string{"$x"}}
 	q := fol("every", fol("implies", a, b))
 	q.symbol = "$x"
-	if got := readingFOL(q); got != `∀X1 (("man"(X1) → "human"(X1)))` {
+	if got := readingFOL(q); got != `∀X1 (("man"(X1) ⇒ "human"(X1)))` {
 		t.Fatal(got)
 	}
 	if got := readingMP("Rex arrived", "Rex was seen"); got != `Premise: if "Rex arrived", then "Rex was seen". Premise: "Rex arrived". So: "Rex was seen".` {
@@ -125,7 +125,7 @@ func TestParaphraseRenderings(t *testing.T) {
 		{"1. Every x is such that x is red.\n2. Therefore, Rex is red. [1]", "∀X1"},
 	}
 	for _, tc := range cases {
-		report, result := CheckEntailmentGate(tc.argument)
+		report, result := checkInferenceGate(tc.argument)
 		if !result.Passed {
 			t.Fatal(result.Message)
 		}
@@ -169,7 +169,7 @@ func TestRefusalLegacyFields(t *testing.T) {
 		t.Run(tc.Name, func(t *testing.T) {
 			syntax := Validate(context.Background(), BuiltinSpec(BuiltinNumberedArgumentSyntax), tc.Argument)
 			checkPinnedResult(t, syntax, tc.Syntax)
-			report, result := CheckEntailmentGate(tc.Argument, EntailmentGateOptions{StrictNotes: true})
+			report, result := checkInferenceGate(tc.Argument, EntailmentGateOptions{StrictNotes: true})
 			if tc.Entailment != nil {
 				checkPinnedResult(t, result, tc.Entailment)
 			}
@@ -258,7 +258,7 @@ func TestRefusalRuneOffsets(t *testing.T) {
 
 func TestRefusalWithoutNotesAndValidateSurface(t *testing.T) {
 	text := "1. If he sings, then the bell rings.\n2. He sings.\n3. Therefore, the bell rings. [1,2]"
-	report, result := CheckEntailmentGate(text)
+	report, result := checkInferenceGate(text)
 	if result.Passed || len(report.Steps) != 1 {
 		t.Fatal(result)
 	}
@@ -281,7 +281,7 @@ func TestRefusalWithoutNotesAndValidateSurface(t *testing.T) {
 
 func TestParaphrasePostposedAndDischarge(t *testing.T) {
 	text := "1. The door opens if the bell rings.\n2. The bell rings.\n3. Therefore, the door opens. [1,2]"
-	report, result := CheckEntailmentGate(text)
+	report, result := checkInferenceGate(text)
 	if !result.Passed {
 		t.Fatal(result.Message)
 	}
@@ -289,7 +289,7 @@ func TestParaphrasePostposedAndDischarge(t *testing.T) {
 		t.Fatal(report.Steps[0].Paraphrase)
 	}
 	text = "| 1. Suppose Alice sings.\n| 2. Therefore, Alice sings. [1]\n3. Therefore, if Alice sings, then Alice sings. [1-2]"
-	report, result = CheckEntailmentGate(text)
+	report, result = checkInferenceGate(text)
 	if !result.Passed {
 		t.Fatal(result.Message)
 	}
@@ -300,7 +300,7 @@ func TestParaphrasePostposedAndDischarge(t *testing.T) {
 
 func TestParaphraseNecessitation(t *testing.T) {
 	text := "1. Necessarily, if rain falls, then streets get wet.\n2. Necessarily, rain falls.\n3. Therefore, necessarily, streets get wet. [1,2]"
-	r, result := CheckEntailmentGate(text)
+	r, result := checkInferenceGate(text)
 	if !result.Passed {
 		t.Fatal(result.Message)
 	}
@@ -319,7 +319,7 @@ func TestParaphraseCanonicalCategorical(t *testing.T) {
 		{"1. Every cat is a hunter.\n2. No hunter is lazy.\n3. Therefore, no cat is lazy. [1,2]", `For every X1: if X1 is in the class "cat", then X1 is a hunter. For every X1: if X1 is a hunter, then it is not the case that X1 is lazy. So: For every X1: if X1 is in the class "cat", then it is not the case that X1 is lazy.`},
 	}
 	for _, tc := range cases {
-		report, result := CheckEntailmentGate(tc.argument)
+		report, result := checkInferenceGate(tc.argument)
 		if !result.Passed {
 			t.Fatal(result.Message)
 		}

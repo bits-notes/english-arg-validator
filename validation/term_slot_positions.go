@@ -319,6 +319,9 @@ func (policy strictRules) indefiniteSlotDiagnosis(template string, premise Numbe
 			ti = len([]rune(template[:ti]))
 			if !policy.singularBindingSafe(templateRunes, ti, concrete, runeStart, value) {
 				shown := originalCaseSpan(value, premise.Statement)
+				if policy.coordinatedAdjectives(shown) {
+					return fmt.Sprintf("slot.value_singular: premise %d binds a schematic variable to %q; %s", premise.Number, shown, coordinatedAdjectiveHint)
+				}
 				return fmt.Sprintf("slot.value_singular: premise %d binds a schematic variable to %q; the value fails the term allowlist or agreement checks; a bare plural or mass term (dogs, water) has no fixed quantity and its reading can shift, while a quantity or indefinite phrase need not be one thing. Rewrite the claim with an explicit quantifier (some dogs, every dog). Name the thing (with capitalization evidenced away from sentence start or Therefore/So/Thus/Hence), use a singular definite description (the N, for example the dog), or state existence as its own premise and then name it. Write the phrase itself into the rule instead of a variable (%q)", premise.Number, shown, literalRuleSuggestion(template, variable, shown))
 			}
 			if policy.indefiniteBindingPositionSafe(concrete, runeStart, value) {

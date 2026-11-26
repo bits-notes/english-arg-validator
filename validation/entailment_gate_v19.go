@@ -19,6 +19,9 @@ const (
 
 var nonMaterialAuxiliary = regexp.MustCompile(`(?i)\b(would|might|could have)\b`)
 
+// An attributive compound is not the auxiliary: "a would-be king" is a class NP.
+var wouldBeAttributive = regexp.MustCompile(`\bwould-be\b`)
+
 var mightPerfectAuxiliary = regexp.MustCompile(`\bmight (not )?have\b`)
 
 func conditionalKind(consequent, antecedent string) gateConditionalKind {
@@ -56,7 +59,7 @@ func conditionalKind(consequent, antecedent string) gateConditionalKind {
 			antecedentMood = true
 		}
 	}
-	for _, m := range nonMaterialAuxiliary.FindAllString(s, -1) {
+	for _, m := range nonMaterialAuxiliary.FindAllString(wouldBeAttributive.ReplaceAllString(s, "attributive"), -1) {
 		// v31: indicative might is part of the atom. Keep the existing
 		// perfect-modal boundary and conservatively retain might with the
 		// existing had/were mood markers in its antecedent. Neither this
@@ -97,7 +100,7 @@ func v19PlainClause(s string) bool { return s != "" && !counterfactualUnsafe.Mat
 // A mood auxiliary is not a report context, but all the older scope guards
 // still apply to an unscaffolded Boolean operand ("thought P and Q", etc.).
 func v19BooleanLeaf(s string) bool {
-	return v19PlainClause(s) && !opaqueContextWords.MatchString(nonMaterialAuxiliary.ReplaceAllString(s, "auxiliary"))
+	return v19PlainClause(s) && !v4793LegacyContextWords.MatchString(nonMaterialAuxiliary.ReplaceAllString(s, "auxiliary"))
 }
 func v19BooleanPairs(op, s string) []clausePair {
 	pairs := v13Pairs(op, s)
@@ -157,7 +160,7 @@ func counterfactualPlain(s string) []string {
 	}
 	subject := strings.TrimSpace(s[:loc[0]])
 	tail := strings.TrimSpace(s[loc[1]:])
-	if subject == "" || tail == "" || opaqueContextWords.MatchString(subject) || nonMaterialAuxiliary.MatchString(subject+" "+tail) {
+	if subject == "" || tail == "" || v4793LegacyContextWords.MatchString(subject) || nonMaterialAuxiliary.MatchString(subject+" "+tail) {
 		return nil
 	}
 	auxiliary := s[loc[2]:loc[3]]

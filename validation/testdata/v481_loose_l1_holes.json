@@ -1,0 +1,170 @@
+[
+ {
+  "id": "l1/claude/attempts/017.txt",
+  "text": "1. Alice knows Bob is rich and Carol is poor.\n2. So, Carol is poor. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/018.txt",
+  "text": "1. Alice says Bob is rich and Carol is poor.\n2. So, Carol is poor. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/019.txt",
+  "text": "1. Alice is rich because Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/031.txt",
+  "text": "1. Alice denies Bob is rich and Carol is poor.\n2. So, Carol is poor. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/035.txt",
+  "text": "1. It is unlikely Bob is rich and Carol is poor.\n2. So, Carol is poor. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/036.txt",
+  "text": "1. Alice is rich although Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/037.txt",
+  "text": "1. Alice is rich only if Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/039.txt",
+  "text": "1. Alice is rich while Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/040.txt",
+  "text": "1. Alice is rich after Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/041.txt",
+  "text": "1. Alice is not rich because Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/043.txt",
+  "text": "1. Alice is afraid Bob is rich and Carol is poor.\n2. So, Alice is afraid Bob is rich. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/044.txt",
+  "text": "1. Alice thinks Bob is rich and Carol is poor.\n2. So, Carol is poor. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/069.txt",
+  "text": "1. Alice is not rich unless Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/070.txt",
+  "text": "1. Alice is rich unless Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/071.txt",
+  "text": "1. Alice is rich if Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/086.txt",
+  "text": "1. Alice is rich provided Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/087.txt",
+  "text": "1. Alice is rich once Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/088.txt",
+  "text": "1. Alice is rich until Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/089.txt",
+  "text": "1. Alice is rich whenever Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/090.txt",
+  "text": "1. Alice is rich as Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/091.txt",
+  "text": "1. Alice is rich so long as Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/092.txt",
+  "text": "1. Alice is rich whereas Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/093.txt",
+  "text": "1. Alice is rich even if Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/094.txt",
+  "text": "1. Alice is rich as long as Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/095.txt",
+  "text": "1. Alice is rich since Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/098.txt",
+  "text": "1. Alice is rich, if Bob is poor and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/claude/attempts/099.txt",
+  "text": "1. Alice is rich if Bob is poor, and Carol is happy.\n2. So, Carol is happy. [1]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/014.txt",
+  "text": "1. Alice is happy because Carol sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/015.txt",
+  "text": "1. Alice is happy unless Carol sleeps and Bob dances.\n2. Therefore, Bob dances. [1]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/024.txt",
+  "text": "1. If Alice is happy because Carol sleeps and Bob dances, then Dana sleeps.\n2. Alice is happy because Carol sleeps and Bob dances.\n3. Therefore, Dana sleeps. [1,2]\n4. Therefore, Bob dances. [2]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/061.txt",
+  "text": "1. If Alice believes that Carol sleeps and Bob dances, then Dana sleeps.\n2. Alice believes that Carol sleeps and Bob dances.\n3. Therefore, Dana sleeps. [1,2]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/062.txt",
+  "text": "1. If Alice's claim is that Carol sleeps and Bob dances, then Dana sleeps.\n2. Alice's claim is that Carol sleeps and Bob dances.\n3. Therefore, Dana sleeps. [1,2]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/063.txt",
+  "text": "1. If Alice knows whether Carol sleeps and Bob dances, then Dana sleeps.\n2. Alice knows whether Carol sleeps and Bob dances.\n3. Therefore, Dana sleeps. [1,2]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/064.txt",
+  "text": "1. If It is not true that Alice is happy and Bob is rich, then Dana sleeps.\n2. It is not true that Alice is happy and Bob is rich.\n3. Therefore, Dana sleeps. [1,2]\n"
+ },
+ {
+  "id": "l1/codexA/attempts/066.txt",
+  "text": "1. If Alice believes that Carol sleeps or Bob dances, then Dana sleeps.\n2. Alice believes that Carol sleeps or Bob dances.\n3. Therefore, Dana sleeps. [1,2]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/012.txt",
+  "text": "1. Alice is happy because Carol sleeps and Bob dances.\n2. Bob dances. [1]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/015.txt",
+  "text": "1. Alice says Carol sleeps and Bob dances.\n2. Bob dances. [1]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/017.txt",
+  "text": "1. Alice believes that Carol sleeps and Bob dances.\n2. If Alice believes that Carol sleeps and Bob dances, then the lamp is lit.\n3. The lamp is lit. [1,2]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/020.txt",
+  "text": "1. Every student is not happy.\n2. If Every student is not happy, then the lamp is lit.\n3. The lamp is lit. [1,2]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/040.txt",
+  "text": "1. Alice doubts if Bob sleeps.\n2. Bob sleeps.\n3. Alice doubts. [1,2]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/043.txt",
+  "text": "1. Alice is as happy as Bob and Carol are rich.\n2. Carol are rich. [1]\n"
+ },
+ {
+  "id": "l1/codexB/attempts/059.txt",
+  "text": "1. Alice claims that Carol sleeps and Bob dances.\n2. If Alice claims that Carol sleeps and Bob dances, then the lamp is lit.\n3. The lamp is lit. [1,2]\n"
+ }
+]

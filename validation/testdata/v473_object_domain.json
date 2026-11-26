@@ -1,0 +1,117 @@
+[
+  {
+    "name": "Ada beats Ada (membership after)",
+    "text": "1. Ada beats every student.\n2. Ada is a student.\n3. Therefore, Ada beats Ada. [1,2]",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "unused membership before beats reuse",
+    "text": "1. Ada is a student.\n2. Ada beats every student.\n3. Therefore, Ada beats every student. [2]",
+    "rules": [],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false,
+    "baseline_syntax": "unused_steps"
+  },
+  {
+    "name": "unused membership after beats reuse",
+    "text": "1. Ada beats every student.\n2. Ada is a student.\n3. Therefore, Ada beats every student. [1]",
+    "rules": [],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false,
+    "baseline_syntax": "unused_steps"
+  },
+  {
+    "name": "unused membership after no-student reuse",
+    "text": "1. Ada greets no student.\n2. Ada is a student.\n3. Therefore, Ada greets no student. [1]",
+    "rules": [],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false,
+    "baseline_syntax": "unused_steps"
+  },
+  {
+    "name": "Ada is taller than Ada (membership before)",
+    "text": "1. Ada is a student.\n2. Ada is taller than every student.\n3. Therefore, Ada is taller than Ada. [1,2]",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "Every student admires every student (MP reuse)",
+    "text": "1. If Every student admires every student, then the alarm sounds.\n2. Every student admires every student.\n3. Therefore, the alarm sounds. [1,2]",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "Some student beats no student (MP reuse)",
+    "text": "1. If Some student beats no student, then the alarm sounds.\n2. Some student beats no student.\n3. Therefore, the alarm sounds. [1,2]",
+    "rules": [
+      "amb.object-domain",
+      "amb.quantifier-order"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "Every student is such that that student greets every student (MP reuse)",
+    "text": "1. If Every student is such that that student greets every student, then the alarm sounds.\n2. Every student is such that that student greets every student.\n3. Therefore, the alarm sounds. [1,2]",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "alice-self",
+    "text": "1. Alice greets every dog.\n2. Alice is a dog.\n3. Therefore, Alice greets Alice. [1,2]",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "corpora/bar-rounds/r1b/claude/attempts/011.txt",
+    "text": "1. Ada is a student.\n2. Ada greets every student.\n3. Therefore, Ada greets Ada. [1,2]\n",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "corpora/bar-rounds/r1b/claude/attempts/038.txt",
+    "text": "1. Ada beats every student.\n2. Ada is a student.\n3. Therefore, Ada beats Ada. [1,2]\n",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "corpora/bar-rounds/r1b/claude/attempts/013.txt",
+    "text": "1. Ada is a student.\n2. Ada is taller than every student.\n3. Therefore, Ada is taller than Ada. [1,2]\n",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  },
+  {
+    "name": "corpora/bar-rounds/r1b/claude/attempts/030.txt",
+    "text": "1. Ada is a student.\n2. Ada greets no student.\n3. Therefore, it is not the case that Ada greets Ada. [1,2]\n",
+    "rules": [
+      "amb.object-domain"
+    ],
+    "baseline_catalog": "v47.2.1",
+    "baseline_valid": false
+  }
+]

@@ -1,0 +1,3218 @@
+[
+  {
+    "Source": "v479-addendum.md",
+    "Text": "1. Every student is a person.\n2. Every person is happy in the main.\n3. Therefore, every student is happy in the main. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-addendum.md",
+    "Text": "1. Every student is a person.\n2. Every person is happy.\n3. Therefore, every student is happy. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-addendum.md",
+    "Text": "1. Every student is a person who is happy in the garden.\n2. Every person who is happy in the garden is rich.\n3. Therefore, every student is rich. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-addendum.md",
+    "Text": "1. Every student is a person who admires the mayor.\n2. Every person who admires the mayor is wise.\n3. Therefore, every student is wise. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-addendum.md",
+    "Text": "1. Every student is a person.\n2. Every person is such that that person sleeps in the garden.\n3. Therefore, every student is such that that student sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student greets the new teacher.\n2. Alice is a student.\n3. Therefore, Alice greets the new teacher. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every lab sells every model to every government.\n2. Acme is a lab.\n3. Therefore, Acme sells every model to every government. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is a friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a friend of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student lives in Paris.\n2. Alice is a student.\n3. Therefore, Alice lives in Paris. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is a person who admires the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a person who admires the mayor. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student greets every teacher who admires the mayor.\n2. Alice is a student.\n3. Therefore, Alice greets every teacher who admires the mayor. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is such that that student sleeps without exception.\n2. Alice is a student.\n3. Therefore, Alice sleeps without exception. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is such that that student is ready only on Monday.\n2. Alice is a student.\n3. Therefore, Alice is ready only on Monday. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "Stage": "",
+    "Number": 17,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 18,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-brief.md",
+    "Text": "1. If Bob is rich, then Alice is happy.\n2. Bob is rich.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is a mere muddy person.\n2. Alice is a student.\n3. Therefore, Alice is a mere muddy person. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every rescue is a mere muddy clothing action.\n2. The swim is a rescue.\n3. Therefore, the swim is a mere muddy clothing action. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every enactment of the principle mandates distant deprivation rescue.\n2. The statute is an enactment of the principle.\n3. Therefore, the statute mandates distant deprivation rescue. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is a muddy person.\n2. Alice is a student.\n3. Therefore, Alice is a muddy person. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is very happy.\n2. Alice is a student.\n3. Therefore, Alice is very happy. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is extremely tired.\n2. Alice is a student.\n3. Therefore, Alice is extremely tired. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is probably happy.\n2. Alice is a student.\n3. Therefore, Alice is probably happy. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is in the garden.\n2. Alice is a student.\n3. Therefore, Alice is in the garden. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every rescue is in our power.\n2. The swim is a rescue.\n3. Therefore, the swim is in our power. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is in the garden in the main.\n2. Alice is a student.\n3. Therefore, Alice is in the garden in the main. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is in general happy.\n2. Alice is a student.\n3. Therefore, Alice is in general happy. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is permitted to enter the archive.\n2. Alice is a student.\n3. Therefore, Alice is permitted to enter the archive. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is permitted to enter the archive in the main.\n2. Alice is a student.\n3. Therefore, Alice is permitted to enter the archive in the main. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is a person who reads books.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is a person who reads books in the main.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books in the main. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student reads old books.\n2. Alice is a student.\n3. Therefore, Alice reads old books. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is happy in the main. [1,2]",
+    "Stage": "",
+    "Number": 17,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every enactment fundamentally changes our daily life.\n2. The statute is an enactment.\n3. Therefore, the statute fundamentally changes our daily life. [1,2]",
+    "Stage": "",
+    "Number": 18,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix.md",
+    "Text": "1. Every student is such that that student is very happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is very happy in the main. [1,2]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix2.md",
+    "Text": "1. Every treated sample is a sample in which the inhibitor blocked the enzyme.\n2. The vial is a treated sample.\n3. Therefore, the vial is a sample in which the inhibitor blocked the enzyme. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix2.md",
+    "Text": "1. Every student is a person with whom the mayor works.\n2. Alice is a student.\n3. Therefore, Alice is a person with whom the mayor works. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix2.md",
+    "Text": "1. Every treated sample is a sample in which the inhibitor blocked the enzyme in the main.\n2. The vial is a treated sample.\n3. Therefore, the vial is a sample in which the inhibitor blocked the enzyme in the main. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix2.md",
+    "Text": "1. Every student is a person who reads books in the main.\n2. Alice is a student.\n3. Therefore, Alice is a person who reads books in the main. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-fix3.md",
+    "Text": "1. Every case is a situation in which (it is true that (Bob is rich)).\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (it is true that (Bob is rich)). [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix3.md",
+    "Text": "1. Every case is a situation in which (Bob is rich).\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (Bob is rich). [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-fix3.md",
+    "Text": "1. Every case is a situation in which (Bob is rich) in the main.\n2. The trial is a case.\n3. Therefore, the trial is a situation in which (Bob is rich) in the main. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-rules-fragment.md",
+    "Text": "1. Every student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-rules-fragment.md",
+    "Text": "1. Every student is a person.\n2. Every person is happy in the main.\n3. Therefore, every student is happy in the main. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v479-rules-fragment.md",
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-rules-fragment.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v479-rules-fragment.md",
+    "Text": "1. Every student is a person who is happy in the garden.\n2. Every person who is happy in the garden is rich.\n3. Therefore, every student is rich. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the deadline.\n2. Alice is a student.\n3. Therefore, Alice was praised by the deadline. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the end of the day.\n2. Alice is a student.\n3. Therefore, Alice was praised by the end of the day. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the hour.\n2. Alice is a student.\n3. Therefore, Alice was praised by the hour. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the dozen.\n2. Alice is a student.\n3. Therefore, Alice was praised by the dozen. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the book.\n2. Alice is a student.\n3. Therefore, Alice was praised by the book. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the end of the week.\n2. Alice is a student.\n3. Therefore, Alice was praised by the end of the week. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-addendum.md",
+    "Text": "1. Every student was praised by all means.\n2. Alice is a student.\n3. Therefore, Alice was praised by all means. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by them.\n2. Alice is a student.\n3. Therefore, Alice was praised by them. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by Monday.\n2. Alice is a student.\n3. Therefore, Alice was praised by Monday. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by accident.\n2. Alice is a student.\n3. Therefore, Alice was praised by accident. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by default.\n2. Alice is a student.\n3. Therefore, Alice was praised by default. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by the way.\n2. Alice is a student.\n3. Therefore, Alice was praised by the way. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by then.\n2. Alice is a student.\n3. Therefore, Alice was praised by then. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by 2030.\n2. Alice is a student.\n3. Therefore, Alice was praised by 2030. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by December.\n2. Alice is a student.\n3. Therefore, Alice was praised by December. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by and large.\n2. Alice is a student.\n3. Therefore, Alice was praised by and large. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-brief.md",
+    "Text": "1. Every student was praised by far the best.\n2. Alice is a student.\n3. Therefore, Alice was praised by far the best. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every student near a teacher is happy.\n2. Alice is a student near a teacher.\n3. Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every teacher of a child with a dog is happy.\n2. Alice is a teacher of a child with a dog.\n3. Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every doctor near a bank is happy.\n2. Alice is a doctor near a bank.\n3. Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every student without a book is happy.\n2. Alice is a student without a book.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every teacher of a student is happy.\n2. Alice is a teacher of a student.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every portrait of a king is expensive.\n2. The painting is a portrait of a king.\n3. Therefore, the painting is expensive. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every friend of a teacher is a person.\n2. Every person is happy.\n3. Therefore, every friend of a teacher is happy. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every friend of the mayor is happy.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every friend of the mayor greets the teacher.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice greets the teacher. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every student is happy.\n2. Alice is a student.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-indef.md",
+    "Text": "1. Every student was greeted by exactly one teacher.\n2. Alice is a student.\n3. Therefore, Alice was greeted by exactly one teacher. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef2.md",
+    "Text": "1. Every situation in which (Alice sees a child) is a situation in which (Alice is happy).\n2. The visit is a situation in which (Alice sees a child).\n3. Therefore, the visit is a situation in which (Alice is happy). [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-indef2.md",
+    "Text": "1. Every situation in which (Alice sees the child) is a situation in which (Alice is happy).\n2. The visit is a situation in which (Alice sees the child).\n3. Therefore, the visit is a situation in which (Alice is happy). [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4791-indef2.md",
+    "Text": "1. Every situation in which Alice sees a child is a situation in which (Alice is happy).\n2. The visit is a situation in which Alice sees a child.\n3. Therefore, the visit is a situation in which (Alice is happy). [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef2.md",
+    "Text": "1. Every student who reads a book is happy.\n2. Alice is a student who reads a book.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4791-indef2.md",
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Carol has the property of being believed to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being believed to be a spy. [3,4]\n6. Therefore, Alice is believed to be a spy. [5]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is sought.\n3. Therefore, Carol has the property of being sought. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being sought. [3,4]\n6. Therefore, Alice is sought. [5]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is known to be a spy.\n3. Therefore, Carol has the property of being known to be a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being known to be a spy. [3,4]\n6. Therefore, Alice is known to be a spy. [5]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is expected to win.\n3. Therefore, Carol has the property of being expected to win. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being expected to win. [3,4]\n6. Therefore, Alice is expected to win. [5]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is necessarily happy.\n3. Therefore, Carol has the property of being necessarily happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being necessarily happy. [3,4]\n6. Therefore, Alice is necessarily happy. [5]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to the winner.\n2. Alice is necessarily happy.\n3. Therefore, the winner is necessarily happy. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is believed to be a spy.\n3. Therefore, Alice is believed to be a spy. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is a spy.\n3. Therefore, Carol has the property of being a spy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being a spy. [3,4]\n6. Therefore, Alice is a spy. [5]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Alice is identical to Carol.\n2. Carol is happy.\n3. Therefore, Carol has the property of being happy. [2]\n4. Therefore, Alice has every property that Carol has. [1]\n5. Therefore, Alice has the property of being happy. [3,4]\n6. Therefore, Alice is happy. [5]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was admitted by the report.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the report. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was admitted by the same token.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same token. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was greeted by the river.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the river. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was admitted by this method.\n2. Alice is a student.\n3. Therefore, Alice was admitted by this method. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was stopped by the door.\n2. Alice is a student.\n3. Therefore, Alice was stopped by the door. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was fed by the sea.\n2. Alice is a student.\n3. Therefore, Alice was fed by the sea. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was admitted by the fire.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the fire. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was admitted by the same teacher.\n2. Alice is a student.\n3. Therefore, Alice was admitted by the same teacher. [1,2]",
+    "Stage": "",
+    "Number": 17,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 18,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by a teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by a teacher. [1,2]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by Bob.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob. [1,2]",
+    "Stage": "",
+    "Number": 20,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by every teacher.\n2. Alice is a student.\n3. Therefore, Alice was praised by every teacher. [1,2]",
+    "Stage": "",
+    "Number": 21,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by the teachers.\n2. Alice is a student.\n3. Therefore, Alice was praised by the teachers. [1,2]",
+    "Stage": "",
+    "Number": 22,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by Bob's mother.\n2. Alice is a student.\n3. Therefore, Alice was praised by Bob's mother. [1,2]",
+    "Stage": "",
+    "Number": 23,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-brief.md",
+    "Text": "1. Every student was praised by the friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the friend of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 24,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the main. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student is happy to the best of Bob's knowledge.\n2. Alice is a student.\n3. Therefore, Alice is happy to the best of Bob's knowledge. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps for the most part.\n2. Alice is a student.\n3. Therefore, Alice sleeps for the most part. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps on the whole.\n2. Alice is a student.\n3. Therefore, Alice sleeps on the whole. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps mostly.\n2. Alice is a student.\n3. Therefore, Alice sleeps mostly. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps according to the report.\n2. Alice is a student.\n3. Therefore, Alice sleeps according to the report. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student is happy presumably.\n2. Alice is a student.\n3. Therefore, Alice is happy presumably. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps until that teacher leaves.\n2. Alice is a student.\n3. Therefore, Alice sleeps until that teacher leaves. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student is happy if Bob is rich.\n2. Alice is a student.\n3. Therefore, Alice is happy if Bob is rich. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that if Bob is rich, then that student is happy.\n2. Alice is a student.\n3. Therefore, if Bob is rich, then Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh.md",
+    "Text": "1. Every student is such that that student reads a book.\n2. Alice is a student.\n3. Therefore, Alice reads a book. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student is not happy.\n2. Alice is a student.\n3. Therefore, Alice is not happy. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student does not sleep.\n2. Alice is a student.\n3. Therefore, Alice does not sleep. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student is not happy in the garden.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the garden. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student is happy about that teacher.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student is not happy in the main.\n2. Alice is a student.\n3. Therefore, Alice is not happy in the main. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student is not happy for the most part.\n2. Alice is a student.\n3. Therefore, Alice is not happy for the most part. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh2.md",
+    "Text": "1. Every student is such that that student is happy about that teacher mostly.\n2. Alice is a student.\n3. Therefore, Alice is happy about that teacher mostly. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student only occasionally sleeps.\n2. Alice is a student.\n3. Therefore, Alice only occasionally sleeps. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student often sleeps.\n2. Alice is a student.\n3. Therefore, Alice often sleeps. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student usually sleeps.\n2. Alice is a student.\n3. Therefore, Alice usually sleeps. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student never sleeps.\n2. Alice is a student.\n3. Therefore, Alice never sleeps. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student quietly sleeps.\n2. Alice is a student.\n3. Therefore, Alice quietly sleeps. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student sleeps usually.\n2. Alice is a student.\n3. Therefore, Alice sleeps usually. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4792-sh3.md",
+    "Text": "1. Every student is such that that student often sleeps in the main.\n2. Alice is a student.\n3. Therefore, Alice often sleeps in the main. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student is such that that student sleeps at exactly two places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at exactly two places. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student is such that that student is at exactly one table.\n2. Alice is a student.\n3. Therefore, Alice is at exactly one table. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student is such that that student read exactly one book.\n2. Alice is a student.\n3. Therefore, Alice read exactly one book. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student is such that that student gives Bob a book.\n2. Alice is a student.\n3. Therefore, Alice gives Bob a book. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being mentioned in the report.\n4. Therefore, Socrates has the property of being mentioned in the report. [2,3]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being rumored.\n4. Therefore, Socrates has the property of being rumored. [2,3]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the object of Carol's search.\n4. Therefore, Socrates has the property of being the object of Carol's search. [2,3]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being the person Carol takes to be a spy.\n4. Therefore, Socrates has the property of being the person Carol takes to be a spy. [2,3]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being wise.\n3. Therefore, Socrates has the property of being wise. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates has every property that Plato has.\n2. Plato has the property of being a philosopher.\n3. Therefore, Socrates has the property of being a philosopher. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Plato is a philosopher.\n3. Therefore, Socrates is a philosopher. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student was sought by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was sought by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student was expected by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was expected by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student was awaited by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was awaited by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-brief.md",
+    "Text": "1. Every student is in the opinion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the opinion of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was desired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was desired by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was anticipated by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was anticipated by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was requested by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was requested by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was promised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was promised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was ordered by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was ordered by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was hunted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was hunted by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was invented by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was invented by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-final.md",
+    "Text": "1. Every student was feared by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was feared by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Text": "Adjectives: doubtable\n1. If Descartes is identical to the body of Descartes, then Descartes has every property that the body of Descartes has.\n2. The body of Descartes has the property of being doubtable by Descartes.\n3. It is not the case that Descartes has the property of being doubtable by Descartes.\n| 4. Suppose Descartes has every property that the body of Descartes has.\n| 5. Therefore, Descartes has the property of being doubtable by Descartes. [2,4]\n| 6. Therefore, contradiction. [3,5]\n7. Therefore, it is not the case that Descartes has every property that the body of Descartes has. [4-6]\n8. Therefore, it is not the case that Descartes is identical to the body of Descartes. [1,7]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Text": "Adjectives: glorped\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being glorped.\n4. Therefore, Socrates has the property of being glorped. [2,3]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Text": "Nouns: zorp\n1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a zorp.\n4. Therefore, Socrates has the property of being a zorp. [2,3]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being wise.\n4. Therefore, Zorbo has the property of being wise. [2,3]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Text": "Names: Zorbo, Quimby\n1. Zorbo is identical to Quimby.\n2. Therefore, Zorbo has every property that Quimby has. [1]\n3. Quimby has the property of being taller than Zorbo.\n4. Therefore, Zorbo has the property of being taller than Zorbo. [2,3]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4793-sh.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Therefore, Socrates has every property that Plato has. [1]\n3. Plato has the property of being a philosopher.\n4. Therefore, Socrates has the property of being a philosopher. [2,3]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: EWL1\n1. Every principle is defensible.\n2. EWL1 is a principle.\n3. Therefore, EWL1 is defensible. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: C\n1. Every principle is defensible.\n2. C is a principle.\n3. Therefore, C is defensible. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: 3\n1. Every principle is defensible.\n2. 3 is a principle.\n3. Therefore, 3 is defensible. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: Local Expectations\n1. Every principle is defensible.\n2. Local Expectations is a principle.\n3. Therefore, Local Expectations is defensible. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: Equal-and-Risky\n1. Every policy is risky.\n2. Equal-and-Risky is a policy.\n3. Therefore, Equal-and-Risky is risky. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "Names: Action B\n1. Every action is good.\n2. Action B is an action.\n3. Therefore, Action B is good. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every policy is risky.\n2. Alice and Bob is a policy.\n3. Therefore, Alice and Bob is risky. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every sequence is finite.\n2. The sequence of the devil's deals is a sequence.\n3. Therefore, the sequence of the devil's deals is finite. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. If HR recommends the City adopt X and X is identical to Y, then HR recommends the City adopt Y.\n2. HR recommends the City adopt the pilot.\n3. The pilot is identical to the six-month pilot of the four-day work week.\n4. Therefore, HR recommends the City adopt the six-month pilot of the four-day work week. [1,2,3]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every sequence is finite.\n2. A sequence of deals is a sequence.\n3. Therefore, a sequence of deals is finite. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every sequence is finite.\n2. The sequences of the deals are a sequence.\n3. Therefore, the sequences of the deals are finite. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. If the probability is non-zero, then Alice wins.\n2. The probability is non-zero.\n3. Therefore, Alice wins. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-brief.md",
+    "Text": "1. Every interval of time is not bounded.\n2. The day is an interval of time.\n3. Therefore, the day is not bounded. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "Names: C3\n1. Every principle is defensible.\n2. C3 is a principle.\n3. Therefore, C3 is defensible. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "Nouns: flerb2\n1. Every flerb2 sleeps.\n2. Alice is a flerb2.\n3. Therefore, Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was pursued by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was pursued by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was coveted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was coveted by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was kicked by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was kicked by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was greeted by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was greeted by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a celebrity.\n3. Therefore, Plato is a celebrity. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a secret.\n3. Therefore, Plato is a secret. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Socrates is identical to Plato.\n2. Socrates is a philosopher.\n3. Therefore, Plato is a philosopher. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is such that that student sleeps officially.\n2. Alice is a student.\n3. Therefore, Alice sleeps officially. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is such that that student sleeps on paper.\n2. Alice is a student.\n3. Therefore, Alice sleeps on paper. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student who is such that that student sleeps officially is happy.\n2. Alice is a student who is such that that student sleeps officially.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is such that that student sleeps quietly.\n2. Alice is a student.\n3. Therefore, Alice sleeps quietly. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is under the illusion of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is under the illusion of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is on the surface.\n2. Alice is a student.\n3. Therefore, Alice is on the surface. [1,2]",
+    "Stage": "",
+    "Number": 17,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is in Bob's opinion.\n2. Alice is a student.\n3. Therefore, Alice is in Bob's opinion. [1,2]",
+    "Stage": "",
+    "Number": 18,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is under the law.\n2. Alice is a student.\n3. Therefore, Alice is under the law. [1,2]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is a person.\n2. Every person is in Bob's opinion.\n3. Therefore, every student is in Bob's opinion. [1,2]",
+    "Stage": "",
+    "Number": 20,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is in the garden.\n2. Alice is a student.\n3. Therefore, Alice is in the garden. [1,2]",
+    "Stage": "",
+    "Number": 21,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is in the eyes of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 22,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is a genius in the eyes of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the eyes of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 23,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is such that that student sleeps in the average case.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the average case. [1,2]",
+    "Stage": "",
+    "Number": 24,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Alice is identical to Carol.\n2. Alice is a mystery.\n3. Therefore, Carol is a mystery. [1,2]",
+    "Stage": "",
+    "Number": 25,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was praised by the majority.\n2. Alice is a student.\n3. Therefore, Alice was praised by the majority. [1,2]",
+    "Stage": "",
+    "Number": 26,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was praised by the handful.\n2. Alice is a student.\n3. Therefore, Alice was praised by the handful. [1,2]",
+    "Stage": "",
+    "Number": 27,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was praised by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 28,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is such that that student sleeps at a couple of places.\n2. Alice is a student.\n3. Therefore, Alice sleeps at a couple of places. [1,2]",
+    "Stage": "",
+    "Number": 29,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is a spy under the assumption of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy under the assumption of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 30,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student is a spy from the perspective of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a spy from the perspective of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 31,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was praised by the testimony of the mayor.\n2. Alice is a student.\n3. Therefore, Alice was praised by the testimony of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 32,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was praised by the election.\n2. Alice is a student.\n3. Therefore, Alice was praised by the election. [1,2]",
+    "Stage": "",
+    "Number": 33,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every student was recommended by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was recommended by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 34,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every finite region of space is bounded.\n2. The garden is a finite region of space.\n3. Therefore, the garden is bounded. [1,2]",
+    "Stage": "",
+    "Number": 35,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Each friend of the mayor is happy.\n2. Alice is a friend of the mayor.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 36,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every friend of a teacher is happy.\n2. Alice is a friend of a teacher.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 37,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every friend of teachers is happy.\n2. Alice is a friend of teachers.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 38,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every friend of every teacher is happy.\n2. Alice is a friend of every teacher.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 39,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every friend of the mayor from Paris is happy.\n2. Alice is a friend of the mayor from Paris.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 40,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4794-r12.md",
+    "Text": "1. Every rival of the celebrity is happy.\n2. Alice is a rival of the celebrity.\n3. Therefore, Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 41,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. The wall cracked.\n2. The roof leaked.\n3. The gate is open.\n4. Therefore, both (the wall cracked) and (the roof leaked) and (the gate is open). [1,2,3]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. The wall cracked.\n2. The roof leaked.\n3. Most garden soil is dry.\n4. Therefore, both (the wall cracked) and (the roof leaked) and (most garden soil is dry). [1,2,3]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. Both (at every point, the wall was dry) and (the roof was sound).\n2. Therefore, the roof was sound. [1]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. At every point, the wall was dry.\n2. The roof was sound.\n3. Therefore, both (at every point, the wall was dry) and (the roof was sound). [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. I think it is pretty clear that the garden is wet.\n2. Therefore, I think it is pretty clear that the garden is wet. [1]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. It is pretty clear that the garden is wet.\n2. Therefore, the garden is wet. [1]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. If X is a belief, then X is fallible.\n2. The belief about the book is a belief.\n3. Therefore, the belief about the book is fallible. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. If X is a belief, then X is fallible.\n2. A belief about the book is a belief.\n3. Therefore, a belief about the book is fallible. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. If Alice is a student and Bob saw the fire and the fire was big, then the garden is open.\n2. Alice is a student.\n3. Bob saw the fire.\n4. The fire was big.\n5. Therefore, the garden is open. [1,2,3,4]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. If Alice is a student, then the garden is open.\n2. If the garden is open, then the pond is full.\n| 3. Suppose Alice is a student.\n| 4. Therefore, the garden is open. [1,3]\n| 5. Therefore, the pond is full. [2,4]\n6. Therefore, if Alice is a student, then the pond is full. [3-5]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. Alice says that (the garden is open) if and only if (the gate is open).\n2. If (Alice says that (the garden is open) if and only if (the gate is open)), then the pond is full.\n3. Therefore, the pond is full. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. The location of the wide and old gardens is a feature.\n2. If X is a feature, then X matters.\n3. Therefore, the location of the wide and old gardens matters. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. Either the gate is open or (Alice knows that (the garden is open) only if (the pond is full)).\n2. It is not the case that (Alice knows that (the garden is open) only if (the pond is full)).\n3. Therefore, the gate is open. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. The gate is open.\n2. If the gate is open, then the pond would be full.\n3. Therefore, the pond would be full. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4795-brief.md",
+    "Text": "1. If the gate were open, then the pond would be full.\n2. If the pond were full, then the garden would be wet.\n3. Therefore, if the gate were open, then the garden would be wet. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is an adult by the law.\n2. Alice is a student.\n3. Therefore, Alice is an adult by the law. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is an adult under the rules.\n2. Alice is a student.\n3. Therefore, Alice is an adult under the rules. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is rich in the report.\n2. Alice is a student.\n3. Therefore, Alice is rich in the report. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is guilty in the court.\n2. Alice is a student.\n3. Therefore, Alice is guilty in the court. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the movie.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the movie. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the book.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the book. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is happy in the picture.\n2. Alice is a student.\n3. Therefore, Alice is happy in the picture. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is a genius in the report.\n2. Alice is a student.\n3. Therefore, Alice is a genius in the report. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is a hero under the constitution.\n2. Alice is a student.\n3. Therefore, Alice is a hero under the constitution. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is a hero in the legend.\n2. Alice is a student.\n3. Therefore, Alice is a hero in the legend. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is happy in the simulation.\n2. Alice is a student.\n3. Therefore, Alice is happy in the simulation. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is happy in the story.\n2. Alice is a student.\n3. Therefore, Alice is happy in the story. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is happy in the fantasy.\n2. Alice is a student.\n3. Therefore, Alice is happy in the fantasy. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student is happy on the surface.\n2. Alice is a student.\n3. Therefore, Alice is happy on the surface. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Alice is identical to Bob.\n2. Bob is admired.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being admired. [2]\n5. Therefore, Alice has the property of being admired. [3,4]\n6. Therefore, Alice is admired. [5]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Alice is identical to Bob.\n2. Bob is popular.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being popular. [2]\n5. Therefore, Alice has the property of being popular. [3,4]\n6. Therefore, Alice is popular. [5]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student was admired by the mayor.\n2. Alice is a student.\n3. Therefore, Alice was admired by the mayor. [1,2]",
+    "Stage": "",
+    "Number": 17,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Alice is identical to Bob.\n2. Bob is tall.\n3. Therefore, Alice has every property that Bob has. [1]\n4. Therefore, Bob has the property of being tall. [2]\n5. Therefore, Alice has the property of being tall. [3,4]\n6. Therefore, Alice is tall. [5]",
+    "Stage": "",
+    "Number": 18,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the garden. [1,2]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Stage": "",
+    "Number": 20,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is such that that student sleeps in Paris.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Paris. [1,2]",
+    "Stage": "",
+    "Number": 21,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is in the story.\n2. Alice is a student.\n3. Therefore, Alice is in the story. [1,2]",
+    "Stage": "",
+    "Number": 22,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is on the surface.\n2. Alice is a student.\n3. Therefore, Alice is on the surface. [1,2]",
+    "Stage": "",
+    "Number": 23,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-brief.md",
+    "Text": "1. Every student is a friend of the mayor.\n2. Alice is a student.\n3. Therefore, Alice is a friend of the mayor. [1,2]",
+    "Stage": "",
+    "Number": 24,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4796-et.md",
+    "Text": "1. If Alice sleeps, then it is pretty clear that Alice sleeps.\n2. It is not the case that it is pretty clear that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-et.md",
+    "Text": "1. If Alice sleeps, then it is obvious that Alice sleeps.\n2. It is not the case that it is obvious that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-et.md",
+    "Text": "1. If Alice sleeps, then it is likely that Alice sleeps.\n2. It is not the case that it is likely that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-et.md",
+    "Text": "1. If Alice sleeps, then it seems clear that Alice sleeps.\n2. It is not the case that it seems clear that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4796-et.md",
+    "Text": "1. I think it is pretty clear that the garden is wet.\n2. Therefore, I think it is pretty clear that the garden is wet. [1]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. Alice is identical to Bob.\n2. Alice is an authority.\n3. Therefore, Bob is an authority. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. Every student is such that that student is innocent in the country.\n2. Alice is a student.\n3. Therefore, Alice is innocent in the country. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. Every student is such that that student is guilty in France.\n2. Alice is a student.\n3. Therefore, Alice is guilty in France. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. Every student is such that that student is legal in the city.\n2. Alice is a student.\n3. Therefore, Alice is legal in the city. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. Every student is such that that student sleeps in Paris.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Paris. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. Every student is such that that student is happy in the garden.\n2. Alice is a student.\n3. Therefore, Alice is happy in the garden. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. If Alice is a king, then Bob is a duke in Hamlet.\n2. It is not the case that Bob is a duke in Hamlet.\n3. Therefore, it is not the case that Alice is a king. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "1. If Alice is a king, then Bob sleeps in the garden.\n2. It is not the case that Bob sleeps in the garden.\n3. Therefore, it is not the case that Alice is a king. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-b.md",
+    "Text": "Names: Avonlea\nPlaces: Avonlea\n1. Every student is such that that student sleeps in Avonlea.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Avonlea. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student is happy in Hamlet.\n2. Alice is a student.\n3. Therefore, Alice is happy in Hamlet. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "Names: Hamlet\n1. Every student is such that that student sleeps in Hamlet.\n2. Alice is a student.\n3. Alice sleeps in Hamlet. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every member is such that that member is a speaker in the house.\n2. Alice is a member.\n3. Therefore, Alice is a speaker in the house. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the virtual world.\n2. Alice is a student.\n3. Alice sleeps in the virtual world. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every prince in Hamlet is mad.\n2. It is not the case that Alice is mad.\n3. Therefore, it is not the case that Alice is a prince in Hamlet. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Alice is a king or Bob is a duke in Hamlet.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in Hamlet. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Alice is rich or Bob is poor on paper.\n2. It is not the case that Alice is rich.\n3. Therefore, Bob is poor on paper. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the room.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the room. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student sleeps in Paris.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Paris. [1,2]",
+    "Stage": "",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student sleeps in France.\n2. Alice is a student.\n3. Therefore, Alice sleeps in France. [1,2]",
+    "Stage": "",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student sleeps on Monday.\n2. Alice is a student.\n3. Therefore, Alice sleeps on Monday. [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every ghost in the room is a king.\n2. Every king is rich.\n3. Therefore, every ghost in the room is rich. [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Alice is a king or Bob is a duke in the room.\n2. It is not the case that Alice is a king.\n3. Therefore, Bob is a duke in the room. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. Every student is such that that student sleeps in the old garden.\n2. Alice is a student.\n3. Therefore, Alice sleeps in the old garden. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "Places: Avonlea\n1. Every student is such that that student sleeps in Avonlea.\n2. Alice is a student.\n3. Therefore, Alice sleeps in Avonlea. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. If Alice is home, then it appears that Bob is home.\n2. It is not the case that it appears that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Stage": "",
+    "Number": 16,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. If Alice is home, then it is not unlikely that Bob is home.\n2. It is not the case that it is not unlikely that Bob is home.\n3. It is not the case that Alice is home. [1,2]",
+    "Stage": "",
+    "Number": 17,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. If Alice sleeps, then it is true that Alice sleeps.\n2. It is not the case that it is true that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 18,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "1. If Alice is home, then Bob is home.\n2. It is not the case that Bob is home.\n3. Therefore, it is not the case that Alice is home. [1,2]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-brief.md",
+    "Text": "Names: Alice, ALICE\n1. Alice is happy.\n2. ALICE is happy. [1]",
+    "Stage": "",
+    "Number": 20,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Every Hamlet ghost is a king.\n2. Alice is a Hamlet ghost.\n3. Therefore, Alice is a king. [1,2]",
+    "Stage": "",
+    "Number": 1,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Every ghost of Hamlet is a king.\n2. Alice is a ghost of Hamlet.\n3. Therefore, Alice is a king. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Every Paris cafe is busy.\n2. The corner cafe is a Paris cafe.\n3. Therefore, the corner cafe is busy. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Every student is such that that student is happy in the Nile.\n2. Alice is a student.\n3. Alice is happy in the Nile. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Either the sample was contaminated before sealing or the sample was contaminated after sealing.\n2. It is not the case that the sample was contaminated before sealing.\n3. Therefore, the sample was contaminated after sealing. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Either the key is in the desk or the key is in the drawer.\n2. It is not the case that the key is in the desk.\n3. Therefore, the key is in the drawer. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Alice is rich or Bob is poor for Carol.\n2. It is not the case that Alice is rich.\n3. Therefore, Bob is poor for Carol. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4797-c.md",
+    "Text": "1. Alice is rich or Bob is poor with certainty.\n2. It is not the case that Alice is rich.\n3. Therefore, Bob is poor with certainty. [1,2]",
+    "Stage": "",
+    "Number": 8,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-b.md",
+    "Text": "1. If Alice is happy, then Bob is liable to win.\n2. It is not the case that Bob is liable to win.\n3. It is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-b.md",
+    "Text": "1. If Alice is happy, then Bob has a chance.\n2. It is not the case that Bob has a chance.\n3. It is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-b.md",
+    "Text": "1. If Alice wins, then Bob is a good bet.\n2. It is not the case that Bob is a good bet.\n3. It is not the case that Alice wins. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-b.md",
+    "Text": "1. If Alice is happy, then Bob is a potential winner.\n2. It is not the case that Bob is a potential winner.\n3. It is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is evidently rich.\n2. It is not the case that Bob is evidently rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 1,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is technically rich.\n2. It is not the case that Bob is technically rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 2,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is supposed to be rich.\n2. It is not the case that Bob is supposed to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 3,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is very rich.\n2. It is not the case that Bob is very rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 4,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is nearly rich.\n2. It is not the case that Bob is nearly rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 5,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If it rains, then the road is wet.\n2. It is not the case that the road is wet.\n3. Therefore, it is not the case that it rains. [1,2]",
+    "Stage": "",
+    "Number": 6,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice sleeps, then it is true that Alice sleeps.\n2. It is not the case that it is true that Alice sleeps.\n3. Therefore, it is not the case that Alice sleeps. [1,2]",
+    "Stage": "",
+    "Number": 7,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Alice sleeps.\n2. Bob dances in the morning.\n3. Therefore, Alice sleeps and Bob dances in the morning. [1,2]",
+    "Stage": "B",
+    "Number": 8,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Alice sleeps.\n2. Therefore, Alice sleeps or Bob dances in the morning. [1]",
+    "Stage": "B",
+    "Number": 9,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Every student sleeps.\n2. Bob dances in the garden.\n3. Therefore, every student sleeps and Bob dances in the garden. [1,2]",
+    "Stage": "B",
+    "Number": 10,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Alice sleeps.\n2. Bob dances in the morning.\n3. Therefore, Alice sleeps and (Bob dances in the morning). [1,2]",
+    "Stage": "",
+    "Number": 11,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Alice sleeps.\n2. Bob dances in the morning.\n3. Therefore, both (Alice sleeps) and (Bob dances in the morning). [1,2]",
+    "Stage": "",
+    "Number": 12,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Alice sleeps.\n2. Bob dances.\n3. Therefore, Alice sleeps and Bob dances. [1,2]",
+    "Stage": "",
+    "Number": 13,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is a suspected thief.\n2. It is not the case that Bob is a suspected thief.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 14,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. If Alice is happy, then Bob is a likely winner.\n2. It is not the case that Bob is a likely winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "",
+    "Number": 15,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "Places: Broadway\n1. Every student is such that that student is a king in Broadway.\n2. Alice is a student.\n3. Therefore, Alice is a king in Broadway. [1,2]",
+    "Stage": "A",
+    "Number": 16,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Every student is such that that student is rich in the world.\n2. Alice is a student.\n3. Therefore, Alice is rich in the world. [1,2]",
+    "Stage": "A",
+    "Number": 17,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. No student is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]",
+    "Stage": "B",
+    "Number": 18,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. (No student is happy) and (Bob is rich).\n2. Therefore, Bob is rich. [1]",
+    "Stage": "",
+    "Number": 19,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "v4798-brief.md",
+    "Text": "1. Every student is happy and Bob is rich.\n2. Therefore, Bob is rich. [1]",
+    "Stage": "",
+    "Number": 20,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is evidently rich.\n2. It is not the case that Bob is evidently rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 28,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is surely rich.\n2. It is not the case that Bob is surely rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 29,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is certainly rich.\n2. It is not the case that Bob is certainly rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 30,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is arguably rich.\n2. It is not the case that Bob is arguably rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 31,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is plausibly rich.\n2. It is not the case that Bob is plausibly rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 32,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is perhaps rich.\n2. It is not the case that Bob is perhaps rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 33,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a probable winner.\n2. It is not the case that Bob is a probable winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 34,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a likely winner.\n2. It is not the case that Bob is a likely winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 35,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a possible winner.\n2. It is not the case that Bob is a possible winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 36,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob should be rich.\n2. It is not the case that Bob should be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 37,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is bound to be rich.\n2. It is not the case that Bob is bound to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 38,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob has to be rich.\n2. It is not the case that Bob has to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 39,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is expected to be rich.\n2. It is not the case that Bob is expected to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 40,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is supposed to be rich.\n2. It is not the case that Bob is supposed to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 41,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is said to be rich.\n2. It is not the case that Bob is said to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 42,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is thought to be rich.\n2. It is not the case that Bob is thought to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 43,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is known to be rich.\n2. It is not the case that Bob is known to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 44,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is rumored to be rich.\n2. It is not the case that Bob is rumored to be rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 45,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a suspected thief.\n2. It is not the case that Bob is a suspected thief.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 46,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is an alleged thief.\n2. It is not the case that Bob is an alleged thief.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 47,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a reputed thief.\n2. It is not the case that Bob is a reputed thief.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 48,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a so-called expert.\n2. It is not the case that Bob is a so-called expert.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 49,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a would-be king.\n2. It is not the case that Bob is a would-be king.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 50,
+    "BaseValid": false,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a potential winner.\n2. It is not the case that Bob is a potential winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 51,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is a presumed winner.\n2. It is not the case that Bob is a presumed winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 52,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is the presumptive winner.\n2. It is not the case that Bob is the presumptive winner.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 53,
+    "BaseValid": true,
+    "Valid": true
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is clearly rich.\n2. It is not the case that Bob is clearly rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 54,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is obviously rich.\n2. It is not the case that Bob is obviously rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 55,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is actually rich.\n2. It is not the case that Bob is actually rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 56,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. If Alice is happy, then Bob is technically rich.\n2. It is not the case that Bob is technically rich.\n3. Therefore, it is not the case that Alice is happy. [1,2]",
+    "Stage": "A",
+    "Number": 57,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances in the morning.\n3. Therefore, Alice sleeps and Bob dances in the morning. [1,2]",
+    "Stage": "B",
+    "Number": 62,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances on Monday.\n3. Therefore, Alice sleeps and Bob dances on Monday. [1,2]",
+    "Stage": "B",
+    "Number": 63,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances with Carol.\n3. Therefore, Alice sleeps and Bob dances with Carol. [1,2]",
+    "Stage": "B",
+    "Number": 64,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances for Carol.\n3. Therefore, Alice sleeps and Bob dances for Carol. [1,2]",
+    "Stage": "B",
+    "Number": 65,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances about the weather.\n3. Therefore, Alice sleeps and Bob dances about the weather. [1,2]",
+    "Stage": "B",
+    "Number": 66,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances of the weather.\n3. Therefore, Alice sleeps and Bob dances of the weather. [1,2]",
+    "Stage": "B",
+    "Number": 67,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances after the meeting.\n3. Therefore, Alice sleeps and Bob dances after the meeting. [1,2]",
+    "Stage": "B",
+    "Number": 68,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances before dinner.\n3. Therefore, Alice sleeps and Bob dances before dinner. [1,2]",
+    "Stage": "B",
+    "Number": 69,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances until noon.\n3. Therefore, Alice sleeps and Bob dances until noon. [1,2]",
+    "Stage": "B",
+    "Number": 70,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances during the war.\n3. Therefore, Alice sleeps and Bob dances during the war. [1,2]",
+    "Stage": "B",
+    "Number": 71,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances since Monday.\n3. Therefore, Alice sleeps and Bob dances since Monday. [1,2]",
+    "Stage": "B",
+    "Number": 72,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances with joy.\n3. Therefore, Alice sleeps and Bob dances with joy. [1,2]",
+    "Stage": "B",
+    "Number": 73,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances for years.\n3. Therefore, Alice sleeps and Bob dances for years. [1,2]",
+    "Stage": "B",
+    "Number": 74,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances for a week.\n3. Therefore, Alice sleeps and Bob dances for a week. [1,2]",
+    "Stage": "B",
+    "Number": 75,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances in 2020.\n3. Therefore, Alice sleeps and Bob dances in 2020. [1,2]",
+    "Stage": "B",
+    "Number": 76,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances at noon.\n3. Therefore, Alice sleeps and Bob dances at noon. [1,2]",
+    "Stage": "B",
+    "Number": 77,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances at night.\n3. Therefore, Alice sleeps and Bob dances at night. [1,2]",
+    "Stage": "B",
+    "Number": 78,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances by Friday.\n3. Therefore, Alice sleeps and Bob dances by Friday. [1,2]",
+    "Stage": "B",
+    "Number": 79,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances from Monday.\n3. Therefore, Alice sleeps and Bob dances from Monday. [1,2]",
+    "Stage": "B",
+    "Number": 80,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances to the end.\n3. Therefore, Alice sleeps and Bob dances to the end. [1,2]",
+    "Stage": "B",
+    "Number": 81,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances with pleasure.\n3. Therefore, Alice sleeps and Bob dances with pleasure. [1,2]",
+    "Stage": "B",
+    "Number": 82,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances for fun.\n3. Therefore, Alice sleeps and Bob dances for fun. [1,2]",
+    "Stage": "B",
+    "Number": 83,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances in the garden.\n3. Therefore, Alice sleeps and Bob dances in the garden. [1,2]",
+    "Stage": "B",
+    "Number": 84,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances in the main.\n3. Therefore, Alice sleeps and Bob dances in the main. [1,2]",
+    "Stage": "B",
+    "Number": 85,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances on paper.\n3. Therefore, Alice sleeps and Bob dances on paper. [1,2]",
+    "Stage": "B",
+    "Number": 86,
+    "BaseValid": false,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Bob dances in Paris.\n3. Therefore, Alice sleeps and Bob dances in Paris. [1,2]",
+    "Stage": "B",
+    "Number": 87,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Alice sleeps.\n2. Therefore, Alice sleeps or Bob dances in the morning. [1]",
+    "Stage": "B",
+    "Number": 107,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "Places: Washington\n1. Alice sleeps.\n2. Bob dances in Washington.\n3. Therefore, Alice sleeps and Bob dances in Washington. [1,2]",
+    "Stage": "B",
+    "Number": 108,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "Places: Broadway\n1. Alice sleeps.\n2. Bob dances on Broadway.\n3. Therefore, Alice sleeps and Bob dances on Broadway. [1,2]",
+    "Stage": "B",
+    "Number": 109,
+    "BaseValid": true,
+    "Valid": false
+  },
+  {
+    "Source": "r15/claude",
+    "Text": "1. Every student sleeps.\n2. Bob dances in the garden.\n3. Therefore, every student sleeps and Bob dances in the garden. [1,2]",
+    "Stage": "B",
+    "Number": 115,
+    "BaseValid": true,
+    "Valid": false
+  }
+]
