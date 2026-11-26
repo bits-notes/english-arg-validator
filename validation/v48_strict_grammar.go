@@ -555,9 +555,9 @@ func strictNameCandidate(word string) bool {
 		return true
 	}
 	if strictFunctions[w] || strictDeclarationClosed(w) || strictScopeWords[w] || strictQuantifier(w) ||
-		lexicon.IsDeclarationForbidden(w) || strictWordReason(w) == "numeral" ||
-		lexicon.IsSingularNoun(w) || lexicon.IsAdjective(w) || lexicon.IsVerb(w) || lexicon.IsMassNoun(w) ||
-		lexicon.IsPluralMassNoun(w) || strings.HasSuffix(w, "ly") {
+		strictUnsupported(w) || strictWordReason(w) == "numeral" ||
+		strings.HasSuffix(w, "ly") {
+		// Content words that double as names (Bob, Rose, Mark) stay name candidates.
 		return false
 	}
 	return true
