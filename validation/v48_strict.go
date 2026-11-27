@@ -20,6 +20,11 @@ func CheckStrictGate(text string, opts EntailmentGateOptions) (EntailmentGateRep
 	if limit := checkOutputLimit(text); !limit.Passed {
 		return EntailmentGateReport{}, limit
 	}
+	var headerSyntax Result
+	text, headerSyntax = stripHedgesHeader(text)
+	if !headerSyntax.Passed {
+		return EntailmentGateReport{}, headerSyntax
+	}
 	// v48.5 (design review, s5 codexB/054, 055): the v47.8 code-point allowlist and single-script token rule run before the
 	// strict parser too, so seal contents are covered (a Cyrillic "е" or a zero-width space hid "her" from the
 	// sealed-pronoun guard). Loose and legacy already run it in checkEntailmentGate.
@@ -185,6 +190,7 @@ func CheckStrictGate(text string, opts EntailmentGateOptions) (EntailmentGateRep
 		}
 		report.Steps = append(report.Steps, r)
 	}
+	tightenSeals(arg, &report, &result)
 	return finish()
 }
 func strictRefused(s NumberedArgumentStep, e error) EntailmentGateStepReport {

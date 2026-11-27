@@ -3,7 +3,7 @@
 `english-arg-validator` (formerly `argcheck`) is a deterministic checker in Go for transparently valid numbered
 arguments. It runs offline with no LLM and no network access by default: every
 conclusion step must instantiate a named inference form from the catalog
-(currently **v48.8**, 122 forms) using only its cited earlier steps, with clauses
+(currently **v48.8.1**, 122 forms) using only its cited earlier steps, with clauses
 matched word for word after light surface normalization.
 
 Coverage: the controlled-English catalog fragment, with factual propositional and extensional quantifier rules. Ordinary English if follows the conservative v47.5 restrictions; completeness for ordinary conditionals is not claimed.
@@ -44,7 +44,7 @@ A twelve-step argument about an outage. Each "Therefore" line cites the earlier 
 `english-arg-validator incident.txt` certifies every derived step and names the rule it matched:
 
 ```text
-VALID  (gate catalog v48.8; local english-arg-validator@<commit>)
+VALID  (gate catalog v48.8.1; local english-arg-validator@<commit>)
 syntax: ok
 step 4 [2,3]: ok: FOL modus tollens
 step 5 [1,4]: ok: FOL disjunctive syllogism
@@ -57,7 +57,7 @@ step 12 [10,11]: ok: FOL modus ponens
 One natural slip: write premise 3 as "It is not the case that the request malfunctioned." The checker does not equate "malfunctioned" with "failed", so step 4 is no longer certified:
 
 ```text
-NOT CERTIFIED  (gate catalog v48.8; local english-arg-validator@<commit>)
+NOT CERTIFIED  (gate catalog v48.8.1; local english-arg-validator@<commit>)
 syntax: ok
 step 4 [2,3]: FAIL: nearest form explicit-variable FOL: no one-step FOL rule matches; bind variables inside is such that and parenthesize scopes
 step 5 [1,4]: ok: FOL disjunctive syllogism
@@ -94,7 +94,7 @@ english-arg-validator < argument.txt      # read from stdin
 cat argument.txt | english-arg-validator -
 english-arg-validator --quiet argument.txt
 english-arg-validator --json argument.txt
-english-arg-validator --forms             # list all 122 inference forms in catalog v48.8
+english-arg-validator --forms             # list all 122 inference forms in catalog v48.8.1
 english-arg-validator --version           # print catalog version and build stamp
 ```
 
@@ -124,7 +124,7 @@ Input (`valid.txt`):
 Output (`english-arg-validator valid.txt`, exit `0`):
 
 ```text
-VALID  (gate catalog v48.8; local english-arg-validator@<commit>)
+VALID  (gate catalog v48.8.1; local english-arg-validator@<commit>)
 syntax: ok
 step 3 [1,2]: ok: FOL modus ponens
 ```
@@ -149,7 +149,7 @@ not certified (`uncertified.txt`):
 Output (`english-arg-validator uncertified.txt`, exit `1`):
 
 ```text
-NOT CERTIFIED  (gate catalog v48.8; local english-arg-validator@<commit>)
+NOT CERTIFIED  (gate catalog v48.8.1; local english-arg-validator@<commit>)
 syntax: ok
 step 3 [1,2]: FAIL: nearest form explicit-variable FOL: no one-step FOL rule matches; bind variables inside is such that and parenthesize scopes
 ```
@@ -257,7 +257,7 @@ subproofs conclude `Therefore, contradiction. [i,j]`.
       "warnings": []
     }
   },
-  "entailment_catalog": "v48.8",
+  "entailment_catalog": "v48.8.1",
   "backend": "local",
   "version": "english-arg-validator@<commit>"
 }
@@ -267,7 +267,7 @@ subproofs conclude `Therefore, contradiction. [i,j]`.
 existing clients. A failing check means english-arg-validator found no accepted rule for some
 step, not that the argument is invalid.
 
-`--forms` prints the catalog header (`entailment gate catalog v48.8 (english-arg-validator@<commit>)`)
+`--forms` prints the catalog header (`entailment gate catalog v48.8.1 (english-arg-validator@<commit>)`)
 followed by all 122 accepted form names, covering propositional schemas,
 syllogisms, schematic rules (`U`, `V`, `W`, `X`, `Y`, `Z` up to 10 conjuncts),
 identity, system-T modals, counterfactuals, properties, n-place relations,

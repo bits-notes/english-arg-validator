@@ -299,3 +299,5 @@ All rows have stage `post-cert`. Classification is not used for admission: `post
 | loose.inconsistent_reading | post-cert (loose only, v48.1) | validation/v48_loose_reading_check.go | The same clause text would be printed with two readings in one step. | l1 codexA/061 family (validation/v481_loose_l1_test.go) |
 
 Counts: **47 named pre-certificate rows**, **127 nearest-form rows**, **92 explicit/generated post-certificate roots**; **266 total inventory rows**. Dynamic conditional and nearest-form suffix generators are described above.
+| seal.multi_clause | v48.8.1 | Both modes: seal contains multiple clauses; split source claims. |
+| seal.noop_conjunct | v48.8.1 | Both modes: quoted conjunct is only eliminated away unused. |

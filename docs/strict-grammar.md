@@ -383,3 +383,22 @@ The branch lacked `cmd/english-arg-validator/v48_testmain_test.go` despite the
 brief and source comments referring to it. S4 restores that test-only legacy
 default so the unchanged historical CLI tests exercise legacy behavior;
 explicit `--strict` CLI tests and production defaults remain strict.
+
+### v48.8.1 seal tightening
+
+Seals remain verbatim atoms, but `seal.multi_clause` now refuses multiple
+clauses in either predicate seals or statement quotes: clause punctuation,
+sentence boundaries, or independent clauses without a coordinator (including
+comma splices). Coordinated predicates and clauses, subordinate and relative
+clauses, and that-/to-complements belong to one claim and are exempt.
+Decimals and dotted abbreviations are exempt;
+there is no word-count limit. `seal.noop_conjunct` refuses an introducing step
+whose quoted conjunct is only eliminated away unused. State each source
+claim as its own step; seal only an unparseable predicate. These checks apply
+to both strict and loose; legacy retains its previous behavior.
+
+Strict and loose accept one optional `Hedges: S1 "words"; S2 "words"` header
+before step 1, alongside vocabulary declarations. It is discarded before
+argument parsing and has no effect on inference, verdicts or steps. Entries
+use positive step numbers and nonempty quoted words; malformed or duplicate
+headers produce a header syntax error. Legacy header syntax is unchanged.

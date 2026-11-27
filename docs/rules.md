@@ -6782,3 +6782,37 @@ relational argument: "Alice seeks Zeus. Zeus is a god. Therefore, some god is su
 VALID (consistent with pb's earlier "seeks X" ruling: the argument is valid; if Zeus does not exist, a premise is
 false). Indefinite objects of intensional verbs are not names and keep their refusals. Forty identity rows left the strict hole fixtures
 (`validation/testdata/v481_literal_identity_rows.json`).
+
+## v48.8.1: single-claim seals and unused quoted conjuncts
+
+In strict and loose modes, `seal.multi_clause` refuses predicate seals and
+statement quotes containing sentence/clause delimiters or independent clauses
+joined without a coordinator. Coordination (including comma lists ending in
+and/or), subordinate and relative clauses, and that-/to-complements are exempt.
+Decimals and dotted
+abbreviations are not sentence boundaries. There is no word-count cap.
+`seal.noop_conjunct` refuses the introducing step when a quoted conjunct is
+only cited by conjunction elimination that drops the quote. Extracting or
+otherwise using the quote preserves it. State each source claim as its own
+step; seal only an unparseable predicate.
+
+These mode-specific examples are exercised by `TestV4881MultiClause` and
+`TestV4881Noop` (the historical executable-fence runner invokes legacy).
+
+```text
+1. Alice [sings and dances].
+2. Therefore, Alice [sings and dances]. [1]
+```
+
+This is allowed: coordination counts as one claim. `Alice [sings; Carol dances]`
+is refused by `seal.multi_clause`. A single predicate such as
+`Alice [wants to sing]` remains admissible.
+
+```text
+1. ("Alice smiles") and (Alice is happy).
+2. Therefore, Alice is happy. [1]
+```
+
+This is refused at step 1 by `seal.noop_conjunct`. Extracting `"Alice smiles"`
+also uses the quote. Loose may independently refuse quoted conjunctions under
+its existing clause-start restriction. Legacy semantics remain frozen.

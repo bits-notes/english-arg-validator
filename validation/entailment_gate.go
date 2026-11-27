@@ -8,7 +8,7 @@ import (
 
 // EntailmentGateCatalogVersion identifies the schema catalog in force; bump it
 // whenever a schema is added or changed so certificates stay comparable.
-const EntailmentGateCatalogVersion = "v48.8"
+const EntailmentGateCatalogVersion = "v48.8.1"
 
 // EntailmentGateOptions are the parsing options shared with the
 // numbered_argument_syntax builtin.
@@ -141,6 +141,13 @@ func CheckEntailmentGate(output string, options ...EntailmentGateOptions) (repor
 	}
 	var report EntailmentGateReport
 	var result Result
+	if opts.Mode == "strict" || opts.Mode == "loose" {
+		var syntax Result
+		output, syntax = stripHedgesHeader(output)
+		if !syntax.Passed {
+			return report, syntax
+		}
+	}
 	switch opts.Mode {
 	case "strict":
 		report, result = CheckStrictGate(output, opts)
@@ -154,6 +161,11 @@ func CheckEntailmentGate(output string, options ...EntailmentGateOptions) (repor
 		report, result = checkLooseGate(masked, opts)
 		seals.unmaskGate(&report, &result)
 		seals.looseSealedConditionals(masked, opts, &report, &result)
+		arg, _ := ParseNumberedArgument(masked, gateParseOptions(opts))
+		for i := range arg.Steps {
+			arg.Steps[i].Statement = seals.unmask(arg.Steps[i].Statement)
+		}
+		tightenSeals(arg, &report, &result)
 	case "legacy":
 		report, result = allStrictRules().CheckEntailmentGate(output, opts)
 	default:

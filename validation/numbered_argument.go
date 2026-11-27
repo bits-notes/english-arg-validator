@@ -90,6 +90,13 @@ func (v numberedArgumentSyntaxValidator) Validate(ctx context.Context, output st
 	default:
 	}
 
+	if v.options.Mode == "strict" || v.options.Mode == "loose" {
+		var syntax Result
+		output, syntax = stripHedgesHeader(output)
+		if !syntax.Passed {
+			return syntax
+		}
+	}
 	argument, result := ParseNumberedArgument(output, v.options)
 	if v.options.Mode == "strict" {
 		argument, _, result = strictNumberedArgument(output, EntailmentGateOptions{Declarations: v.options.Declarations, AllowSingleFencedBlock: v.options.AllowSingleFencedBlock, AllowBlankLines: v.options.AllowBlankLines})

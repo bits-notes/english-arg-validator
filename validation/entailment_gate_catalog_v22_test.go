@@ -151,7 +151,7 @@ func TestCatalogV22(t *testing.T) {
 		"TestCatalogV22/4-place_Fitch_EE": {"scope.clause_start", "move the operator into each clause"},
 	}
 
-	if EntailmentGateCatalogVersion != "v48.8" {
+	if EntailmentGateCatalogVersion != "v48.8.1" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 	for _, tc := range nplaceExercises() {

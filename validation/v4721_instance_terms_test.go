@@ -142,7 +142,7 @@ func TestV4721SecondaryRoutes(t *testing.T) {
 }
 
 func TestV4721CatalogVersion(t *testing.T) {
-	if EntailmentGateCatalogVersion != "v48.8" {
+	if EntailmentGateCatalogVersion != "v48.8.1" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 }

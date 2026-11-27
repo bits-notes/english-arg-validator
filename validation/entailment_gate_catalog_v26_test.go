@@ -237,7 +237,7 @@ func TestCatalogV26Bound(t *testing.T) {
 			t.Fatal(r.Message)
 		}
 	}
-	if EntailmentGateCatalogVersion != "v48.8" {
+	if EntailmentGateCatalogVersion != "v48.8.1" {
 		t.Fatal(EntailmentGateCatalogVersion)
 	}
 }
